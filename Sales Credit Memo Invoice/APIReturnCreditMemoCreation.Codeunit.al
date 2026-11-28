@@ -11,7 +11,7 @@ codeunit 50736 "AIRIQ API SR Create Memo"
     // Original Posted Invoice used for validation and reference.
     // Item lines: blank GST Group and HSN/SAC (not exempt).
     // Cancellation G/L line: Standard GST applicable.
-    // API Sold Value and XXLN Charges are booking totals.
+    // API Sold Value and XXLN Charges are per-passenger amounts.
     // RATE is the original per-passenger rate.
 
     [CommitBehavior(CommitBehavior::Error)]
@@ -370,10 +370,10 @@ codeunit 50736 "AIRIQ API SR Create Memo"
             Quantity,
             1);
 
-        // Sold Value is the total for all return passengers.
+        // Sold Value is the per-passenger amount.
         Line.Validate(
             "Unit Price",
-            Source."Sold Value" / Source.PAX);
+            Source."Sold Value");
 
         // Original AIRIQ fields.
         Line."Travel Date" :=
@@ -487,10 +487,10 @@ codeunit 50736 "AIRIQ API SR Create Memo"
             Quantity,
             -Source.PAX);
 
-        // Spread the total cancellation charge across the returned PAX.
+        // Apply the per-passenger cancellation charge to the returned PAX.
         Line.Validate(
             "Unit Price",
-            Source."XXLN Charges" / Source.PAX);
+            Source."XXLN Charges");
 
         // Cancellation G/L must remain taxable.
         Line.Validate(
@@ -505,9 +505,8 @@ codeunit 50736 "AIRIQ API SR Create Memo"
         Line.TestField(
             "HSN/SAC Code");
 
-        SetReturnMetadata(
-            Line,
-            Source);
+        // Cancellation G/L lines must not receive staging metadata.
+        // Keep standard quantity, unit price, amount and GST only.
 
         Line.Modify(true);
     end;

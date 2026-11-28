@@ -507,9 +507,8 @@ codeunit 50715 "AIRIQ SR Create Memo"
         Line.TestField(
             "HSN/SAC Code");
 
-        SetReturnMetadata(
-            Line,
-            Source);
+        // Cancellation G/L lines must not receive staging metadata.
+        // Keep standard quantity, unit price, amount and GST only.
 
         Line.Modify(true);
     end;
