@@ -1,26 +1,35 @@
-
 codeunit 50700 "AIRIQ Return Credit Memo"
 {
-    Permissions = tabledata "Purchase Return" = rm,
-                  tabledata "Purchase Header" = rim,
-                  tabledata "Purchase Line" = rim;
+    Permissions =
+        tabledata "Purchase Return" = rm,
+        tabledata "Purchase Header" = rim,
+        tabledata "Purchase Line" = rim;
 
     [CommitBehavior(CommitBehavior::Error)]
-    procedure Create(SerialNo: Integer; var Header: Record "Purchase Header")
+    procedure Create(
+        SerialNo: Integer;
+        var Header: Record "Purchase Header")
     var
         Source: Record "Purchase Return";
         Vendor: Record Vendor;
+        OriginalInvoice: Record "Purch. Inv. Header";
+        OriginalLine: Record "Purch. Inv. Line";
+        InvoicedQty: Decimal;
         Item: Record Item;
         Line: Record "Purchase Line";
         Setup: Record "Purchases & Payables Setup";
         PostingSetup: Record "General Posting Setup";
-        GSTGroup: Record "GST Group";
-        Numbering: Codeunit "AIRIQ AQPR No. Mgt";
+        CancellationAccount: Record "G/L Account";
+        CancellationLine: Record "Purchase Line";
+        NoSeries: Codeunit "No. Series";
         GrossAmount: Decimal;
         ExpectedAmount: Decimal;
         AmountPrecision: Decimal;
     begin
-        // Lock source record before checking and creating memo.
+        // =========================================
+        // LOCK SOURCE AND CHECK DUPLICATE
+        // =========================================
+
         Source.LockTable();
 
         if not Source.Get(SerialNo) then
@@ -33,6 +42,34 @@ codeunit 50700 "AIRIQ Return Credit Memo"
         Source.TestField(Airline);
         Source.TestField(PNR);
         Source.TestField("Purchase Date");
+
+        // =========================================
+        // FIND ORIGINAL POSTED PURCHASE INVOICE
+        // =========================================
+
+        if not Source.FindOriginalPostedInvoice(
+            OriginalInvoice,
+            OriginalLine,
+            InvoicedQty)
+        then
+            Error(
+                'No posted purchase invoice found for PNR %1.',
+                Source.PNR);
+
+        if Source.Pax > InvoicedQty then
+            Error(
+                'Return PAX %1 exceeds original invoiced quantity %2 for PNR %3 on invoice %4.',
+                Source.Pax,
+                InvoicedQty,
+                Source.PNR,
+                OriginalInvoice."No.");
+
+        Source.ApplyPostedPurchaseValues(
+            OriginalLine);
+
+        // =========================================
+        // SOURCE FINANCIAL VALIDATIONS
+        // =========================================
 
         if (Source.Pax <= 0) or
            (Source.Rate < 0) or
@@ -51,54 +88,32 @@ codeunit 50700 "AIRIQ Return Credit Memo"
         // VENDOR MATCHING
         // =========================================
 
-        Vendor.Reset();
-        Vendor.SetRange(Name, Source.Airline);
+        Vendor.Get(
+            OriginalInvoice."Buy-from Vendor No.");
 
-        if Vendor.IsEmpty() then
+        if Vendor.Name <> Source.Airline then
             Error(
-                'No Vendor matches Airline "%1". Configure the Vendor name before creating the credit memo.',
-                Source.Airline);
-
-        if Vendor.Count() <> 1 then
-            Error(
-                'More than one Vendor matches Airline "%1". Resolve duplicate Vendor names.',
-                Source.Airline);
-
-        Vendor.FindFirst();
+                'Purchase Return Airline %1 does not match original invoice vendor %2.',
+                Source.Airline,
+                Vendor.Name);
 
         Vendor.TestField("Vendor Posting Group");
         Vendor.TestField("Gen. Bus. Posting Group");
-        Vendor.TestField(Blocked, Vendor.Blocked::" ");
+
+        Vendor.TestField(
+            Blocked,
+            Vendor.Blocked::" ");
 
         // =========================================
         // ITEM MATCHING BY PNR
         // =========================================
 
-        Item.Reset();
-        Item.SetRange(Description, Source.PNR);
-
-        if Item.IsEmpty() then
-            Error(
-                'No Item has Description (PNR) "%1". Run the existing AIRIQ item creation process first.',
-                Source.PNR);
-
-        if Item.Count() <> 1 then
-            Error(
-                'More than one Item has Description (PNR) "%1". Resolve the ambiguous PNR.',
-                Source.PNR);
-
-        Item.FindFirst();
+        Item.Get(OriginalLine."No.");
 
         Item.TestField(Blocked, false);
-        Item.TestField("Gen. Prod. Posting Group");
-        Item.TestField("GST Group Code");
-        Item.TestField("HSN/SAC Code");
 
-        if not GSTGroup.Get(Item."GST Group Code") then
-            Error(
-                'GST Group %1 for Item %2 is missing.',
-                Item."GST Group Code",
-                Item."No.");
+        Item.TestField(
+            "Gen. Prod. Posting Group");
 
         if not PostingSetup.Get(
             Vendor."Gen. Bus. Posting Group",
@@ -109,18 +124,42 @@ codeunit 50700 "AIRIQ Return Credit Memo"
                 Vendor."Gen. Bus. Posting Group",
                 Item."Gen. Prod. Posting Group");
 
-        PostingSetup.TestField("Purch. Credit Memo Account");
+        PostingSetup.TestField(
+            "Purch. Credit Memo Account");
 
         // =========================================
         // PURCHASE SETUP
         // =========================================
 
         Setup.Get();
-        Setup.TestField("Credit Memo Nos.");
-        Setup.TestField("Posted Credit Memo Nos.");
+
+        Setup.TestField(
+            "Credit Memo Nos.");
+
+        Setup.TestField(
+            "Posted Credit Memo Nos.");
+
+        Setup.TestField(
+            "Purchase Cancellation G/L");
+
+        CancellationAccount.Get(
+            Setup."Purchase Cancellation G/L");
+
+        CancellationAccount.TestField(
+            "Direct Posting",
+            true);
+
+        CancellationAccount.TestField(
+            Blocked,
+            false);
+
+        CancellationAccount.TestField(
+            "Account Type",
+            CancellationAccount."Account Type"::Posting);
 
         // =========================================
         // CREATE PURCHASE CREDIT MEMO HEADER
+        // STANDARD BC NO. SERIES - AIRIQ-AQPR
         // =========================================
 
         Clear(Header);
@@ -129,7 +168,16 @@ codeunit 50700 "AIRIQ Return Credit Memo"
         Header."Document Type" :=
             Header."Document Type"::"Credit Memo";
 
+        Header."No. Series" := 'AIRIQ-AQPR';
+
+        Header."No." :=
+            NoSeries.GetNextNo(Header."No. Series");
+
         Header.Insert(true);
+
+        // =========================================
+        // VENDOR AND DATE MAPPING
+        // =========================================
 
         Header.Validate(
             "Buy-from Vendor No.",
@@ -139,19 +187,40 @@ codeunit 50700 "AIRIQ Return Credit Memo"
             "Document Date",
             DT2Date(Source."Purchase Date"));
 
+        Header.Validate(
+            "Pay-to Vendor No.",
+            OriginalInvoice."Pay-to Vendor No.");
+
+        Header.Validate(
+            "Currency Code",
+            OriginalInvoice."Currency Code");
+
+        Header.Validate(
+            "Location Code",
+            'SILIGURI');
+
+        // =========================================
+        // ORIGINAL POSTED PURCHASE INVOICE LINK
+        // =========================================
+
+        Header."AIRIQ Original Purch Invoice" :=
+            OriginalInvoice."No.";
+
+        LinkOpenInvoice(
+            Header,
+            OriginalInvoice);
+
         // Posting Date remains the standard BC Work Date.
+
+        // =========================================
+        // CUSTOM HEADER FIELD MAPPING
+        // =========================================
 
         Header."AIRIQ Return Serial No." :=
             Source."Serial No.";
 
         Header."AIRIQ Voucher Number" :=
             Source."Voucher Number";
-
-        Header."AIRIQ Entry Date" :=
-            Source."Entry Date";
-
-        Header."AIRIQ Purchase Date" :=
-            Source."Purchase Date";
 
         Header."AIRIQ Reference" :=
             Source."Reference";
@@ -162,9 +231,15 @@ codeunit 50700 "AIRIQ Return Credit Memo"
         Header."AIRIQ Airline ID" :=
             Source."Airline ID";
 
+        // =========================================
+        // FIXED VENDOR CREDIT MEMO NUMBER
+        // REUSE AIRIQ-AQPR GENERATED DOCUMENT NO.
+        // NO SECOND NUMBER SERIES CONSUMPTION
+        // =========================================
+
         Header.Validate(
             "Vendor Cr. Memo No.",
-            Numbering.NextNumber());
+            Header."No.");
 
         Header.Modify(true);
 
@@ -172,32 +247,43 @@ codeunit 50700 "AIRIQ Return Credit Memo"
         // CALCULATE PURCHASE RETURN AMOUNT
         // =========================================
 
-        AmountPrecision := GetAmountPrecision(Header);
+        AmountPrecision :=
+            GetAmountPrecision(Header);
 
         GrossAmount :=
-            Round(Source.Pax * Source.Rate, AmountPrecision);
+            Round(
+                Source.Pax * Source.Rate,
+                AmountPrecision);
 
-        if Source."XXLN Charges" > GrossAmount then
+        if Round(
+            Source.Pax * Source."XXLN Charges",
+            AmountPrecision) > GrossAmount
+        then
             Error(
                 'Purchase Return %1: XXLN Charges %2 cannot exceed Gross Amount %3.',
                 SerialNo,
-                Source."XXLN Charges",
+                Source.Pax * Source."XXLN Charges",
                 GrossAmount);
 
         ExpectedAmount :=
             Round(
-                GrossAmount - Source."XXLN Charges",
+                GrossAmount -
+                Round(
+                    Source.Pax * Source."XXLN Charges",
+                    AmountPrecision),
                 AmountPrecision);
 
-        if ExpectedAmount <> Round(Source.Amount, AmountPrecision) then
+        if ExpectedAmount <>
+           Round(Source.Amount, AmountPrecision)
+        then
             Error(
-                'Purchase Return %1: Source Amount %2 does not match calculated Amount %3. Formula: (Pax x Rate) - XXLN Charges.',
+                'Purchase Return %1: Source Amount %2 does not match calculated Amount %3. Formula: Pax x (Rate - XXLN Charges per Pax).',
                 SerialNo,
                 Source.Amount,
                 ExpectedAmount);
 
         // =========================================
-        // CREATE PURCHASE CREDIT MEMO LINE
+        // CREATE PURCHASE CREDIT MEMO ITEM LINE
         // =========================================
 
         Line.Init();
@@ -210,52 +296,44 @@ codeunit 50700 "AIRIQ Return Credit Memo"
 
         Line."Line No." := 10000;
 
-        Line.Validate(Type, Line.Type::Item);
+        Line.Validate(
+            Type,
+            Line.Type::Item);
 
-        Line.Validate("No.", Item."No.");
+        Line.Validate(
+            "No.",
+            Item."No.");
 
         Line.Validate(
             "Location Code",
             'SILIGURI');
 
-        // Quantity = Number of passengers
-        Line.Validate(Quantity, Source.Pax);
+        // One Item Line with total PAX.
 
-        // Unit Cost = Rate per passenger
+        Line.Validate(
+            Quantity,
+            Source.Pax);
+
+        // Direct Unit Cost = Rate per PAX.
+
         Line.Validate(
             "Direct Unit Cost",
             Source.Rate);
 
-        Line.Validate("Line Discount %", 0);
-
-        Line.Validate("Allow Invoice Disc.", false);
-
-        // =========================================
-        // XXLN CHARGES DEDUCTION
-        // =========================================
-        // Gross Amount = Pax x Rate
-        // Final Amount = Gross Amount - XXLN Charges
-        //
-        // Standard BC Line Discount Amount is used
-        // to reduce the financial line amount.
-        // =========================================
+        Line.Validate(
+            "Line Discount %",
+            0);
 
         Line.Validate(
-            "Line Discount Amount",
-            Source."XXLN Charges");
+            "Allow Invoice Disc.",
+            false);
 
-        // Validate standard BC financial amount.
-        if Round(Line."Line Amount", AmountPrecision) <>
-           Round(Source.Amount, AmountPrecision)
-        then
-            Error(
-                'Purchase Return %1: BC Line Amount %2 differs from Source Amount %3 after XXLN deduction.',
-                SerialNo,
-                Line."Line Amount",
-                Source.Amount);
+        // No GST on Item Line.
+
+        ClearLineGST(Line);
 
         // =========================================
-        // AIRIQ CUSTOM FIELD MAPPING
+        // AIRIQ CUSTOM ITEM LINE FIELD MAPPING
         // =========================================
 
         Line."AIRIQ PNR" :=
@@ -315,16 +393,46 @@ codeunit 50700 "AIRIQ Return Credit Memo"
         Line."Sample Airline" :=
             Source.Airline;
 
-        // Insert line after all calculations and mappings.
+        // Insert after all calculations and mappings.
+
         Line.Insert(true);
 
-        Line.Get(Header."Document Type", Header."No.", 10000);
-        if Round(Line."Line Amount", AmountPrecision) <>
-           Round(Source.Amount, AmountPrecision)
+        // =========================================
+        // CREATE CANCELLATION G/L ACCOUNT LINE
+        // =========================================
+
+        AddCancellationLine(
+            Header,
+            Source,
+            CancellationAccount,
+            CancellationLine);
+
+        // =========================================
+        // FINAL CREDIT MEMO AMOUNT VALIDATION
+        // =========================================
+
+        Line.Get(
+            Header."Document Type",
+            Header."No.",
+            10000);
+
+        CancellationLine.Get(
+            Header."Document Type",
+            Header."No.",
+            20000);
+
+        if Round(
+            Line."Line Amount" +
+            CancellationLine."Line Amount",
+            AmountPrecision) <>
+            Round(Source.Amount, AmountPrecision)
         then
             Error(
-                'Purchase Return %1: persisted BC Line Amount %2 differs from Source Amount %3.',
-                SerialNo, Line."Line Amount", Source.Amount);
+                'Purchase Return %1: combined BC line amount %2 differs from source amount %3.',
+                SerialNo,
+                Line."Line Amount" +
+                CancellationLine."Line Amount",
+                Source.Amount);
 
         // =========================================
         // UPDATE PURCHASE RETURN SOURCE
@@ -341,23 +449,157 @@ codeunit 50700 "AIRIQ Return Credit Memo"
         Source.Modify(true);
     end;
 
-    // =========================================
+    // =============================================
+    // LINK ORIGINAL POSTED PURCHASE INVOICE
+    // USING STANDARD BC APPLICATION FIELDS
+    // =============================================
+
+    local procedure LinkOpenInvoice(
+        var Header: Record "Purchase Header";
+        OriginalInvoice: Record "Purch. Inv. Header")
+    var
+        VendorEntry: Record "Vendor Ledger Entry";
+    begin
+        VendorEntry.SetRange(
+            "Vendor No.",
+            OriginalInvoice."Pay-to Vendor No.");
+
+        VendorEntry.SetRange(
+            "Document Type",
+            VendorEntry."Document Type"::Invoice);
+
+        VendorEntry.SetRange(
+            "Document No.",
+            OriginalInvoice."No.");
+
+        VendorEntry.SetRange(
+            Open,
+            true);
+
+        // Paid or closed invoices retain the
+        // custom original invoice reference.
+        // Do not force application to a closed entry.
+
+        if not VendorEntry.FindFirst() then
+            exit;
+
+        if VendorEntry.Count() <> 1 then
+            Error(
+                'Original purchase invoice %1 has multiple open vendor ledger entries.',
+                OriginalInvoice."No.");
+
+        Header.Validate(
+            "Applies-to Doc. Type",
+            Header."Applies-to Doc. Type"::Invoice);
+
+        Header.Validate(
+            "Applies-to Doc. No.",
+            OriginalInvoice."No.");
+    end;
+
+    // =============================================
+    // CANCELLATION G/L ACCOUNT LINE
+    // =============================================
+
+    local procedure AddCancellationLine(
+        Header: Record "Purchase Header";
+        Source: Record "Purchase Return";
+        Account: Record "G/L Account";
+        var Line: Record "Purchase Line")
+    begin
+        Clear(Line);
+        Line.Init();
+
+        Line."Document Type" :=
+            Header."Document Type";
+
+        Line."Document No." :=
+            Header."No.";
+
+        Line."Line No." := 20000;
+
+        Line.Validate(
+            Type,
+            Line.Type::"G/L Account");
+
+        Line.Validate(
+            "No.",
+            Account."No.");
+
+        Line.Validate(
+            "Location Code",
+            'SILIGURI');
+
+        Line.Validate(
+            "Unit of Measure Code",
+            'PAX');
+
+        // Negative Quantity = Negative PAX.
+
+        Line.Validate(
+            Quantity,
+            -Source.Pax);
+
+        // Cancellation Charge per PAX.
+        // Do not divide by PAX.
+
+        Line.Validate(
+            "Direct Unit Cost",
+            Source."XXLN Charges");
+
+        Line.Validate(
+            "Line Discount %",
+            0);
+
+        Line.Validate(
+            "Allow Invoice Disc.",
+            false);
+
+        // No GST on Cancellation G/L Line.
+
+        ClearLineGST(Line);
+
+        // Do not copy any staging custom metadata
+        // to the Cancellation G/L Account Line.
+
+        Line.Insert(true);
+    end;
+
+    // =============================================
+    // REMOVE GST CLASSIFICATION FROM LINE
+    // =============================================
+
+    local procedure ClearLineGST(
+        var Line: Record "Purchase Line")
+    begin
+        Line.Validate(
+            "GST Group Code",
+            '');
+
+        Line.Validate(
+            "HSN/SAC Code",
+            '');
+    end;
+
+    // =============================================
     // CURRENCY AMOUNT ROUNDING PRECISION
-    // =========================================
+    // =============================================
 
     local procedure GetAmountPrecision(
         Header: Record "Purchase Header"): Decimal
     var
         Currency: Record Currency;
     begin
-        Currency.Initialize(Header."Currency Code");
+        Currency.Initialize(
+            Header."Currency Code");
 
-        exit(Currency."Amount Rounding Precision");
+        exit(
+            Currency."Amount Rounding Precision");
     end;
 
-    // =========================================
+    // =============================================
     // DUPLICATE CREDIT MEMO PROTECTION
-    // =========================================
+    // =============================================
 
     local procedure CheckDuplicate(
         Source: Record "Purchase Return")
@@ -365,6 +607,8 @@ codeunit 50700 "AIRIQ Return Credit Memo"
         Header: Record "Purchase Header";
         Posted: Record "Purch. Cr. Memo Hdr.";
     begin
+        // Check existing posted credit memo.
+
         Posted.SetRange(
             "AIRIQ Return Serial No.",
             Source."Serial No.");
@@ -374,6 +618,8 @@ codeunit 50700 "AIRIQ Return Credit Memo"
                 'Purchase Return %1 already has posted Purchase Credit Memo %2.',
                 Source."Serial No.",
                 Posted."No.");
+
+        // Check existing unposted credit memo.
 
         Header.SetRange(
             "Document Type",
@@ -389,6 +635,8 @@ codeunit 50700 "AIRIQ Return Credit Memo"
                 Source."Serial No.",
                 Header."No.");
 
+        // Check existing Vendor Credit Memo Number.
+
         if Source."AIRIQ Vendor Cr. Memo No." <> '' then begin
 
             Posted.Reset();
@@ -403,7 +651,8 @@ codeunit 50700 "AIRIQ Return Credit Memo"
                     Source."Serial No.",
                     Posted."No.");
 
-            Header.SetRange("AIRIQ Return Serial No.");
+            Header.SetRange(
+                "AIRIQ Return Serial No.");
 
             Header.SetRange(
                 "Vendor Cr. Memo No.",
@@ -415,6 +664,8 @@ codeunit 50700 "AIRIQ Return Credit Memo"
                     Source."Serial No.",
                     Header."No.");
         end;
+
+        // Prevent recreation of an already used source.
 
         if Source."AIRIQ Credit Memo Created" or
            (Source."AIRIQ Credit Memo No." <> '') or

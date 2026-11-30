@@ -7,6 +7,7 @@ codeunit 50702 "AIRIQ Return Posting"
     var
         Source: Record "Purchase Return";
         Posted: Record "Purch. Cr. Memo Hdr.";
+        OriginalInvoice: Record "Purch. Inv. Header";
     begin
         if PurchaseHeader."AIRIQ Return Serial No." = 0 then
             exit;
@@ -14,6 +15,16 @@ codeunit 50702 "AIRIQ Return Posting"
         if not Source.Get(PurchaseHeader."AIRIQ Return Serial No.") then
             Error('Source Purchase Return %1 is missing. Restore the source before posting.', PurchaseHeader."AIRIQ Return Serial No.");
         Source.TestField("AIRIQ Credit Memo No.", PurchaseHeader."No.");
+        if PurchaseHeader."AIRIQ Original Purch Invoice" <> '' then begin
+            OriginalInvoice.Get(PurchaseHeader."AIRIQ Original Purch Invoice");
+            PurchaseHeader.TestField("Buy-from Vendor No.", OriginalInvoice."Buy-from Vendor No.");
+            PurchaseHeader.TestField("Pay-to Vendor No.", OriginalInvoice."Pay-to Vendor No.");
+            PurchaseHeader.TestField("Currency Code", OriginalInvoice."Currency Code");
+            if PurchaseHeader."Applies-to Doc. No." <> '' then begin
+                PurchaseHeader.TestField("Applies-to Doc. Type", PurchaseHeader."Applies-to Doc. Type"::Invoice);
+                PurchaseHeader.TestField("Applies-to Doc. No.", OriginalInvoice."No.");
+            end;
+        end;
         PurchaseHeader.TestField("Vendor Cr. Memo No.", Source."AIRIQ Vendor Cr. Memo No.");
         Posted.SetRange("AIRIQ Return Serial No.", Source."Serial No.");
         if Posted.FindFirst() then
@@ -25,6 +36,7 @@ codeunit 50702 "AIRIQ Return Posting"
     begin
         if PurchHeader."AIRIQ Return Serial No." = 0 then
             exit;
+        PurchCrMemoHdr."AIRIQ Original Purch Invoice" := PurchHeader."AIRIQ Original Purch Invoice";
         PurchCrMemoHdr."AIRIQ Return Serial No." := PurchHeader."AIRIQ Return Serial No.";
         PurchCrMemoHdr."AIRIQ Voucher Number" := PurchHeader."AIRIQ Voucher Number";
         PurchCrMemoHdr."AIRIQ Entry Date" := PurchHeader."AIRIQ Entry Date";
@@ -40,6 +52,11 @@ codeunit 50702 "AIRIQ Return Posting"
     begin
         if PurchCrMemoHdr."AIRIQ Return Serial No." = 0 then
             exit;
+        if PurchLine.Type <> PurchLine.Type::Item then
+            exit;
+        PurchCrMemoLine."Sample Entry Date" := PurchLine."Sample Entry Date";
+        PurchCrMemoLine."Sample Purchase Date" := PurchLine."Sample Purchase Date";
+        PurchCrMemoLine."Sample Airline" := PurchLine."Sample Airline";
         PurchCrMemoLine."AIRIQ PNR" := PurchLine."AIRIQ PNR";
         PurchCrMemoLine."Sample Sector" := PurchLine."Sample Sector";
         PurchCrMemoLine."AIRIQ Country" := PurchLine."AIRIQ Country";

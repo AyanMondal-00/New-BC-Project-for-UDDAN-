@@ -1,4 +1,3 @@
-
 table 50302 "Purchase Return"
 {
     Caption = 'Purchase Return';
@@ -104,6 +103,11 @@ table 50302 "Purchase Return"
         {
             Caption = 'PNR';
             DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            begin
+                RefreshPostedPurchaseValues();
+            end;
         }
 
         field(12; Reference; Text[100])
@@ -184,10 +188,16 @@ table 50302 "Purchase Return"
         {
             Caption = 'XXLN Charges';
             DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            begin
+                Rec.Amount :=
+                    Rec.Pax * (Rec.Rate - Rec."XXLN Charges");
+            end;
         }
 
         // =========================================
-        // AMOUNT = RATE * PAX
+        // AMOUNT = PAX * (RATE - XXLN CHARGES PER PAX)
         // =========================================
 
         field(20; Amount; Decimal)
@@ -262,10 +272,13 @@ table 50302 "Purchase Return"
         if "Serial No." = 0 then
             "Serial No." := GetNextSerialNo();
 
+        RefreshPostedPurchaseValues();
+
         if Rate = 0 then
             Rate := "Base Fare" + Others;
+
         if Amount = 0 then
-            Amount := Rate * Pax;
+            Amount := Pax * (Rate - "XXLN Charges");
     end;
 
     // =========================================
@@ -276,47 +289,136 @@ table 50302 "Purchase Return"
     begin
         Rec.Rate := Rec."Base Fare" + Rec.Others;
 
-        Rec.Amount := Rec.Rate * Rec.Pax;
+        Rec.Amount :=
+            Rec.Pax * (Rec.Rate - Rec."XXLN Charges");
     end;
 
     // =========================================
-    // EXISTING SERIAL NUMBER LOGIC
+    // REFRESH POSTED PURCHASE INVOICE VALUES
+    // =========================================
+
+    procedure RefreshPostedPurchaseValues()
+    var
+        OriginalInvoice: Record "Purch. Inv. Header";
+        OriginalLine: Record "Purch. Inv. Line";
+        InvoicedQty: Decimal;
+    begin
+        if FindOriginalPostedInvoice(
+            OriginalInvoice,
+            OriginalLine,
+            InvoicedQty)
+        then
+            ApplyPostedPurchaseValues(OriginalLine);
+    end;
+
+    // =========================================
+    // FIND ORIGINAL POSTED PURCHASE INVOICE
+    // USING PNR
+    // =========================================
+
+    procedure FindOriginalPostedInvoice(
+        var OriginalInvoice: Record "Purch. Inv. Header";
+        var OriginalLine: Record "Purch. Inv. Line";
+        var InvoicedQty: Decimal): Boolean
+    var
+        PostedLine: Record "Purch. Inv. Line";
+    begin
+        Clear(OriginalInvoice);
+        Clear(OriginalLine);
+
+        InvoicedQty := 0;
+
+        if PNR = '' then
+            exit(false);
+
+        PostedLine.SetRange(
+            Type,
+            PostedLine.Type::Item);
+
+        PostedLine.SetRange("No.", PNR);
+
+        PostedLine.SetFilter(Quantity, '>0');
+
+        if not PostedLine.FindSet() then
+            exit(false);
+
+        OriginalLine := PostedLine;
+
+        OriginalInvoice.Get(
+            OriginalLine."Document No.");
+
+        repeat
+            if PostedLine."Document No." <>
+               OriginalInvoice."No."
+            then
+                Error(
+                    'PNR %1 matches multiple posted purchase invoices (%2 and %3). A unique original invoice is required.',
+                    PNR,
+                    OriginalInvoice."No.",
+                    PostedLine."Document No.");
+
+            if
+                (PostedLine."Sample Base Fare" <>
+                 OriginalLine."Sample Base Fare") or
+                (PostedLine."Sample Other Charges" <>
+                 OriginalLine."Sample Other Charges")
+            then
+                Error(
+                    'Posted purchase invoice %1 has different fares for PNR %2. Resolve the conflicting values before continuing.',
+                    OriginalInvoice."No.",
+                    PNR);
+
+            InvoicedQty += PostedLine.Quantity;
+
+        until PostedLine.Next() = 0;
+
+        exit(true);
+    end;
+
+    // =========================================
+    // APPLY ORIGINAL POSTED INVOICE VALUES
+    // =========================================
+
+    procedure ApplyPostedPurchaseValues(
+        OriginalLine: Record "Purch. Inv. Line")
+    begin
+        "Base Fare" :=
+            OriginalLine."Sample Base Fare";
+
+        Others :=
+            OriginalLine."Sample Other Charges";
+
+        CalculateReturnAmount();
+    end;
+
+    // =========================================
+    // STANDARD BC NUMBER SERIES - N-PCM
     // =========================================
 
     local procedure GetNextSerialNo(): Integer
     var
-        SerialCounter: Record "Purchase Return Serial Counter";
+        NoSeries: Codeunit "No. Series";
         PurchaseReturn: Record "Purchase Return";
-        LastUsedNo: Integer;
+        NextNoText: Code[20];
+        NextNo: Integer;
     begin
-        SerialCounter.LockTable();
-        PurchaseReturn.LockTable();
+        NextNoText :=
+            NoSeries.GetNextNo('N-PR');
 
-        PurchaseReturn.Reset();
-        PurchaseReturn.SetCurrentKey("Serial No.");
+        if not Evaluate(NextNo, NextNoText) then
+            Error(
+                'No. Series N-PR must generate a positive integer within 1 to 2147483647. Received: %1.',
+                NextNoText);
 
-        if not SerialCounter.Get('DEFAULT') then begin
-            SerialCounter.Init();
-            SerialCounter."Primary Key" := 'DEFAULT';
-            SerialCounter."Last Serial No." := 0;
-            SerialCounter.Insert();
-        end;
+        if NextNo <= 0 then
+            Error(
+                'No. Series N-PR must generate a positive Serial No.');
 
-        if PurchaseReturn.FindLast() then
-            if PurchaseReturn."Serial No." >
-               SerialCounter."Last Serial No."
-            then
-                SerialCounter."Last Serial No." :=
-                    PurchaseReturn."Serial No.";
+        if PurchaseReturn.Get(NextNo) then
+            Error(
+                'Purchase Return Serial No. %1 already exists. Check No. Series N-PR.',
+                NextNo);
 
-        LastUsedNo := SerialCounter."Last Serial No.";
-
-        if LastUsedNo >= 2147483647 then
-            Error('Purchase Return Serial No. limit reached.');
-
-        SerialCounter."Last Serial No." := LastUsedNo + 1;
-        SerialCounter.Modify();
-
-        exit(LastUsedNo + 1);
+        exit(NextNo);
     end;
 }

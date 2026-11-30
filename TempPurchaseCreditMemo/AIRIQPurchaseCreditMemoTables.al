@@ -32,6 +32,13 @@ tableextension 50700 "AIRIQ Return Purch Header" extends "Purchase Header"
             Caption = 'Narration';
             DataClassification = CustomerContent;
         }
+        field(50707; "AIRIQ Original Purch Invoice"; Code[20])
+        {
+            Caption = 'Original Posted Purchase Invoice No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+            TableRelation = "Purch. Inv. Header"."No.";
+        }
         field(50706; "AIRIQ Airline ID"; Code[20])
         {
             Caption = 'Airline ID';
