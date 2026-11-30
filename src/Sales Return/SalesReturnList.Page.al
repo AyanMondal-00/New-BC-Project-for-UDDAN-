@@ -214,6 +214,25 @@ page 50413 "Sales Return List"
     {
         area(Processing)
         {
+            action("Export to Excel")
+            {
+                ApplicationArea = All;
+                Caption = 'Export to Excel';
+                ToolTip = 'Export selected Normal Sales Return records with passenger names, IDs and types.';
+                Image = ExportToExcel;
+
+                trigger OnAction()
+                var
+                    ExportMgt: Codeunit "AIRIQ Normal SR Excel Export";
+                    SelectedSales: Record "Sales Return";
+                begin
+                    CurrPage.SaveRecord();
+                    SelectedSales.Copy(Rec);
+                    CurrPage.SetSelectionFilter(SelectedSales);
+                    ExportMgt.ExportToExcel(SelectedSales);
+                end;
+            }
+
             action("Refresh Posted Invoice Values")
             {
                 ApplicationArea = All;

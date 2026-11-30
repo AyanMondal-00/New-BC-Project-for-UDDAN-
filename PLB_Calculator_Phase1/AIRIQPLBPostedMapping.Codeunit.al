@@ -10,8 +10,7 @@ codeunit 50741 "AIRIQ PLB Posted Mapping"
         PurchInvHdr: Record "Purch. Inv. Header";
         PurchCrLine: Record "Purch. Cr. Memo Line";
         PurchCrHdr: Record "Purch. Cr. Memo Hdr.";
-        AirlineName: Text;
-        PNRFilter: Text;
+        VendorNo: Code[20];
         Basis: Text;
         TransType: Text;
         FromBooking: Date;
@@ -24,7 +23,6 @@ codeunit 50741 "AIRIQ PLB Posted Mapping"
         ReturnOthers: Decimal;
         PurchaseCount: Integer;
         ReturnCount: Integer;
-        VendorCount: Integer;
         Qty: Decimal;
         StateRec: Record State;
         AirlineStateName: Text[100];
@@ -32,22 +30,15 @@ codeunit 50741 "AIRIQ PLB Posted Mapping"
         if not Request.ReadFrom(FilterJson) then
             Error('Invalid PLB filter JSON.');
 
-        AirlineName := GetText(Request, 'airline');
-        if AirlineName = '' then
-            Error('Enter the exact Airline (Vendor) name before fetching.');
-
-        VendorRec.Reset();
-        VendorRec.SetRange(Name, AirlineName);
-        VendorCount := VendorRec.Count();
-        if VendorCount = 0 then
-            Error('No Vendor found for Airline name "%1".', AirlineName);
-        if VendorCount > 1 then
-            Error('Multiple Vendors found for Airline "%1". Please resolve duplicate Vendor names.', AirlineName);
-        VendorRec.FindFirst();
+        // PLB is vendor/date driven; PNR is deliberately not used.
+        VendorNo := CopyStr(GetText(Request, 'vendorNo'), 1, MaxStrLen(VendorNo));
+        if VendorNo = '' then
+            Error('Enter Vendor No. before fetching posted purchasing data.');
+        if not VendorRec.Get(VendorNo) then
+            Error('Vendor No. %1 does not exist.', VendorNo);
 
         Basis := GetText(Request, 'basis');
         TransType := GetText(Request, 'ttype');
-        PNRFilter := GetText(Request, 'ref');
         FromBooking := GetDate(Request, 'bfrom');
         ToBooking := GetDate(Request, 'bto');
         FromFlown := GetDate(Request, 'ffrom');
@@ -57,14 +48,17 @@ codeunit 50741 "AIRIQ PLB Posted Mapping"
             Error('Invalid Commission Basis: %1.', Basis);
         if not (TransType in ['purchase', 'return', 'both']) then
             Error('Invalid Transaction type: %1.', TransType);
-        CheckDateRange(FromBooking, ToBooking, 'Booking');
-        CheckDateRange(FromFlown, ToFlown, 'Flown');
+        // Require complete active date ranges: never accidentally fetch all periods.
+        if Basis in ['booking', 'combined'] then begin
+            CheckRequiredDateRange(FromBooking, ToBooking, 'Booking');
+        end;
+        if Basis in ['travel', 'combined'] then begin
+            CheckRequiredDateRange(FromFlown, ToFlown, 'Flown');
+        end;
 
         if TransType in ['purchase', 'both'] then begin
             PurchInvLine.Reset();
             PurchInvLine.SetRange(Type, PurchInvLine.Type::Item);
-            if PNRFilter <> '' then
-                PurchInvLine.SetRange("No.", PNRFilter);
             if PurchInvLine.FindSet() then
                 repeat
                     if PurchInvHdr.Get(PurchInvLine."Document No.") then
@@ -82,8 +76,6 @@ codeunit 50741 "AIRIQ PLB Posted Mapping"
         if TransType in ['return', 'both'] then begin
             PurchCrLine.Reset();
             PurchCrLine.SetRange(Type, PurchCrLine.Type::Item);
-            if PNRFilter <> '' then
-                PurchCrLine.SetRange("AIRIQ PNR", PNRFilter);
             if PurchCrLine.FindSet() then
                 repeat
                     if PurchCrHdr.Get(PurchCrLine."Document No.") then
@@ -117,7 +109,7 @@ codeunit 50741 "AIRIQ PLB Posted Mapping"
         Response.Add('ryq', Round(ReturnOthers, 0.01));
         Response.Add('purchaseLines', PurchaseCount);
         Response.Add('returnLines', ReturnCount);
-        Response.Add('message', StrSubstNo('Posted data fetched. Purchase lines: %1; Credit memo lines: %2. Base fare and Other Charges multiplied by line Pax/Quantity. Review actual figures before saving.', PurchaseCount, ReturnCount));
+        Response.Add('message', StrSubstNo('Vendor %1: matching posted purchase lines %2, credit memo lines %3. Amounts summed across all matching PNRs (Pax/Quantity applied).', VendorNo, PurchaseCount, ReturnCount));
         Response.WriteTo(FilterJson);
         exit(FilterJson);
     end;
@@ -145,9 +137,11 @@ codeunit 50741 "AIRIQ PLB Posted Mapping"
         exit(Result);
     end;
 
-    local procedure CheckDateRange(FromDate: Date; ToDate: Date; LabelText: Text)
+    local procedure CheckRequiredDateRange(FromDate: Date; ToDate: Date; LabelText: Text)
     begin
-        if (FromDate <> 0D) and (ToDate <> 0D) and (FromDate > ToDate) then
+        if (FromDate = 0D) or (ToDate = 0D) then
+            Error('%1 date From and To are required for PLB posted data fetch.', LabelText);
+        if FromDate > ToDate then
             Error('%1 date From cannot be later than To.', LabelText);
     end;
 

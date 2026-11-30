@@ -317,13 +317,6 @@ codeunit 50715 "AIRIQ SR Create Memo"
 
         Source.Modify(true);
 
-        Message(
-            'Sales Credit Memo %1 created successfully.\Original Posted Invoice: %2\Bill No.: %3\PNR: %4\Location Code: %5\Reference Invoice No.: %2\\Verify GST Statistics and Preview Posting before posting.',
-            Header."No.",
-            OriginalInvoice."No.",
-            Source."Bill No.",
-            Source.PNR,
-            Header."Location Code");
     end;
 
     // ==========================================

@@ -13,7 +13,7 @@
   <ReportSections>
     <ReportSection>
       <Body>
-        <Height>23.20cm</Height>
+        <Height>20.76cm</Height>
         <ReportItems>
           <Rectangle Name="RectPage1Header">
             <ReportItems>
@@ -26,7 +26,7 @@
                         <Value />
                         <Style>
                           <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>8pt</FontSize>
+                          <FontSize>7.2pt</FontSize>
                           <FontWeight>Normal</FontWeight>
                           <Color>#14233C</Color>
                         </Style>
@@ -36,8 +36,8 @@
                 </Paragraphs>
                 <Top>0cm</Top>
                 <Left>0cm</Left>
-                <Height>0.21cm</Height>
-                <Width>16.37cm</Width>
+                <Height>0.18cm</Height>
+                <Width>14.80cm</Width>
                 <Style>
                   <BackgroundColor>#1A74BA</BackgroundColor>
                   <Border>
@@ -54,7 +54,7 @@
                         <Value />
                         <Style>
                           <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>8pt</FontSize>
+                          <FontSize>7.2pt</FontSize>
                           <FontWeight>Normal</FontWeight>
                           <Color>#14233C</Color>
                         </Style>
@@ -63,9 +63,9 @@
                   </Paragraph>
                 </Paragraphs>
                 <Top>0cm</Top>
-                <Left>16.37cm</Left>
-                <Height>0.21cm</Height>
-                <Width>4.63cm</Width>
+                <Left>14.80cm</Left>
+                <Height>0.18cm</Height>
+                <Width>4.20cm</Width>
                 <Style>
                   <BackgroundColor>#F2666E</BackgroundColor>
                   <Border>
@@ -82,7 +82,7 @@
                         <Value>AIR</Value>
                         <Style>
                           <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>25pt</FontSize>
+                          <FontSize>22.5pt</FontSize>
                           <FontWeight>Bold</FontWeight>
                           <Color>#1A74BA</Color>
                         </Style>
@@ -91,7 +91,7 @@
                         <Value>iQ</Value>
                         <Style>
                           <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>25pt</FontSize>
+                          <FontSize>22.5pt</FontSize>
                           <FontWeight>Bold</FontWeight>
                           <Color>#F2666E</Color>
                         </Style>
@@ -99,10 +99,10 @@
                     </TextRuns>
                   </Paragraph>
                 </Paragraphs>
-                <Top>0.90cm</Top>
-                <Left>1.41cm</Left>
-                <Height>1.05cm</Height>
-                <Width>5.5cm</Width>
+                <Top>0.56cm</Top>
+                <Left>0cm</Left>
+                <Height>0.96cm</Height>
+                <Width>6.50cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -118,7 +118,7 @@
                         <Value>T R A V E L   P L A T F O R M</Value>
                         <Style>
                           <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>5.8pt</FontSize>
+                          <FontSize>5.4pt</FontSize>
                           <FontWeight>Bold</FontWeight>
                           <Color>#6B7A90</Color>
                         </Style>
@@ -126,10 +126,10 @@
                     </TextRuns>
                   </Paragraph>
                 </Paragraphs>
-                <Top>1.98cm</Top>
-                <Left>1.41cm</Left>
-                <Height>0.35cm</Height>
-                <Width>5.5cm</Width>
+                <Top>1.52cm</Top>
+                <Left>0cm</Left>
+                <Height>0.32cm</Height>
+                <Width>6.50cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -145,7 +145,7 @@
                         <Value>CREDIT NOTE</Value>
                         <Style>
                           <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>19pt</FontSize>
+                          <FontSize>17pt</FontSize>
                           <FontWeight>Bold</FontWeight>
                           <Color>#14233C</Color>
                         </Style>
@@ -156,10 +156,10 @@
                     </Style>
                   </Paragraph>
                 </Paragraphs>
-                <Top>0.90cm</Top>
-                <Left>11.0cm</Left>
-                <Height>0.85cm</Height>
-                <Width>8.59cm</Width>
+                <Top>0.56cm</Top>
+                <Left>11.00cm</Left>
+                <Height>0.80cm</Height>
+                <Width>8.00cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -175,7 +175,7 @@
                         <Value>Sales Return — Ticket Cancellation  ·  Original for Recipient</Value>
                         <Style>
                           <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>6.6pt</FontSize>
+                          <FontSize>6pt</FontSize>
                           <FontWeight>Normal</FontWeight>
                           <Color>#6B7A90</Color>
                         </Style>
@@ -186,10 +186,10 @@
                     </Style>
                   </Paragraph>
                 </Paragraphs>
-                <Top>1.88cm</Top>
-                <Left>9.0cm</Left>
-                <Height>0.42cm</Height>
-                <Width>10.59cm</Width>
+                <Top>1.42cm</Top>
+                <Left>8.50cm</Left>
+                <Height>0.38cm</Height>
+                <Width>10.50cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -207,7 +207,7 @@
                             <Value>CREDIT NOTE NO.</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -215,10 +215,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.18cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.35cm</Height>
-                    <Width>4.0cm</Width>
+                    <Top>0.16cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.32cm</Height>
+                    <Width>4.05cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -234,7 +234,7 @@
                             <Value>=First(Fields!CreditNoteNo.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>10.5pt</FontSize>
+                              <FontSize>10pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -242,10 +242,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.54cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.65cm</Height>
-                    <Width>4.0cm</Width>
+                    <Top>0.48cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.58cm</Height>
+                    <Width>4.05cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -261,7 +261,7 @@
                             <Value />
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -269,12 +269,12 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.22cm</Top>
-                    <Left>4.58cm</Left>
-                    <Height>0.94cm</Height>
-                    <Width>0.03cm</Width>
+                    <Top>0.18cm</Top>
+                    <Left>4.65cm</Left>
+                    <Height>0.86cm</Height>
+                    <Width>0.02cm</Width>
                     <Style>
-                      <BackgroundColor>#DCE6F0</BackgroundColor>
+                      <BackgroundColor>#D5E1EC</BackgroundColor>
                       <Border>
                         <Style>None</Style>
                       </Border>
@@ -289,7 +289,7 @@
                             <Value>REF NO.</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -297,10 +297,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.18cm</Top>
-                    <Left>4.82cm</Left>
-                    <Height>0.35cm</Height>
-                    <Width>3.8cm</Width>
+                    <Top>0.16cm</Top>
+                    <Left>4.96cm</Left>
+                    <Height>0.32cm</Height>
+                    <Width>4.00cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -316,7 +316,7 @@
                             <Value>=First(Fields!RefNo.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>10.5pt</FontSize>
+                              <FontSize>10pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -324,10 +324,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.54cm</Top>
-                    <Left>4.82cm</Left>
-                    <Height>0.65cm</Height>
-                    <Width>3.8cm</Width>
+                    <Top>0.48cm</Top>
+                    <Left>4.96cm</Left>
+                    <Height>0.58cm</Height>
+                    <Width>4.00cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -336,16 +336,16 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>2.60cm</Top>
-                <Left>1.41cm</Left>
-                <Height>1.38cm</Height>
-                <Width>8.93cm</Width>
+                <Top>2.18cm</Top>
+                <Left>0cm</Left>
+                <Height>1.22cm</Height>
+                <Width>9.32cm</Width>
                 <Style>
                   <BackgroundColor>#EAF3FB</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
@@ -360,7 +360,7 @@
                             <Value>CREDIT NOTE DATE</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -368,10 +368,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.18cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.35cm</Height>
-                    <Width>4.0cm</Width>
+                    <Top>0.16cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.32cm</Height>
+                    <Width>3.95cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -387,7 +387,7 @@
                             <Value>=First(Fields!CreditNoteDate.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>10.5pt</FontSize>
+                              <FontSize>9.5pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -395,10 +395,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.54cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.65cm</Height>
-                    <Width>4.0cm</Width>
+                    <Top>0.48cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.58cm</Height>
+                    <Width>3.95cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -414,7 +414,7 @@
                             <Value />
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -422,12 +422,12 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.22cm</Top>
-                    <Left>4.58cm</Left>
-                    <Height>0.94cm</Height>
-                    <Width>0.03cm</Width>
+                    <Top>0.18cm</Top>
+                    <Left>4.55cm</Left>
+                    <Height>0.86cm</Height>
+                    <Width>0.02cm</Width>
                     <Style>
-                      <BackgroundColor>#DCE6F0</BackgroundColor>
+                      <BackgroundColor>#D5E1EC</BackgroundColor>
                       <Border>
                         <Style>None</Style>
                       </Border>
@@ -442,7 +442,7 @@
                             <Value>PLACE OF SUPPLY</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -450,10 +450,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.18cm</Top>
-                    <Left>4.82cm</Left>
-                    <Height>0.35cm</Height>
-                    <Width>3.8cm</Width>
+                    <Top>0.16cm</Top>
+                    <Left>4.84cm</Left>
+                    <Height>0.32cm</Height>
+                    <Width>4.12cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -469,7 +469,7 @@
                             <Value>=First(Fields!PlaceOfSupply.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>9pt</FontSize>
+                              <FontSize>8.8pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -477,10 +477,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.54cm</Top>
-                    <Left>4.82cm</Left>
-                    <Height>0.65cm</Height>
-                    <Width>3.8cm</Width>
+                    <Top>0.48cm</Top>
+                    <Left>4.84cm</Left>
+                    <Height>0.58cm</Height>
+                    <Width>4.12cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -489,16 +489,16 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>2.60cm</Top>
-                <Left>10.66cm</Left>
-                <Height>1.38cm</Height>
-                <Width>8.93cm</Width>
+                <Top>2.18cm</Top>
+                <Left>9.68cm</Left>
+                <Height>1.22cm</Height>
+                <Width>9.32cm</Width>
                 <Style>
                   <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
@@ -513,7 +513,7 @@
                             <Value />
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -521,10 +521,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.24cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.66cm</Height>
-                    <Width>0.09cm</Width>
+                    <Top>0.22cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.64cm</Height>
+                    <Width>0.08cm</Width>
                     <Style>
                       <BackgroundColor>#1A74BA</BackgroundColor>
                       <Border>
@@ -541,7 +541,7 @@
                             <Value>AGAINST INVOICE NO.</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -549,10 +549,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.18cm</Top>
-                    <Left>0.68cm</Left>
-                    <Height>0.34cm</Height>
-                    <Width>3.80cm</Width>
+                    <Top>0.16cm</Top>
+                    <Left>0.62cm</Left>
+                    <Height>0.32cm</Height>
+                    <Width>3.90cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -568,7 +568,7 @@
                             <Value>=First(Fields!AgainstInvoiceNo.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8.2pt</FontSize>
+                              <FontSize>8pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -576,10 +576,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.52cm</Top>
-                    <Left>0.68cm</Left>
-                    <Height>0.48cm</Height>
-                    <Width>3.80cm</Width>
+                    <Top>0.48cm</Top>
+                    <Left>0.62cm</Left>
+                    <Height>0.46cm</Height>
+                    <Width>3.90cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -595,7 +595,7 @@
                             <Value>INVOICE DATE</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -603,9 +603,9 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.18cm</Top>
-                    <Left>4.68cm</Left>
-                    <Height>0.34cm</Height>
+                    <Top>0.16cm</Top>
+                    <Left>4.72cm</Left>
+                    <Height>0.32cm</Height>
                     <Width>3.50cm</Width>
                     <Style>
                       <Border>
@@ -622,17 +622,17 @@
                             <Value>=First(Fields!InvoiceDate.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8.2pt</FontSize>
-                              <FontWeight>Bold</FontWeight>
+                              <FontSize>8pt</FontSize>
+                              <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
                           </TextRun>
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.52cm</Top>
-                    <Left>4.68cm</Left>
-                    <Height>0.48cm</Height>
+                    <Top>0.48cm</Top>
+                    <Left>4.72cm</Left>
+                    <Height>0.46cm</Height>
                     <Width>3.50cm</Width>
                     <Style>
                       <Border>
@@ -649,7 +649,7 @@
                             <Value>PNR</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -657,9 +657,9 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.18cm</Top>
-                    <Left>8.38cm</Left>
-                    <Height>0.34cm</Height>
+                    <Top>0.16cm</Top>
+                    <Left>8.42cm</Left>
+                    <Height>0.32cm</Height>
                     <Width>3.00cm</Width>
                     <Style>
                       <Border>
@@ -676,7 +676,7 @@
                             <Value>=First(Fields!HeaderPNR.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8.2pt</FontSize>
+                              <FontSize>8pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -684,9 +684,9 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.52cm</Top>
-                    <Left>8.38cm</Left>
-                    <Height>0.48cm</Height>
+                    <Top>0.48cm</Top>
+                    <Left>8.42cm</Left>
+                    <Height>0.46cm</Height>
                     <Width>3.00cm</Width>
                     <Style>
                       <Border>
@@ -703,7 +703,7 @@
                             <Value>REASON</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -711,10 +711,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.18cm</Top>
-                    <Left>11.58cm</Left>
-                    <Height>0.34cm</Height>
-                    <Width>6.20cm</Width>
+                    <Top>0.16cm</Top>
+                    <Left>11.62cm</Left>
+                    <Height>0.32cm</Height>
+                    <Width>7.00cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -731,18 +731,18 @@
                             <Value>=First(Fields!Reason.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8.2pt</FontSize>
-                              <FontWeight>Bold</FontWeight>
+                              <FontSize>7.8pt</FontSize>
+                              <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
                           </TextRun>
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.52cm</Top>
-                    <Left>11.58cm</Left>
-                    <Height>0.48cm</Height>
-                    <Width>6.20cm</Width>
+                    <Top>0.48cm</Top>
+                    <Left>11.62cm</Left>
+                    <Height>0.46cm</Height>
+                    <Width>7.00cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -751,16 +751,16 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>4.14cm</Top>
-                <Left>1.41cm</Left>
-                <Height>1.15cm</Height>
-                <Width>18.18cm</Width>
+                <Top>3.58cm</Top>
+                <Left>0cm</Left>
+                <Height>1.10cm</Height>
+                <Width>19.00cm</Width>
                 <Style>
-                  <BackgroundColor>#F6F9FC</BackgroundColor>
+                  <BackgroundColor>#F7FAFD</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
@@ -775,7 +775,7 @@
                             <Value />
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -783,10 +783,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.30cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.35cm</Height>
-                    <Width>0.09cm</Width>
+                    <Top>0.24cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>0.08cm</Width>
                     <Style>
                       <BackgroundColor>#1A74BA</BackgroundColor>
                       <Border>
@@ -803,7 +803,7 @@
                             <Value>SELLER / ISSUED BY</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -811,10 +811,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.28cm</Top>
-                    <Left>0.60cm</Left>
-                    <Height>0.35cm</Height>
-                    <Width>7.80cm</Width>
+                    <Top>0.22cm</Top>
+                    <Left>0.56cm</Left>
+                    <Height>0.34cm</Height>
+                    <Width>8.30cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -831,7 +831,7 @@
                             <Value>=First(Fields!SellerName.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>10pt</FontSize>
+                              <FontSize>9.5pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -839,10 +839,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.70cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.48cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>0.60cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.44cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -858,7 +858,7 @@
                             <Value>=First(Fields!SellerAddress1.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.4pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -866,10 +866,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.20cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.36cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>1.08cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.34cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -885,7 +885,7 @@
                             <Value>=First(Fields!SellerAddress2.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.4pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -893,10 +893,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.54cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.36cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>1.42cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.34cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -912,7 +912,7 @@
                             <Value>=First(Fields!SellerAddress3.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.4pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -920,10 +920,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.88cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.36cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>1.76cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.34cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -939,7 +939,7 @@
                             <Value>GSTIN: </Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -948,7 +948,7 @@
                             <Value>=First(Fields!SellerGSTIN.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -956,10 +956,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>2.55cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.45cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>2.35cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.40cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -968,16 +968,16 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>5.46cm</Top>
-                <Left>1.41cm</Left>
-                <Height>3.28cm</Height>
-                <Width>8.93cm</Width>
+                <Top>4.86cm</Top>
+                <Left>0cm</Left>
+                <Height>2.96cm</Height>
+                <Width>9.32cm</Width>
                 <Style>
                   <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
@@ -992,7 +992,7 @@
                             <Value />
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -1000,10 +1000,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.30cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.35cm</Height>
-                    <Width>0.09cm</Width>
+                    <Top>0.24cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>0.08cm</Width>
                     <Style>
                       <BackgroundColor>#1A74BA</BackgroundColor>
                       <Border>
@@ -1020,7 +1020,7 @@
                             <Value>BILL TO</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -1028,10 +1028,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.28cm</Top>
-                    <Left>0.60cm</Left>
-                    <Height>0.35cm</Height>
-                    <Width>7.80cm</Width>
+                    <Top>0.22cm</Top>
+                    <Left>0.56cm</Left>
+                    <Height>0.34cm</Height>
+                    <Width>8.30cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -1048,7 +1048,7 @@
                             <Value>=First(Fields!CustomerName.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>10pt</FontSize>
+                              <FontSize>9.5pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -1056,10 +1056,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.70cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.48cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>0.60cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.44cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -1075,7 +1075,7 @@
                             <Value>=First(Fields!CustomerAddress1.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.4pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -1083,10 +1083,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.20cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.36cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>1.08cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.34cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -1102,7 +1102,7 @@
                             <Value>=First(Fields!CustomerAddress2.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.4pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -1110,10 +1110,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.54cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.36cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>1.42cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.34cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -1129,7 +1129,7 @@
                             <Value>=First(Fields!CustomerAddress3.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.4pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -1137,10 +1137,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.88cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.36cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>1.76cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.34cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -1156,7 +1156,7 @@
                             <Value>GSTIN: </Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -1165,7 +1165,7 @@
                             <Value>=First(Fields!CustomerGSTIN.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -1173,10 +1173,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>2.55cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.45cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>2.35cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.40cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -1185,16 +1185,16 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>5.46cm</Top>
-                <Left>10.66cm</Left>
-                <Height>3.28cm</Height>
-                <Width>8.93cm</Width>
+                <Top>4.86cm</Top>
+                <Left>9.68cm</Left>
+                <Height>2.96cm</Height>
+                <Width>9.32cm</Width>
                 <Style>
                   <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
@@ -1215,10 +1215,10 @@
                     </TextRuns>
                   </Paragraph>
                 </Paragraphs>
-                <Top>8.92cm</Top>
-                <Left>1.41cm</Left>
-                <Height>0.38cm</Height>
-                <Width>7.0cm</Width>
+                <Top>8.00cm</Top>
+                <Left>0cm</Left>
+                <Height>0.34cm</Height>
+                <Width>8.00cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -1234,7 +1234,7 @@
                         <Value>Ticket value is inclusive of GST</Value>
                         <Style>
                           <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>6pt</FontSize>
+                          <FontSize>5.8pt</FontSize>
                           <FontWeight>Normal</FontWeight>
                           <Color>#6B7A90</Color>
                         </Style>
@@ -1245,10 +1245,10 @@
                     </Style>
                   </Paragraph>
                 </Paragraphs>
-                <Top>8.92cm</Top>
-                <Left>11.0cm</Left>
-                <Height>0.38cm</Height>
-                <Width>8.59cm</Width>
+                <Top>8.00cm</Top>
+                <Left>10.50cm</Left>
+                <Height>0.34cm</Height>
+                <Width>8.50cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -1259,8 +1259,8 @@
             <KeepTogether>true</KeepTogether>
             <Top>0cm</Top>
             <Left>0cm</Left>
-            <Height>9.38cm</Height>
-            <Width>21.0cm</Width>
+            <Height>8.40cm</Height>
+            <Width>19.00cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -1271,39 +1271,39 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>1.18cm</Width>
+                  <Width>1.05cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3.10cm</Width>
+                  <Width>3.55cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.80cm</Width>
+                  <Width>1.85cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>2.15cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>1.35cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>0.95cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>2.00cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.40cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.10cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>1.80cm</Width>
+                  <Width>2.00cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>1.90cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>1.80cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>2.10cm</Width>
+                  <Width>2.20cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>0.68cm</Height>
+                  <Height>0.62cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1316,7 +1316,7 @@
                                   <Value>SL NO.</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>5.5pt</FontSize>
+                                    <FontSize>5.4pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#FFFFFF</Color>
                                   </Style>
@@ -1330,10 +1330,10 @@
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3pt</PaddingTop>
-                            <PaddingBottom>3pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.5pt</PaddingTop>
+                            <PaddingBottom>2.5pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1349,7 +1349,7 @@
                                   <Value>PASSENGER</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>5.5pt</FontSize>
+                                    <FontSize>5.4pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#FFFFFF</Color>
                                   </Style>
@@ -1363,10 +1363,10 @@
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3pt</PaddingTop>
-                            <PaddingBottom>3pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.5pt</PaddingTop>
+                            <PaddingBottom>2.5pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1382,7 +1382,7 @@
                                   <Value>PNR</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>5.5pt</FontSize>
+                                    <FontSize>5.4pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#FFFFFF</Color>
                                   </Style>
@@ -1396,10 +1396,10 @@
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3pt</PaddingTop>
-                            <PaddingBottom>3pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.5pt</PaddingTop>
+                            <PaddingBottom>2.5pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1415,7 +1415,7 @@
                                   <Value>TRAVEL DATE</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>5.5pt</FontSize>
+                                    <FontSize>5.4pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#FFFFFF</Color>
                                   </Style>
@@ -1429,10 +1429,10 @@
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3pt</PaddingTop>
-                            <PaddingBottom>3pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.5pt</PaddingTop>
+                            <PaddingBottom>2.5pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1448,7 +1448,7 @@
                                   <Value>SAC</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>5.5pt</FontSize>
+                                    <FontSize>5.4pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#FFFFFF</Color>
                                   </Style>
@@ -1462,10 +1462,10 @@
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3pt</PaddingTop>
-                            <PaddingBottom>3pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.5pt</PaddingTop>
+                            <PaddingBottom>2.5pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1481,7 +1481,7 @@
                                   <Value>QTY.</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>5.5pt</FontSize>
+                                    <FontSize>5.4pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#FFFFFF</Color>
                                   </Style>
@@ -1498,10 +1498,10 @@
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3pt</PaddingTop>
-                            <PaddingBottom>3pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.5pt</PaddingTop>
+                            <PaddingBottom>2.5pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1517,7 +1517,7 @@
                                   <Value>TKT VALUE</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>5.5pt</FontSize>
+                                    <FontSize>5.4pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#FFFFFF</Color>
                                   </Style>
@@ -1534,10 +1534,10 @@
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3pt</PaddingTop>
-                            <PaddingBottom>3pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.5pt</PaddingTop>
+                            <PaddingBottom>2.5pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1553,7 +1553,7 @@
                                   <Value>CANCEL CHG.</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>5.5pt</FontSize>
+                                    <FontSize>5.4pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#FFFFFF</Color>
                                   </Style>
@@ -1570,10 +1570,10 @@
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3pt</PaddingTop>
-                            <PaddingBottom>3pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.5pt</PaddingTop>
+                            <PaddingBottom>2.5pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1589,7 +1589,7 @@
                                   <Value>GST 18%</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>5.5pt</FontSize>
+                                    <FontSize>5.4pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#FFFFFF</Color>
                                   </Style>
@@ -1606,10 +1606,10 @@
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3pt</PaddingTop>
-                            <PaddingBottom>3pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.5pt</PaddingTop>
+                            <PaddingBottom>2.5pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1625,7 +1625,7 @@
                                   <Value>REFUND</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>5.5pt</FontSize>
+                                    <FontSize>5.4pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#FFFFFF</Color>
                                   </Style>
@@ -1642,10 +1642,10 @@
                               <Style>None</Style>
                             </Border>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3pt</PaddingTop>
-                            <PaddingBottom>3pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.5pt</PaddingTop>
+                            <PaddingBottom>2.5pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1653,7 +1653,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.66cm</Height>
+                  <Height>0.54cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -1667,9 +1667,9 @@
                                   <Value>=Fields!SlNo.Value</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
-                                    <Color>#14233C</Color>
+                                    <Color>#6B7A90</Color>
                                   </Style>
                                 </TextRun>
                               </TextRuns>
@@ -1681,15 +1681,15 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3.5pt</PaddingTop>
-                            <PaddingBottom>3.5pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.2pt</PaddingTop>
+                            <PaddingBottom>2.2pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1706,7 +1706,7 @@
                                   <Value>=Fields!PassengerName.Value</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.6pt</FontSize>
+                                    <FontSize>7.2pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -1720,15 +1720,15 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3.5pt</PaddingTop>
-                            <PaddingBottom>3.5pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.2pt</PaddingTop>
+                            <PaddingBottom>2.2pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1745,7 +1745,7 @@
                                   <Value>=Fields!LinePNR.Value</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -1759,15 +1759,15 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3.5pt</PaddingTop>
-                            <PaddingBottom>3.5pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.2pt</PaddingTop>
+                            <PaddingBottom>2.2pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1784,7 +1784,7 @@
                                   <Value>=Fields!TravelDate.Value</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -1798,15 +1798,15 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3.5pt</PaddingTop>
-                            <PaddingBottom>3.5pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.2pt</PaddingTop>
+                            <PaddingBottom>2.2pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1823,7 +1823,7 @@
                                   <Value>=Fields!SAC.Value</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -1837,15 +1837,15 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3.5pt</PaddingTop>
-                            <PaddingBottom>3.5pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.2pt</PaddingTop>
+                            <PaddingBottom>2.2pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1862,7 +1862,7 @@
                                   <Value>=Fields!Qty.Value</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -1879,15 +1879,15 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3.5pt</PaddingTop>
-                            <PaddingBottom>3.5pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.2pt</PaddingTop>
+                            <PaddingBottom>2.2pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1904,7 +1904,7 @@
                                   <Value>="₹" &amp; Format(Fields!TktValue.Value, "#,##0.00")</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -1921,15 +1921,15 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3.5pt</PaddingTop>
-                            <PaddingBottom>3.5pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.2pt</PaddingTop>
+                            <PaddingBottom>2.2pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1946,7 +1946,7 @@
                                   <Value>="₹" &amp; Format(Fields!CancelCharge.Value, "#,##0.00")</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -1963,15 +1963,15 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3.5pt</PaddingTop>
-                            <PaddingBottom>3.5pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.2pt</PaddingTop>
+                            <PaddingBottom>2.2pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -1988,7 +1988,7 @@
                                   <Value>="₹" &amp; Format(Fields!LineGST.Value, "#,##0.00")</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.6pt</FontSize>
+                                    <FontSize>7pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -2005,15 +2005,15 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3.5pt</PaddingTop>
-                            <PaddingBottom>3.5pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.2pt</PaddingTop>
+                            <PaddingBottom>2.2pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2030,7 +2030,7 @@
                                   <Value>="₹" &amp; Format(Fields!RefundAmount.Value, "#,##0.00")</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.6pt</FontSize>
+                                    <FontSize>7.2pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -2047,15 +2047,15 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>3.5pt</PaddingLeft>
-                            <PaddingRight>3.5pt</PaddingRight>
-                            <PaddingTop>3.5pt</PaddingTop>
-                            <PaddingBottom>3.5pt</PaddingBottom>
+                            <PaddingLeft>3pt</PaddingLeft>
+                            <PaddingRight>3pt</PaddingRight>
+                            <PaddingTop>2.2pt</PaddingTop>
+                            <PaddingBottom>2.2pt</PaddingBottom>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2083,6 +2083,7 @@
                 <TablixMember>
                   <KeepWithGroup>After</KeepWithGroup>
                   <RepeatOnNewPage>true</RepeatOnNewPage>
+                  <FixedData>true</FixedData>
                 </TablixMember>
                 <TablixMember>
                   <Group Name="TablixPassengers_Details">
@@ -2109,15 +2110,15 @@
               </Filter>
             </Filters>
             <KeepTogether>false</KeepTogether>
-            <Top>9.42cm</Top>
-            <Left>1.41cm</Left>
-            <Height>1.34cm</Height>
-            <Width>18.18cm</Width>
+            <Top>8.46cm</Top>
+            <Left>0cm</Left>
+            <Height>1.16cm</Height>
+            <Width>19.00cm</Width>
             <Style>
               <Border>
-                <Color>#DCE6F0</Color>
+                <Color>#D5E1EC</Color>
                 <Style>Solid</Style>
-                <Width>0.8pt</Width>
+                <Width>0.5pt</Width>
               </Border>
             </Style>
           </Tablix>
@@ -2138,10 +2139,10 @@
                 </TextRuns>
               </Paragraph>
             </Paragraphs>
-            <Top>11.06cm</Top>
-            <Left>1.41cm</Left>
-            <Height>0.36cm</Height>
-            <Width>18.18cm</Width>
+            <Top>9.90cm</Top>
+            <Left>0cm</Left>
+            <Height>0.34cm</Height>
+            <Width>19.00cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -2152,24 +2153,24 @@
             <TablixBody>
               <TablixColumns>
                 <TablixColumn>
-                  <Width>4.80cm</Width>
+                  <Width>5.00cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>2.20cm</Width>
                 </TablixColumn>
                 <TablixColumn>
-                  <Width>3.80cm</Width>
+                  <Width>4.00cm</Width>
+                </TablixColumn>
+                <TablixColumn>
+                  <Width>4.00cm</Width>
                 </TablixColumn>
                 <TablixColumn>
                   <Width>3.80cm</Width>
-                </TablixColumn>
-                <TablixColumn>
-                  <Width>3.58cm</Width>
                 </TablixColumn>
               </TablixColumns>
               <TablixRows>
                 <TablixRow>
-                  <Height>0.60cm</Height>
+                  <Height>0.56cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -2196,12 +2197,13 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#DCE6F0</Color>
+                              <Color>#D5E1EC</Color>
                               <Style>Solid</Style>
                               <Width>0.5pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>5pt</PaddingLeft>
+                            <PaddingLeft>6pt</PaddingLeft>
+                            <PaddingRight>6pt</PaddingRight>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2234,11 +2236,13 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#DCE6F0</Color>
+                              <Color>#D5E1EC</Color>
                               <Style>Solid</Style>
                               <Width>0.5pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>4pt</PaddingLeft>
+                            <PaddingRight>4pt</PaddingRight>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2271,12 +2275,13 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#DCE6F0</Color>
+                              <Color>#D5E1EC</Color>
                               <Style>Solid</Style>
                               <Width>0.5pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingRight>5pt</PaddingRight>
+                            <PaddingLeft>4pt</PaddingLeft>
+                            <PaddingRight>6pt</PaddingRight>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2309,12 +2314,13 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#DCE6F0</Color>
+                              <Color>#D5E1EC</Color>
                               <Style>Solid</Style>
                               <Width>0.5pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingRight>5pt</PaddingRight>
+                            <PaddingLeft>4pt</PaddingLeft>
+                            <PaddingRight>6pt</PaddingRight>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2347,12 +2353,13 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#DCE6F0</Color>
+                              <Color>#D5E1EC</Color>
                               <Style>Solid</Style>
                               <Width>0.5pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingRight>5pt</PaddingRight>
+                            <PaddingLeft>4pt</PaddingLeft>
+                            <PaddingRight>6pt</PaddingRight>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2360,7 +2367,7 @@
                   </TablixCells>
                 </TablixRow>
                 <TablixRow>
-                  <Height>0.60cm</Height>
+                  <Height>0.52cm</Height>
                   <TablixCells>
                     <TablixCell>
                       <CellContents>
@@ -2373,7 +2380,7 @@
                                   <Value>=Fields!TaxComponent.Value</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.8pt</FontSize>
+                                    <FontSize>7.2pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -2386,12 +2393,13 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingLeft>5pt</PaddingLeft>
+                            <PaddingLeft>6pt</PaddingLeft>
+                            <PaddingRight>6pt</PaddingRight>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2407,7 +2415,7 @@
                                   <Value>=Fields!TaxRate.Value</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.8pt</FontSize>
+                                    <FontSize>7.2pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -2423,11 +2431,13 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
+                            <PaddingLeft>4pt</PaddingLeft>
+                            <PaddingRight>4pt</PaddingRight>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2443,7 +2453,7 @@
                                   <Value>="(₹" &amp; Format(Fields!ReversedOnTickets.Value, "#,##0.00") &amp; ")"</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.8pt</FontSize>
+                                    <FontSize>7.2pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -2459,12 +2469,13 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingRight>5pt</PaddingRight>
+                            <PaddingLeft>4pt</PaddingLeft>
+                            <PaddingRight>6pt</PaddingRight>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2480,7 +2491,7 @@
                                   <Value>="₹" &amp; Format(Fields!OnCancelChg.Value, "#,##0.00")</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.8pt</FontSize>
+                                    <FontSize>7.2pt</FontSize>
                                     <FontWeight>Normal</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -2496,12 +2507,13 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingRight>5pt</PaddingRight>
+                            <PaddingLeft>4pt</PaddingLeft>
+                            <PaddingRight>6pt</PaddingRight>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2517,7 +2529,7 @@
                                   <Value>="₹" &amp; Format(Fields!NetGST.Value, "#,##0.00")</Value>
                                   <Style>
                                     <FontFamily>DejaVu Sans</FontFamily>
-                                    <FontSize>7.8pt</FontSize>
+                                    <FontSize>7.2pt</FontSize>
                                     <FontWeight>Bold</FontWeight>
                                     <Color>#14233C</Color>
                                   </Style>
@@ -2533,12 +2545,13 @@
                               <Style>None</Style>
                             </Border>
                             <BottomBorder>
-                              <Color>#E2E8F0</Color>
+                              <Color>#E6EEF5</Color>
                               <Style>Solid</Style>
-                              <Width>0.5pt</Width>
+                              <Width>0.45pt</Width>
                             </BottomBorder>
                             <VerticalAlign>Middle</VerticalAlign>
-                            <PaddingRight>5pt</PaddingRight>
+                            <PaddingLeft>4pt</PaddingLeft>
+                            <PaddingRight>6pt</PaddingRight>
                           </Style>
                         </Textbox>
                       </CellContents>
@@ -2561,6 +2574,7 @@
                 <TablixMember>
                   <KeepWithGroup>After</KeepWithGroup>
                   <RepeatOnNewPage>true</RepeatOnNewPage>
+                  <FixedData>true</FixedData>
                 </TablixMember>
                 <TablixMember>
                   <Group Name="TablixGST_Details">
@@ -2582,15 +2596,15 @@
               </Filter>
             </Filters>
             <KeepTogether>true</KeepTogether>
-            <Top>11.46cm</Top>
-            <Left>1.41cm</Left>
-            <Height>1.20cm</Height>
-            <Width>18.18cm</Width>
+            <Top>10.28cm</Top>
+            <Left>0cm</Left>
+            <Height>1.08cm</Height>
+            <Width>19.00cm</Width>
             <Style>
               <Border>
-                <Color>#DCE6F0</Color>
+                <Color>#D5E1EC</Color>
                 <Style>Solid</Style>
-                <Width>0.8pt</Width>
+                <Width>0.5pt</Width>
               </Border>
             </Style>
           </Tablix>
@@ -2604,7 +2618,7 @@
                     <Value>GST charged under Rule 32(3), CGST Rules, 2017 on the cancelled tickets is reversed (Sec. 34, CGST Act); GST @ 18% (SAC 998555) is charged on cancellation charges.</Value>
                     <Style>
                       <FontFamily>DejaVu Sans</FontFamily>
-                      <FontSize>5.6pt</FontSize>
+                      <FontSize>5.4pt</FontSize>
                       <FontWeight>Normal</FontWeight>
                       <Color>#6B7A90</Color>
                     </Style>
@@ -2612,10 +2626,10 @@
                 </TextRuns>
               </Paragraph>
             </Paragraphs>
-            <Top>12.74cm</Top>
-            <Left>1.41cm</Left>
-            <Height>0.42cm</Height>
-            <Width>18.18cm</Width>
+            <Top>11.44cm</Top>
+            <Left>0cm</Left>
+            <Height>0.38cm</Height>
+            <Width>19.00cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -2635,7 +2649,7 @@
                             <Value>NET REFUND IN WORDS</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -2643,10 +2657,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.20cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.35cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>0.18cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.32cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2663,7 +2677,7 @@
                             <Value>=First(Fields!NetRefundInWords.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8pt</FontSize>
+                              <FontSize>7.8pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -2671,29 +2685,29 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.58cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>1.02cm</Height>
-                    <Width>8.10cm</Width>
+                    <Top>0.54cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>1.06cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
-                      <LineHeight>12pt</LineHeight>
+                      <LineHeight>11.5pt</LineHeight>
                     </Style>
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
                 <Top>0cm</Top>
                 <Left>0cm</Left>
-                <Height>1.75cm</Height>
-                <Width>8.93cm</Width>
+                <Height>1.74cm</Height>
+                <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#F6F9FC</BackgroundColor>
+                  <BackgroundColor>#F7FAFD</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
@@ -2708,7 +2722,7 @@
                             <Value>Value excl. GST</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -2716,14 +2730,21 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.02cm</Top>
-                    <Left>0.10cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.50cm</Width>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.90cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#E6EEF5</Color>
+                        <Style>Solid</Style>
+                        <Width>0.45pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingLeft>4pt</PaddingLeft>
                     </Style>
                   </Textbox>
                   <Textbox Name="ValValExcl">
@@ -2735,7 +2756,7 @@
                             <Value>="₹" &amp; Format(First(Fields!ValueExclGST.Value, "DataSet_Result"), "#,##0.00")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -2746,14 +2767,21 @@
                         </Style>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.02cm</Top>
-                    <Left>4.60cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.23cm</Width>
+                    <Top>0cm</Top>
+                    <Left>4.90cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.42cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#E6EEF5</Color>
+                        <Style>Solid</Style>
+                        <Width>0.45pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingRight>4pt</PaddingRight>
                     </Style>
                   </Textbox>
                   <Textbox Name="LblCGSTRev">
@@ -2765,7 +2793,7 @@
                             <Value>CGST reversed @ 9%</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -2773,14 +2801,21 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.42cm</Top>
-                    <Left>0.10cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.50cm</Width>
+                    <Top>0.38cm</Top>
+                    <Left>0cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.90cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#E6EEF5</Color>
+                        <Style>Solid</Style>
+                        <Width>0.45pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingLeft>4pt</PaddingLeft>
                     </Style>
                   </Textbox>
                   <Textbox Name="ValCGSTRev">
@@ -2792,7 +2827,7 @@
                             <Value>="₹" &amp; Format(First(Fields!CGSTReversed.Value, "DataSet_Result"), "#,##0.00")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -2803,14 +2838,21 @@
                         </Style>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.42cm</Top>
-                    <Left>4.60cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.23cm</Width>
+                    <Top>0.38cm</Top>
+                    <Left>4.90cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.42cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#E6EEF5</Color>
+                        <Style>Solid</Style>
+                        <Width>0.45pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingRight>4pt</PaddingRight>
                     </Style>
                   </Textbox>
                   <Textbox Name="LblSGSTRev">
@@ -2822,7 +2864,7 @@
                             <Value>SGST reversed @ 9%</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -2830,14 +2872,21 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.82cm</Top>
-                    <Left>0.10cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.50cm</Width>
+                    <Top>0.76cm</Top>
+                    <Left>0cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.90cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#D5E1EC</Color>
+                        <Style>Solid</Style>
+                        <Width>0.5pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingLeft>4pt</PaddingLeft>
                     </Style>
                   </Textbox>
                   <Textbox Name="ValSGSTRev">
@@ -2849,7 +2898,7 @@
                             <Value>="₹" &amp; Format(First(Fields!SGSTReversed.Value, "DataSet_Result"), "#,##0.00")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -2860,42 +2909,21 @@
                         </Style>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.82cm</Top>
-                    <Left>4.60cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.23cm</Width>
+                    <Top>0.76cm</Top>
+                    <Left>4.90cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.42cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
-                    </Style>
-                  </Textbox>
-                  <Textbox Name="DivCalc">
-                    <CanGrow>false</CanGrow>
-                    <Paragraphs>
-                      <Paragraph>
-                        <TextRuns>
-                          <TextRun>
-                            <Value />
-                            <Style>
-                              <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8pt</FontSize>
-                              <FontWeight>Normal</FontWeight>
-                              <Color>#14233C</Color>
-                            </Style>
-                          </TextRun>
-                        </TextRuns>
-                      </Paragraph>
-                    </Paragraphs>
-                    <Top>1.24cm</Top>
-                    <Left>0.10cm</Left>
-                    <Height>0.02cm</Height>
-                    <Width>8.73cm</Width>
-                    <Style>
-                      <BackgroundColor>#E2E8F0</BackgroundColor>
-                      <Border>
-                        <Style>None</Style>
-                      </Border>
+                      <BottomBorder>
+                        <Color>#D5E1EC</Color>
+                        <Style>Solid</Style>
+                        <Width>0.5pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingRight>4pt</PaddingRight>
                     </Style>
                   </Textbox>
                   <Textbox Name="LblCNVal">
@@ -2907,7 +2935,7 @@
                             <Value>Credit Note Value</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.8pt</FontSize>
+                              <FontSize>7.4pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -2915,14 +2943,21 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.30cm</Top>
-                    <Left>0.10cm</Left>
+                    <Top>1.18cm</Top>
+                    <Left>0cm</Left>
                     <Height>0.40cm</Height>
-                    <Width>4.50cm</Width>
+                    <Width>4.90cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#E6EEF5</Color>
+                        <Style>Solid</Style>
+                        <Width>0.45pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingLeft>4pt</PaddingLeft>
                     </Style>
                   </Textbox>
                   <Textbox Name="ValCNVal">
@@ -2934,7 +2969,7 @@
                             <Value>="₹" &amp; Format(First(Fields!CreditNoteValue.Value, "DataSet_Result"), "#,##0.00")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.8pt</FontSize>
+                              <FontSize>7.4pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -2945,14 +2980,21 @@
                         </Style>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.30cm</Top>
-                    <Left>4.60cm</Left>
+                    <Top>1.18cm</Top>
+                    <Left>4.90cm</Left>
                     <Height>0.40cm</Height>
-                    <Width>4.23cm</Width>
+                    <Width>4.42cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#E6EEF5</Color>
+                        <Style>Solid</Style>
+                        <Width>0.45pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingRight>4pt</PaddingRight>
                     </Style>
                   </Textbox>
                   <Textbox Name="LblLessCancel">
@@ -2964,7 +3006,7 @@
                             <Value>Less: Cancellation Charges</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#F2666E</Color>
                             </Style>
@@ -2972,14 +3014,21 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.72cm</Top>
-                    <Left>0.10cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.50cm</Width>
+                    <Top>1.60cm</Top>
+                    <Left>0cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.90cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#E6EEF5</Color>
+                        <Style>Solid</Style>
+                        <Width>0.45pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingLeft>4pt</PaddingLeft>
                     </Style>
                   </Textbox>
                   <Textbox Name="ValLessCancel">
@@ -2991,7 +3040,7 @@
                             <Value>="(₹" &amp; Format(First(Fields!TotalCancelCharges.Value, "DataSet_Result"), "#,##0.00") &amp; ")"</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#F2666E</Color>
                             </Style>
@@ -3002,14 +3051,21 @@
                         </Style>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.72cm</Top>
-                    <Left>4.60cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.23cm</Width>
+                    <Top>1.60cm</Top>
+                    <Left>4.90cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.42cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#E6EEF5</Color>
+                        <Style>Solid</Style>
+                        <Width>0.45pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingRight>4pt</PaddingRight>
                     </Style>
                   </Textbox>
                   <Textbox Name="LblLessCGST">
@@ -3021,7 +3077,7 @@
                             <Value>Less: CGST @ 9% on charges</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#F2666E</Color>
                             </Style>
@@ -3029,14 +3085,21 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>2.12cm</Top>
-                    <Left>0.10cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.50cm</Width>
+                    <Top>1.98cm</Top>
+                    <Left>0cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.90cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#E6EEF5</Color>
+                        <Style>Solid</Style>
+                        <Width>0.45pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingLeft>4pt</PaddingLeft>
                     </Style>
                   </Textbox>
                   <Textbox Name="ValLessCGST">
@@ -3048,7 +3111,7 @@
                             <Value>="(₹" &amp; Format(First(Fields!CGSTOnCharges.Value, "DataSet_Result"), "#,##0.00") &amp; ")"</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#F2666E</Color>
                             </Style>
@@ -3059,14 +3122,21 @@
                         </Style>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>2.12cm</Top>
-                    <Left>4.60cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.23cm</Width>
+                    <Top>1.98cm</Top>
+                    <Left>4.90cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.42cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <BottomBorder>
+                        <Color>#E6EEF5</Color>
+                        <Style>Solid</Style>
+                        <Width>0.45pt</Width>
+                      </BottomBorder>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingRight>4pt</PaddingRight>
                     </Style>
                   </Textbox>
                   <Textbox Name="LblLessSGST">
@@ -3078,7 +3148,7 @@
                             <Value>Less: SGST @ 9% on charges</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#F2666E</Color>
                             </Style>
@@ -3086,14 +3156,16 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>2.52cm</Top>
-                    <Left>0.10cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.50cm</Width>
+                    <Top>2.36cm</Top>
+                    <Left>0cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.90cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingLeft>4pt</PaddingLeft>
                     </Style>
                   </Textbox>
                   <Textbox Name="ValLessSGST">
@@ -3105,7 +3177,7 @@
                             <Value>="(₹" &amp; Format(First(Fields!SGSTOnCharges.Value, "DataSet_Result"), "#,##0.00") &amp; ")"</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.6pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#F2666E</Color>
                             </Style>
@@ -3116,14 +3188,16 @@
                         </Style>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>2.52cm</Top>
-                    <Left>4.60cm</Left>
-                    <Height>0.40cm</Height>
-                    <Width>4.23cm</Width>
+                    <Top>2.36cm</Top>
+                    <Left>4.90cm</Left>
+                    <Height>0.38cm</Height>
+                    <Width>4.42cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
+                      <VerticalAlign>Middle</VerticalAlign>
+                      <PaddingRight>4pt</PaddingRight>
                     </Style>
                   </Textbox>
                   <Rectangle Name="BoxNetRefundBanner">
@@ -3137,7 +3211,7 @@
                                 <Value />
                                 <Style>
                                   <FontFamily>DejaVu Sans</FontFamily>
-                                  <FontSize>8pt</FontSize>
+                                  <FontSize>7.2pt</FontSize>
                                   <FontWeight>Normal</FontWeight>
                                   <Color>#14233C</Color>
                                 </Style>
@@ -3147,8 +3221,8 @@
                         </Paragraphs>
                         <Top>0cm</Top>
                         <Left>0cm</Left>
-                        <Height>0.92cm</Height>
-                        <Width>0.22cm</Width>
+                        <Height>0.82cm</Height>
+                        <Width>0.18cm</Width>
                         <Style>
                           <BackgroundColor>#F2666E</BackgroundColor>
                           <Border>
@@ -3165,7 +3239,7 @@
                                 <Value>NET REFUND</Value>
                                 <Style>
                                   <FontFamily>DejaVu Sans</FontFamily>
-                                  <FontSize>7.4pt</FontSize>
+                                  <FontSize>7.5pt</FontSize>
                                   <FontWeight>Bold</FontWeight>
                                   <Color>#FFFFFF</Color>
                                 </Style>
@@ -3173,10 +3247,10 @@
                             </TextRuns>
                           </Paragraph>
                         </Paragraphs>
-                        <Top>0.24cm</Top>
-                        <Left>0.42cm</Left>
-                        <Height>0.44cm</Height>
-                        <Width>3.0cm</Width>
+                        <Top>0.18cm</Top>
+                        <Left>0.38cm</Left>
+                        <Height>0.46cm</Height>
+                        <Width>3.50cm</Width>
                         <Style>
                           <Border>
                             <Style>None</Style>
@@ -3193,7 +3267,7 @@
                                 <Value>="₹" &amp; Format(First(Fields!NetRefund.Value, "DataSet_Result"), "#,##0.00")</Value>
                                 <Style>
                                   <FontFamily>DejaVu Sans</FontFamily>
-                                  <FontSize>12pt</FontSize>
+                                  <FontSize>11.5pt</FontSize>
                                   <FontWeight>Bold</FontWeight>
                                   <Color>#FFFFFF</Color>
                                 </Style>
@@ -3204,10 +3278,10 @@
                             </Style>
                           </Paragraph>
                         </Paragraphs>
-                        <Top>0.14cm</Top>
-                        <Left>3.50cm</Left>
-                        <Height>0.64cm</Height>
-                        <Width>5.15cm</Width>
+                        <Top>0.10cm</Top>
+                        <Left>4.00cm</Left>
+                        <Height>0.62cm</Height>
+                        <Width>5.10cm</Width>
                         <Style>
                           <Border>
                             <Style>None</Style>
@@ -3218,10 +3292,10 @@
                       </Textbox>
                     </ReportItems>
                     <KeepTogether>true</KeepTogether>
-                    <Top>3.04cm</Top>
+                    <Top>2.86cm</Top>
                     <Left>0cm</Left>
-                    <Height>0.92cm</Height>
-                    <Width>8.93cm</Width>
+                    <Height>0.82cm</Height>
+                    <Width>9.32cm</Width>
                     <Style>
                       <BackgroundColor>#1A74BA</BackgroundColor>
                       <Border>
@@ -3232,9 +3306,9 @@
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
                 <Top>0cm</Top>
-                <Left>9.25cm</Left>
-                <Height>4.00cm</Height>
-                <Width>8.93cm</Width>
+                <Left>9.68cm</Left>
+                <Height>3.72cm</Height>
+                <Width>9.32cm</Width>
                 <Style>
                   <Border>
                     <Style>None</Style>
@@ -3243,10 +3317,10 @@
               </Rectangle>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>13.28cm</Top>
-            <Left>1.41cm</Left>
-            <Height>4.05cm</Height>
-            <Width>18.18cm</Width>
+            <Top>11.98cm</Top>
+            <Left>0cm</Left>
+            <Height>3.74cm</Height>
+            <Width>19.00cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -3266,7 +3340,7 @@
                             <Value />
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -3274,10 +3348,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.24cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.34cm</Height>
-                    <Width>0.09cm</Width>
+                    <Top>0.18cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>0.08cm</Width>
                     <Style>
                       <BackgroundColor>#1A74BA</BackgroundColor>
                       <Border>
@@ -3294,7 +3368,7 @@
                             <Value>NARRATION</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -3302,10 +3376,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.22cm</Top>
-                    <Left>0.60cm</Left>
-                    <Height>0.34cm</Height>
-                    <Width>4.0cm</Width>
+                    <Top>0.16cm</Top>
+                    <Left>0.56cm</Left>
+                    <Height>0.32cm</Height>
+                    <Width>5.00cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3322,7 +3396,7 @@
                             <Value>=First(Fields!Narration.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.4pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -3330,10 +3404,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.58cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.62cm</Height>
-                    <Width>17.38cm</Width>
+                    <Top>0.50cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.48cm</Height>
+                    <Width>18.24cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3344,14 +3418,14 @@
                 <KeepTogether>true</KeepTogether>
                 <Top>0cm</Top>
                 <Left>0cm</Left>
-                <Height>1.30cm</Height>
-                <Width>18.18cm</Width>
+                <Height>1.08cm</Height>
+                <Width>19.00cm</Width>
                 <Style>
-                  <BackgroundColor>#F6F9FC</BackgroundColor>
+                  <BackgroundColor>#F7FAFD</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
@@ -3366,7 +3440,7 @@
                             <Value>BANK DETAILS</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -3374,10 +3448,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.18cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.34cm</Height>
-                    <Width>8.0cm</Width>
+                    <Top>0.16cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>5.50cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3393,7 +3467,7 @@
                             <Value>Bank</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -3401,10 +3475,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.56cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.32cm</Height>
-                    <Width>2.20cm</Width>
+                    <Top>0.50cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>2.25cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3420,7 +3494,7 @@
                             <Value>=First(Fields!BankName.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -3428,10 +3502,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.56cm</Top>
-                    <Left>2.65cm</Left>
-                    <Height>0.32cm</Height>
-                    <Width>5.90cm</Width>
+                    <Top>0.50cm</Top>
+                    <Left>2.68cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>6.26cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3447,7 +3521,7 @@
                             <Value>Account No.</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -3455,10 +3529,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.90cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.32cm</Height>
-                    <Width>2.20cm</Width>
+                    <Top>0.80cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>2.25cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3474,7 +3548,7 @@
                             <Value>=First(Fields!BankAccountNo.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -3482,10 +3556,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.90cm</Top>
-                    <Left>2.65cm</Left>
-                    <Height>0.32cm</Height>
-                    <Width>5.90cm</Width>
+                    <Top>0.80cm</Top>
+                    <Left>2.68cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>6.26cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3501,7 +3575,7 @@
                             <Value>IFSC</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -3509,10 +3583,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.24cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.32cm</Height>
-                    <Width>2.20cm</Width>
+                    <Top>1.10cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>2.25cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3528,7 +3602,7 @@
                             <Value>=First(Fields!BankIFSC.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -3536,10 +3610,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.24cm</Top>
-                    <Left>2.65cm</Left>
-                    <Height>0.32cm</Height>
-                    <Width>5.90cm</Width>
+                    <Top>1.10cm</Top>
+                    <Left>2.68cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>6.26cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3548,16 +3622,16 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>1.50cm</Top>
+                <Top>1.26cm</Top>
                 <Left>0cm</Left>
-                <Height>1.68cm</Height>
-                <Width>8.93cm</Width>
+                <Height>1.50cm</Height>
+                <Width>9.32cm</Width>
                 <Style>
                   <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
@@ -3572,7 +3646,7 @@
                             <Value>CONTACT DETAILS</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -3580,10 +3654,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.18cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.34cm</Height>
-                    <Width>8.0cm</Width>
+                    <Top>0.16cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>5.50cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3599,7 +3673,7 @@
                             <Value>Website</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -3607,10 +3681,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.56cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.32cm</Height>
-                    <Width>2.20cm</Width>
+                    <Top>0.50cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>2.25cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3626,7 +3700,7 @@
                             <Value>=First(Fields!Website.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -3634,10 +3708,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.56cm</Top>
-                    <Left>2.65cm</Left>
-                    <Height>0.32cm</Height>
-                    <Width>5.90cm</Width>
+                    <Top>0.50cm</Top>
+                    <Left>2.68cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>6.26cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3653,7 +3727,7 @@
                             <Value>Email</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -3661,10 +3735,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.90cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.32cm</Height>
-                    <Width>2.20cm</Width>
+                    <Top>0.80cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>2.25cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3680,7 +3754,7 @@
                             <Value>=First(Fields!ContactEmail.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
+                              <FontSize>7pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -3688,10 +3762,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.90cm</Top>
-                    <Left>2.65cm</Left>
-                    <Height>0.32cm</Height>
-                    <Width>5.90cm</Width>
+                    <Top>0.80cm</Top>
+                    <Left>2.68cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>6.26cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3700,16 +3774,16 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>1.50cm</Top>
-                <Left>9.25cm</Left>
-                <Height>1.68cm</Height>
-                <Width>8.93cm</Width>
+                <Top>1.26cm</Top>
+                <Left>9.68cm</Left>
+                <Height>1.50cm</Height>
+                <Width>9.32cm</Width>
                 <Style>
                   <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
@@ -3724,7 +3798,7 @@
                             <Value>DECLARATION</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>5.8pt</FontSize>
+                              <FontSize>5.6pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#1A74BA</Color>
                             </Style>
@@ -3732,10 +3806,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.22cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.34cm</Height>
-                    <Width>8.0cm</Width>
+                    <Top>0.18cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.30cm</Height>
+                    <Width>5.50cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3751,7 +3825,7 @@
                             <Value>We declare that this credit note is issued against the original tax invoice cited above and that all particulars are true and correct.</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>6.7pt</FontSize>
+                              <FontSize>6.5pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -3759,29 +3833,29 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.60cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>1.30cm</Height>
-                    <Width>8.13cm</Width>
+                    <Top>0.52cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>1.08cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
                       </Border>
-                      <LineHeight>10.5pt</LineHeight>
+                      <LineHeight>10pt</LineHeight>
                     </Style>
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>3.38cm</Top>
+                <Top>2.94cm</Top>
                 <Left>0cm</Left>
-                <Height>2.15cm</Height>
-                <Width>8.93cm</Width>
+                <Height>1.78cm</Height>
+                <Width>9.32cm</Width>
                 <Style>
                   <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
@@ -3796,7 +3870,7 @@
                             <Value>="for " &amp; First(Fields!SellerName.Value, "DataSet_Result")</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.8pt</FontSize>
+                              <FontSize>7.4pt</FontSize>
                               <FontWeight>Bold</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -3807,10 +3881,10 @@
                         </Style>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>0.22cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.42cm</Height>
-                    <Width>8.13cm</Width>
+                    <Top>0.18cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.36cm</Height>
+                    <Width>8.56cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3826,7 +3900,7 @@
                             <Value />
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>8pt</FontSize>
+                              <FontSize>7.2pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#14233C</Color>
                             </Style>
@@ -3834,15 +3908,15 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.45cm</Top>
-                    <Left>2.40cm</Left>
+                    <Top>1.18cm</Top>
+                    <Left>2.50cm</Left>
                     <Height>0.02cm</Height>
-                    <Width>6.13cm</Width>
+                    <Width>6.44cm</Width>
                     <Style>
                       <Border>
-                        <Color>#DCE6F0</Color>
+                        <Color>#D5E1EC</Color>
                         <Style>Dashed</Style>
-                        <Width>0.8pt</Width>
+                        <Width>0.6pt</Width>
                       </Border>
                     </Style>
                   </Textbox>
@@ -3855,7 +3929,7 @@
                             <Value>Seal</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7pt</FontSize>
+                              <FontSize>6.6pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -3863,10 +3937,10 @@
                         </TextRuns>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.60cm</Top>
-                    <Left>0.40cm</Left>
-                    <Height>0.36cm</Height>
-                    <Width>2.0cm</Width>
+                    <Top>1.28cm</Top>
+                    <Left>0.38cm</Left>
+                    <Height>0.34cm</Height>
+                    <Width>2.00cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3882,7 +3956,7 @@
                             <Value>Authorised Signatory</Value>
                             <Style>
                               <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7pt</FontSize>
+                              <FontSize>6.6pt</FontSize>
                               <FontWeight>Normal</FontWeight>
                               <Color>#6B7A90</Color>
                             </Style>
@@ -3893,10 +3967,10 @@
                         </Style>
                       </Paragraph>
                     </Paragraphs>
-                    <Top>1.60cm</Top>
-                    <Left>4.00cm</Left>
-                    <Height>0.36cm</Height>
-                    <Width>4.53cm</Width>
+                    <Top>1.28cm</Top>
+                    <Left>2.50cm</Left>
+                    <Height>0.34cm</Height>
+                    <Width>6.44cm</Width>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3905,25 +3979,25 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>3.38cm</Top>
-                <Left>9.25cm</Left>
-                <Height>2.15cm</Height>
-                <Width>8.93cm</Width>
+                <Top>2.94cm</Top>
+                <Left>9.68cm</Left>
+                <Height>1.78cm</Height>
+                <Width>9.32cm</Width>
                 <Style>
                   <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#DCE6F0</Color>
+                    <Color>#D5E1EC</Color>
                     <Style>Solid</Style>
-                    <Width>0.8pt</Width>
+                    <Width>0.5pt</Width>
                   </Border>
                 </Style>
               </Rectangle>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>17.50cm</Top>
-            <Left>1.41cm</Left>
-            <Height>5.58cm</Height>
-            <Width>18.18cm</Width>
+            <Top>15.92cm</Top>
+            <Left>0cm</Left>
+            <Height>4.74cm</Height>
+            <Width>19.00cm</Width>
             <Style>
               <Border>
                 <Style>None</Style>
@@ -3933,10 +4007,10 @@
         </ReportItems>
         <Style />
       </Body>
-      <Width>21.0cm</Width>
+      <Width>19.0cm</Width>
       <Page>
         <PageHeader>
-          <Height>2.35cm</Height>
+          <Height>2.02cm</Height>
           <PrintOnFirstPage>false</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -3949,7 +4023,7 @@
                       <Value />
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>8pt</FontSize>
+                        <FontSize>7.2pt</FontSize>
                         <FontWeight>Normal</FontWeight>
                         <Color>#14233C</Color>
                       </Style>
@@ -3959,8 +4033,8 @@
               </Paragraphs>
               <Top>0cm</Top>
               <Left>0cm</Left>
-              <Height>0.21cm</Height>
-              <Width>16.37cm</Width>
+              <Height>0.18cm</Height>
+              <Width>14.80cm</Width>
               <Style>
                 <BackgroundColor>#1A74BA</BackgroundColor>
                 <Border>
@@ -3977,7 +4051,7 @@
                       <Value />
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>8pt</FontSize>
+                        <FontSize>7.2pt</FontSize>
                         <FontWeight>Normal</FontWeight>
                         <Color>#14233C</Color>
                       </Style>
@@ -3986,9 +4060,9 @@
                 </Paragraph>
               </Paragraphs>
               <Top>0cm</Top>
-              <Left>16.37cm</Left>
-              <Height>0.21cm</Height>
-              <Width>4.63cm</Width>
+              <Left>14.80cm</Left>
+              <Height>0.18cm</Height>
+              <Width>4.20cm</Width>
               <Style>
                 <BackgroundColor>#F2666E</BackgroundColor>
                 <Border>
@@ -4005,7 +4079,7 @@
                       <Value>AIR</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>19pt</FontSize>
+                        <FontSize>18pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Color>#1A74BA</Color>
                       </Style>
@@ -4014,7 +4088,7 @@
                       <Value>iQ</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>19pt</FontSize>
+                        <FontSize>18pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Color>#F2666E</Color>
                       </Style>
@@ -4022,10 +4096,10 @@
                   </TextRuns>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.42cm</Top>
-              <Left>1.41cm</Left>
-              <Height>0.80cm</Height>
-              <Width>5.0cm</Width>
+              <Top>0.36cm</Top>
+              <Left>0cm</Left>
+              <Height>0.78cm</Height>
+              <Width>5.50cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -4041,7 +4115,7 @@
                       <Value>T R A V E L   P L A T F O R M</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>5.2pt</FontSize>
+                        <FontSize>5pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Color>#6B7A90</Color>
                       </Style>
@@ -4049,10 +4123,10 @@
                   </TextRuns>
                 </Paragraph>
               </Paragraphs>
-              <Top>1.22cm</Top>
-              <Left>1.41cm</Left>
-              <Height>0.30cm</Height>
-              <Width>5.5cm</Width>
+              <Top>1.14cm</Top>
+              <Left>0cm</Left>
+              <Height>0.28cm</Height>
+              <Width>5.50cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -4068,7 +4142,7 @@
                       <Value>CREDIT NOTE</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>14pt</FontSize>
+                        <FontSize>13.5pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Color>#14233C</Color>
                       </Style>
@@ -4079,26 +4153,26 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.42cm</Top>
-              <Left>12.50cm</Left>
-              <Height>0.62cm</Height>
-              <Width>7.09cm</Width>
+              <Top>0.36cm</Top>
+              <Left>11.50cm</Left>
+              <Height>0.60cm</Height>
+              <Width>7.50cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
               </Style>
             </Textbox>
-            <Textbox Name="ContBadge">
+            <Textbox Name="ContSub">
               <CanGrow>false</CanGrow>
               <Paragraphs>
                 <Paragraph>
                   <TextRuns>
                     <TextRun>
-                      <Value>CONTINUATION PAGE</Value>
+                      <Value>Sales Return — Ticket Cancellation  ·  Continuation</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>6.4pt</FontSize>
+                        <FontSize>5.8pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Color>#F2666E</Color>
                       </Style>
@@ -4109,120 +4183,103 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>1.08cm</Top>
-              <Left>12.50cm</Left>
-              <Height>0.36cm</Height>
-              <Width>7.09cm</Width>
+              <Top>1.00cm</Top>
+              <Left>9.00cm</Left>
+              <Height>0.34cm</Height>
+              <Width>10.00cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
               </Style>
             </Textbox>
-            <Rectangle Name="ContStrip">
-              <ReportItems>
-                <Textbox Name="ContStripTag">
-                  <CanGrow>false</CanGrow>
-                  <Paragraphs>
-                    <Paragraph>
-                      <TextRuns>
-                        <TextRun>
-                          <Value />
-                          <Style>
-                            <FontFamily>DejaVu Sans</FontFamily>
-                            <FontSize>8pt</FontSize>
-                            <FontWeight>Normal</FontWeight>
-                            <Color>#14233C</Color>
-                          </Style>
-                        </TextRun>
-                      </TextRuns>
-                    </Paragraph>
-                  </Paragraphs>
-                  <Top>0.10cm</Top>
-                  <Left>0.25cm</Left>
-                  <Height>0.36cm</Height>
-                  <Width>0.08cm</Width>
-                  <Style>
-                    <BackgroundColor>#1A74BA</BackgroundColor>
-                    <Border>
-                      <Style>None</Style>
-                    </Border>
-                  </Style>
-                </Textbox>
-                <Textbox Name="ContStripLeft">
-                  <CanGrow>false</CanGrow>
-                  <Paragraphs>
-                    <Paragraph>
-                      <TextRuns>
-                        <TextRun>
-                          <Value>="CREDIT NOTE NO.: " &amp; First(Fields!CreditNoteNo.Value, "DataSet_Result") &amp; "   |   INV.: " &amp; First(Fields!AgainstInvoiceNo.Value, "DataSet_Result") &amp; IIf(CStr(First(Fields!HeaderPNR.Value, "DataSet_Result") &amp; "") &lt;&gt; "", "   |   PNR: " &amp; First(Fields!HeaderPNR.Value, "DataSet_Result"), "")</Value>
-                          <Style>
-                            <FontFamily>DejaVu Sans</FontFamily>
-                            <FontSize>6.8pt</FontSize>
-                            <FontWeight>Bold</FontWeight>
-                            <Color>#14233C</Color>
-                          </Style>
-                        </TextRun>
-                      </TextRuns>
-                    </Paragraph>
-                  </Paragraphs>
-                  <Top>0.08cm</Top>
-                  <Left>0.45cm</Left>
-                  <Height>0.40cm</Height>
-                  <Width>12.50cm</Width>
-                  <Style>
-                    <Border>
-                      <Style>None</Style>
-                    </Border>
-                    <VerticalAlign>Middle</VerticalAlign>
-                  </Style>
-                </Textbox>
-                <Textbox Name="ContStripRight">
-                  <CanGrow>false</CanGrow>
-                  <Paragraphs>
-                    <Paragraph>
-                      <TextRuns>
-                        <TextRun>
-                          <Value>="Cancelled Pax: " &amp; First(Fields!PassengerTotal.Value, "DataSet_Result") &amp; "   |   Page " &amp; Globals!PageNumber &amp; " of " &amp; Globals!TotalPages</Value>
-                          <Style>
-                            <FontFamily>DejaVu Sans</FontFamily>
-                            <FontSize>6.4pt</FontSize>
-                            <FontWeight>Bold</FontWeight>
-                            <Color>#1A74BA</Color>
-                          </Style>
-                        </TextRun>
-                      </TextRuns>
+            <Textbox Name="ContRule">
+              <CanGrow>false</CanGrow>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value />
                       <Style>
-                        <TextAlign>Right</TextAlign>
+                        <FontFamily>DejaVu Sans</FontFamily>
+                        <FontSize>7.2pt</FontSize>
+                        <FontWeight>Normal</FontWeight>
+                        <Color>#14233C</Color>
                       </Style>
-                    </Paragraph>
-                  </Paragraphs>
-                  <Top>0.08cm</Top>
-                  <Left>13.00cm</Left>
-                  <Height>0.40cm</Height>
-                  <Width>4.90cm</Width>
-                  <Style>
-                    <Border>
-                      <Style>None</Style>
-                    </Border>
-                    <VerticalAlign>Middle</VerticalAlign>
-                  </Style>
-                </Textbox>
-              </ReportItems>
-              <KeepTogether>true</KeepTogether>
-              <Top>1.65cm</Top>
-              <Left>1.41cm</Left>
-              <Height>0.56cm</Height>
-              <Width>18.18cm</Width>
+                    </TextRun>
+                  </TextRuns>
+                </Paragraph>
+              </Paragraphs>
+              <Top>1.48cm</Top>
+              <Left>0cm</Left>
+              <Height>0.02cm</Height>
+              <Width>19.00cm</Width>
               <Style>
-                <BackgroundColor>#F6F9FC</BackgroundColor>
+                <BackgroundColor>#D5E1EC</BackgroundColor>
                 <Border>
-                  <Color>#DCE6F0</Color>
-                  <Style>Solid</Style>
-                  <Width>0.6pt</Width>
+                  <Style>None</Style>
                 </Border>
               </Style>
-            </Rectangle>
+            </Textbox>
+            <Textbox Name="ContDetailsLbl">
+              <CanGrow>false</CanGrow>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>CREDIT NOTE — CONTINUED</Value>
+                      <Style>
+                        <FontFamily>DejaVu Sans</FontFamily>
+                        <FontSize>6.4pt</FontSize>
+                        <FontWeight>Bold</FontWeight>
+                        <Color>#1A74BA</Color>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                </Paragraph>
+              </Paragraphs>
+              <Top>1.58cm</Top>
+              <Left>0cm</Left>
+              <Height>0.36cm</Height>
+              <Width>6.40cm</Width>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
+            <Textbox Name="ContMetaRight">
+              <CanGrow>false</CanGrow>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value>="Credit Note: " &amp; First(Fields!CreditNoteNo.Value, "DataSet_Result") &amp; "  |  Inv.: " &amp; First(Fields!AgainstInvoiceNo.Value, "DataSet_Result") &amp; IIf(CStr(First(Fields!HeaderPNR.Value, "DataSet_Result") &amp; "") &lt;&gt; "", "  |  PNR: " &amp; First(Fields!HeaderPNR.Value, "DataSet_Result"), "") &amp; "  |  " &amp; First(Fields!PassengerTotal.Value, "DataSet_Result") &amp; " Pax"</Value>
+                      <Style>
+                        <FontFamily>DejaVu Sans</FontFamily>
+                        <FontSize>6pt</FontSize>
+                        <FontWeight>Normal</FontWeight>
+                        <Color>#6B7A90</Color>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                  <Style>
+                    <TextAlign>Right</TextAlign>
+                  </Style>
+                </Paragraph>
+              </Paragraphs>
+              <Top>1.58cm</Top>
+              <Left>6.50cm</Left>
+              <Height>0.36cm</Height>
+              <Width>12.50cm</Width>
+              <Style>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+                <VerticalAlign>Middle</VerticalAlign>
+              </Style>
+            </Textbox>
           </ReportItems>
           <Style>
             <Border>
@@ -4231,7 +4288,7 @@
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>1.08cm</Height>
+          <Height>0.96cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -4244,7 +4301,7 @@
                       <Value>=IIf(Globals!PageNumber &lt; Globals!TotalPages, "Continued on page " &amp; (Globals!PageNumber + 1), "")</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>6.2pt</FontSize>
+                        <FontSize>6pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Color>#1A74BA</Color>
                       </Style>
@@ -4256,9 +4313,9 @@
                 </Paragraph>
               </Paragraphs>
               <Top>0.02cm</Top>
-              <Left>12.50cm</Left>
-              <Height>0.34cm</Height>
-              <Width>7.09cm</Width>
+              <Left>12.00cm</Left>
+              <Height>0.30cm</Height>
+              <Width>7.00cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -4274,7 +4331,7 @@
                       <Value />
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>8pt</FontSize>
+                        <FontSize>7.2pt</FontSize>
                         <FontWeight>Normal</FontWeight>
                         <Color>#14233C</Color>
                       </Style>
@@ -4282,18 +4339,18 @@
                   </TextRuns>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.40cm</Top>
-              <Left>1.41cm</Left>
-              <Height>0.03cm</Height>
-              <Width>18.18cm</Width>
+              <Top>0.36cm</Top>
+              <Left>0cm</Left>
+              <Height>0.02cm</Height>
+              <Width>19.00cm</Width>
               <Style>
-                <BackgroundColor>#DCE6F0</BackgroundColor>
+                <BackgroundColor>#D5E1EC</BackgroundColor>
                 <Border>
                   <Style>None</Style>
                 </Border>
               </Style>
             </Textbox>
-            <Textbox Name="PFAccent">
+            <Textbox Name="PFAccentBlue">
               <CanGrow>false</CanGrow>
               <Paragraphs>
                 <Paragraph>
@@ -4302,7 +4359,7 @@
                       <Value />
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>8pt</FontSize>
+                        <FontSize>7.2pt</FontSize>
                         <FontWeight>Normal</FontWeight>
                         <Color>#14233C</Color>
                       </Style>
@@ -4310,10 +4367,38 @@
                   </TextRuns>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.40cm</Top>
-              <Left>1.41cm</Left>
-              <Height>0.06cm</Height>
-              <Width>1.80cm</Width>
+              <Top>0.36cm</Top>
+              <Left>0cm</Left>
+              <Height>0.05cm</Height>
+              <Width>1.25cm</Width>
+              <Style>
+                <BackgroundColor>#1A74BA</BackgroundColor>
+                <Border>
+                  <Style>None</Style>
+                </Border>
+              </Style>
+            </Textbox>
+            <Textbox Name="PFAccentCoral">
+              <CanGrow>false</CanGrow>
+              <Paragraphs>
+                <Paragraph>
+                  <TextRuns>
+                    <TextRun>
+                      <Value />
+                      <Style>
+                        <FontFamily>DejaVu Sans</FontFamily>
+                        <FontSize>7.2pt</FontSize>
+                        <FontWeight>Normal</FontWeight>
+                        <Color>#14233C</Color>
+                      </Style>
+                    </TextRun>
+                  </TextRuns>
+                </Paragraph>
+              </Paragraphs>
+              <Top>0.36cm</Top>
+              <Left>1.25cm</Left>
+              <Height>0.05cm</Height>
+              <Width>0.62cm</Width>
               <Style>
                 <BackgroundColor>#F2666E</BackgroundColor>
                 <Border>
@@ -4330,7 +4415,7 @@
                       <Value>This is a computer-generated credit note. Subject to Siliguri jurisdiction.</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>6pt</FontSize>
+                        <FontSize>5.8pt</FontSize>
                         <FontWeight>Normal</FontWeight>
                         <Color>#6B7A90</Color>
                       </Style>
@@ -4338,10 +4423,10 @@
                   </TextRuns>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.56cm</Top>
-              <Left>1.41cm</Left>
-              <Height>0.38cm</Height>
-              <Width>11.50cm</Width>
+              <Top>0.50cm</Top>
+              <Left>0cm</Left>
+              <Height>0.36cm</Height>
+              <Width>12.00cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -4357,7 +4442,7 @@
                       <Value>=IIf(CStr(First(Fields!Website.Value, "DataSet_Result") &amp; "") &lt;&gt; "", First(Fields!Website.Value, "DataSet_Result"), "airiq.in") &amp; "  |  Page " &amp; Globals!PageNumber &amp; " of " &amp; Globals!TotalPages</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>6pt</FontSize>
+                        <FontSize>5.8pt</FontSize>
                         <FontWeight>Normal</FontWeight>
                         <Color>#6B7A90</Color>
                       </Style>
@@ -4368,10 +4453,10 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>0.56cm</Top>
-              <Left>13.00cm</Left>
-              <Height>0.38cm</Height>
-              <Width>6.59cm</Width>
+              <Top>0.50cm</Top>
+              <Left>12.50cm</Left>
+              <Height>0.36cm</Height>
+              <Width>6.50cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -4387,10 +4472,10 @@
         </PageFooter>
         <PageHeight>29.7cm</PageHeight>
         <PageWidth>21.0cm</PageWidth>
-        <LeftMargin>0cm</LeftMargin>
-        <RightMargin>0cm</RightMargin>
-        <TopMargin>0cm</TopMargin>
-        <BottomMargin>0cm</BottomMargin>
+        <LeftMargin>1.0cm</LeftMargin>
+        <RightMargin>1.0cm</RightMargin>
+        <TopMargin>1.0cm</TopMargin>
+        <BottomMargin>1.0cm</BottomMargin>
         <Style />
       </Page>
     </ReportSection>

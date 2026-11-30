@@ -251,11 +251,33 @@ pageextension 50717 "AIRIQ SR Action" extends "Sales Return List"
                 var
                     Creator: Codeunit "AIRIQ SR Create Memo";
                     Header: Record "Sales Header";
+                    SelectedReturn: Record "Sales Return";
+                    CreatedCount: Integer;
+                    TotalCount: Integer;
                 begin
                     CurrPage.SaveRecord();
-                    Creator.Create(Rec."Serial No.", Header);
+                    CurrPage.SetSelectionFilter(SelectedReturn);
+                    TotalCount := SelectedReturn.Count();
+                    if TotalCount = 0 then
+                        Error('No sales return records were selected.');
+
+                    // Keep the existing fail-fast error and transaction behavior.
+                    // Do not catch errors or commit individual records.
+                    if SelectedReturn.FindSet() then
+                        repeat
+                            Clear(Header);
+                            Creator.Create(SelectedReturn."Serial No.", Header);
+                            CreatedCount += 1;
+                        until SelectedReturn.Next() = 0;
+
                     CurrPage.Update(false);
-                    Page.Run(Page::"Sales Credit Memo", Header);
+                    Message(
+                        'Sales Credit Memo Creation Successful.\Total Selected Records: %1\Successfully Created: %2\Failed: 0\\Verify GST Statistics and Preview Posting before posting.',
+                        TotalCount, CreatedCount);
+
+                    // Preserve the existing document opening for a single return.
+                    if CreatedCount = 1 then
+                        Page.Run(Page::"Sales Credit Memo", Header);
                 end;
             }
         }

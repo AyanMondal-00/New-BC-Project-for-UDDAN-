@@ -2,7 +2,10 @@
   "use strict";
   var root,
     rows = [],
-    data = { pbase: 0, pyq: 0, rbase: 0, ryq: 0 };
+    data = { pbase: 0, pyq: 0, rbase: 0, ryq: 0 },
+    fetchedAirlineName = "",
+    fetchedVendorNo = "",
+    fetchedKey = "";
   var fmt = new Intl.NumberFormat("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -166,7 +169,8 @@
     );
     var rule =
       '<div class="fields">' +
-      inp("Airline", "airline", "text", "") +
+      inp("Vendor No.", "airline", "text", "") +
+      inp("Airline Name (auto from Vendor)", "airlinename", "text", "") +
       inp("Airline IDs (auto from Vendor)", "ids", "text", "") +
       sel("Commission basis", "basis", [
         ["booking", "Booking date"],
@@ -214,7 +218,6 @@
         ["return", "Purchase return"],
         ["both", "Both (net of purchase and return)"],
       ]) +
-      inp("PNR / Ticket no.", "ref", "text", "", "wide") +
       group(
         "PURCHASE",
         inp("Base fare", "pbase", "number", "0") +
@@ -305,7 +308,23 @@
       if (e.target.matches("input,select")) calculate();
     });
     root.addEventListener("change", function (e) {
-      if (e.target.matches("input,select")) calculate();
+      if (e.target.matches("input,select")) {
+        var id = e.target.getAttribute("data-id");
+        if (["airline", "basis", "bfrom", "bto", "ffrom", "fto", "ttype"].indexOf(id) >= 0 && get("src").value === "posted") {
+          ["pbase", "pyq", "rbase", "ryq"].forEach(function (k) { get(k).value = "0"; });
+          if (id === "airline") {
+            fetchedVendorNo = "";
+            fetchedAirlineName = "";
+            get("airlinename").value = "";
+            get("ids").value = "";
+            get("pct").value = "0";
+            get("airstate").value = "";
+          }
+          fetchedKey = "";
+          set("message", "Filters changed. Click Fetch BC Posted Data to refresh totals.");
+        }
+        calculate();
+      }
     });
     root.addEventListener("click", function (e) {
       var button = e.target.closest("button[data-act]");
@@ -348,6 +367,7 @@
     get("gstpct").value = "18";
     get("gstpct").readOnly = true;
     get("ids").readOnly = true;
+    get("airlinename").readOnly = true;
     get("pct").readOnly = true;
     get("airstate").disabled = false; // Allow manual state selection
     ["pbase", "pyq", "rbase", "ryq"].forEach(function (k) {
@@ -442,8 +462,8 @@
         gstType === "igst" ? k !== "o-igst" : k === "o-igst";
     });
     return {
-      ref: get("ref").value.trim(),
-      airline: get("airline").value.trim(),
+      ref: "",
+      airline: fetchedVendorNo === get("airline").value.trim() ? fetchedAirlineName : get("airline").value.trim(),
       ids: get("ids").value.trim(),
       type: trans,
       basis: basisLabel,
@@ -461,16 +481,21 @@
     };
   }
   function reset() {
-    ["ref", "pbase", "pyq", "rbase", "ryq", "recdate", "recin"].forEach(
+    ["pbase", "pyq", "rbase", "ryq", "recdate", "recin"].forEach(
       function (k) {
         get(k).value = "";
       },
     );
     get("src").value = "manual";
+    fetchedKey = "";
     set("message", "");
     calculate();
   }
   function add() {
+    if (get("src").value === "posted" && !fetchedKey) {
+      set("message", "Fetch BC Posted Data for the current filters before adding a statement preview.");
+      return;
+    }
     var r = calculate();
     rows.push(r);
     get("recdate").value = "";
@@ -607,24 +632,37 @@
       return;
     }
     var payload = {
-      airline: get("airline").value.trim(),
+      vendorNo: get("airline").value.trim(),
       basis: get("basis").value,
       ttype: get("ttype").value,
-      ref: get("ref").value.trim(),
       bfrom: get("bfrom").value,
       bto: get("bto").value,
       ffrom: get("ffrom").value,
       fto: get("fto").value,
     };
-    if (!payload.airline) {
-      set("message", "Type the exact Vendor name in Airline.");
+    if (!payload.vendorNo) {
+      set("message", "Enter Vendor No. first.");
+      return;
+    }
+    if ((payload.basis === "booking" || payload.basis === "combined") && (!payload.bfrom || !payload.bto)) {
+      set("message", "Select both Booking date From and To.");
+      return;
+    }
+    if ((payload.basis === "travel" || payload.basis === "combined") && (!payload.ffrom || !payload.fto)) {
+      set("message", "Select both Flown date From and To.");
+      return;
+    }
+    if ((payload.basis === "booking" || payload.basis === "combined") && payload.bfrom > payload.bto ||
+        (payload.basis === "travel" || payload.basis === "combined") && payload.ffrom > payload.fto) {
+      set("message", "Date From cannot be later than Date To.");
       return;
     }
     if (!window.Microsoft || !Microsoft.Dynamics || !Microsoft.Dynamics.NAV) {
       set("message", "Business Central add-in bridge is not available.");
       return;
     }
-    set("message", "Fetching posted purchase lines and credit memo lines...");
+    fetchedKey = JSON.stringify(payload);
+    set("message", "Fetching all matching posted purchase/return lines for this vendor and period...");
     Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("PostedDataRequested", [
       JSON.stringify(payload),
     ]);
@@ -633,10 +671,15 @@
   window.SetPostedData = function (payload) {
     try {
       var d = JSON.parse(payload);
+      // Ignore a response if the user changed filters while the BC call was running.
+      if (!fetchedKey) return;
       if (!d.ok) {
         set("message", d.message || "Posted data could not be fetched.");
         return;
       }
+      fetchedVendorNo = d.vendorNo || "";
+      fetchedAirlineName = d.airline || "";
+      get("airlinename").value = fetchedAirlineName;
       get("ids").value = d.vendorNo || "";
       get("pct").value = d.plbPct == null ? 0 : d.plbPct;
       if (d.airlineState) {

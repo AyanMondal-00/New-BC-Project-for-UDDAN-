@@ -13,191 +13,28 @@
   <ReportSections>
     <ReportSection>
       <Body>
-        <Height>19.90cm</Height>
+        <Height>17.80cm</Height>
         <ReportItems>
           <Rectangle Name="RectPage1Header">
             <ReportItems>
-              <Textbox Name="TopAccentBlue">
-                <CanGrow>false</CanGrow>
-                <Paragraphs>
-                  <Paragraph>
-                    <TextRuns>
-                      <TextRun>
-                        <Value />
-                        <Style>
-                          <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>7.2pt</FontSize>
-                          <FontWeight>Normal</FontWeight>
-                          <Color>#14233C</Color>
-                        </Style>
-                      </TextRun>
-                    </TextRuns>
-                  </Paragraph>
-                </Paragraphs>
-                <Top>0cm</Top>
-                <Left>0cm</Left>
-                <Height>0.18cm</Height>
-                <Width>14.80cm</Width>
-                <Style>
-                  <BackgroundColor>#1A74BA</BackgroundColor>
-                  <Border>
-                    <Style>None</Style>
-                  </Border>
-                </Style>
-              </Textbox>
-              <Textbox Name="TopAccentCoral">
-                <CanGrow>false</CanGrow>
-                <Paragraphs>
-                  <Paragraph>
-                    <TextRuns>
-                      <TextRun>
-                        <Value />
-                        <Style>
-                          <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>7.2pt</FontSize>
-                          <FontWeight>Normal</FontWeight>
-                          <Color>#14233C</Color>
-                        </Style>
-                      </TextRun>
-                    </TextRuns>
-                  </Paragraph>
-                </Paragraphs>
-                <Top>0cm</Top>
-                <Left>14.80cm</Left>
-                <Height>0.18cm</Height>
-                <Width>4.20cm</Width>
-                <Style>
-                  <BackgroundColor>#F2666E</BackgroundColor>
-                  <Border>
-                    <Style>None</Style>
-                  </Border>
-                </Style>
-              </Textbox>
-              <Textbox Name="LogoAIR">
-                <CanGrow>false</CanGrow>
-                <Paragraphs>
-                  <Paragraph>
-                    <TextRuns>
-                      <TextRun>
-                        <Value>AIR</Value>
-                        <Style>
-                          <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>22.5pt</FontSize>
-                          <FontWeight>Bold</FontWeight>
-                          <Color>#1A74BA</Color>
-                        </Style>
-                      </TextRun>
-                      <TextRun>
-                        <Value>iQ</Value>
-                        <Style>
-                          <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>22.5pt</FontSize>
-                          <FontWeight>Bold</FontWeight>
-                          <Color>#F2666E</Color>
-                        </Style>
-                      </TextRun>
-                    </TextRuns>
-                  </Paragraph>
-                </Paragraphs>
-                <Top>0.56cm</Top>
-                <Left>0cm</Left>
-                <Height>0.96cm</Height>
-                <Width>6.50cm</Width>
-                <Style>
-                  <Border>
-                    <Style>None</Style>
-                  </Border>
-                </Style>
-              </Textbox>
-              <Textbox Name="LogoSubtitle">
-                <CanGrow>false</CanGrow>
-                <Paragraphs>
-                  <Paragraph>
-                    <TextRuns>
-                      <TextRun>
-                        <Value>T R A V E L   P L A T F O R M</Value>
-                        <Style>
-                          <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>5.4pt</FontSize>
-                          <FontWeight>Bold</FontWeight>
-                          <Color>#6B7A90</Color>
-                        </Style>
-                      </TextRun>
-                    </TextRuns>
-                  </Paragraph>
-                </Paragraphs>
-                <Top>1.52cm</Top>
-                <Left>0cm</Left>
-                <Height>0.32cm</Height>
-                <Width>6.50cm</Width>
-                <Style>
-                  <Border>
-                    <Style>None</Style>
-                  </Border>
-                </Style>
-              </Textbox>
-              <Textbox Name="TitleTaxInvoice">
-                <CanGrow>false</CanGrow>
-                <Paragraphs>
-                  <Paragraph>
-                    <TextRuns>
-                      <TextRun>
-                        <Value>TAX INVOICE</Value>
-                        <Style>
-                          <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>17pt</FontSize>
-                          <FontWeight>Bold</FontWeight>
-                          <Color>#14233C</Color>
-                        </Style>
-                      </TextRun>
-                    </TextRuns>
-                    <Style>
-                      <TextAlign>Right</TextAlign>
-                    </Style>
-                  </Paragraph>
-                </Paragraphs>
-                <Top>0.56cm</Top>
-                <Left>11.50cm</Left>
-                <Height>0.80cm</Height>
-                <Width>7.50cm</Width>
-                <Style>
-                  <Border>
-                    <Style>None</Style>
-                  </Border>
-                </Style>
-              </Textbox>
-              <Textbox Name="TitleSampleSub">
-                <CanGrow>false</CanGrow>
-                <Paragraphs>
-                  <Paragraph>
-                    <TextRuns>
-                      <TextRun>
-                        <Value>=IIf(Len(Trim(CStr(First(Fields!IRN.Value, "DataSet_Result") &amp; ""))) &gt; 0, "e-Invoice  ·  IRN available", "Original for Recipient")</Value>
-                        <Style>
-                          <FontFamily>DejaVu Sans</FontFamily>
-                          <FontSize>6pt</FontSize>
-                          <FontWeight>Bold</FontWeight>
-                          <Color>#F2666E</Color>
-                        </Style>
-                      </TextRun>
-                    </TextRuns>
-                    <Style>
-                      <TextAlign>Right</TextAlign>
-                    </Style>
-                  </Paragraph>
-                </Paragraphs>
-                <Top>1.42cm</Top>
-                <Left>10.00cm</Left>
-                <Height>0.38cm</Height>
-                <Width>9.00cm</Width>
-                <Style>
-                  <Border>
-                    <Style>None</Style>
-                  </Border>
-                </Style>
-              </Textbox>
               <Rectangle Name="BoxEInvoice">
                 <ReportItems>
+                  <Image Name="BgEInvoice">
+                    <Source>Embedded</Source>
+                    <Value>CardBgEInvoice</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>2.16cm</Height>
+                    <Width>19.00cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="TagEInvoice">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -219,6 +56,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>0.08cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <BackgroundColor>#1A74BA</BackgroundColor>
                       <Border>
@@ -246,7 +84,8 @@
                     <Top>0.20cm</Top>
                     <Left>0.56cm</Left>
                     <Height>0.34cm</Height>
-                    <Width>8.0cm</Width>
+                    <Width>8.00cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -274,6 +113,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.35cm</Height>
                     <Width>2.40cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -302,6 +142,7 @@
                     <Left>2.84cm</Left>
                     <Height>0.35cm</Height>
                     <Width>13.30cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -329,6 +170,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.34cm</Height>
                     <Width>2.40cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -356,6 +198,7 @@
                     <Left>2.84cm</Left>
                     <Height>0.34cm</Height>
                     <Width>9.50cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -383,6 +226,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.34cm</Height>
                     <Width>2.40cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -410,6 +254,7 @@
                     <Left>2.84cm</Left>
                     <Height>0.34cm</Height>
                     <Width>9.50cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -437,6 +282,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.34cm</Height>
                     <Width>2.40cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -464,6 +310,7 @@
                     <Left>2.84cm</Left>
                     <Height>0.34cm</Height>
                     <Width>9.50cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -482,6 +329,7 @@
                     <Left>16.82cm</Left>
                     <Height>1.52cm</Height>
                     <Width>1.52cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -512,6 +360,7 @@
                     <Left>16.50cm</Left>
                     <Height>0.32cm</Height>
                     <Width>2.15cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -520,21 +369,34 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>2.18cm</Top>
+                <Top>0.04cm</Top>
                 <Left>0cm</Left>
                 <Height>2.16cm</Height>
                 <Width>19.00cm</Width>
                 <Style>
-                  <BackgroundColor>#F7FAFD</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
               <Rectangle Name="BoxMetaLeft">
                 <ReportItems>
+                  <Image Name="BgMetaLeft">
+                    <Source>Embedded</Source>
+                    <Value>CardBgMetaLeft</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>1.22cm</Height>
+                    <Width>9.32cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="LblInvNo">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -556,6 +418,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.32cm</Height>
                     <Width>4.05cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -583,6 +446,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.58cm</Height>
                     <Width>4.05cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -610,6 +474,7 @@
                     <Left>4.65cm</Left>
                     <Height>0.86cm</Height>
                     <Width>0.02cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <BackgroundColor>#D5E1EC</BackgroundColor>
                       <Border>
@@ -638,6 +503,7 @@
                     <Left>4.96cm</Left>
                     <Height>0.32cm</Height>
                     <Width>4.00cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -665,6 +531,7 @@
                     <Left>4.96cm</Left>
                     <Height>0.58cm</Height>
                     <Width>4.00cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -673,21 +540,34 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>4.52cm</Top>
+                <Top>2.38cm</Top>
                 <Left>0cm</Left>
                 <Height>1.22cm</Height>
                 <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#EAF3FB</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
               <Rectangle Name="BoxMetaRight">
                 <ReportItems>
+                  <Image Name="BgMetaRight">
+                    <Source>Embedded</Source>
+                    <Value>CardBgMetaRight</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>1.22cm</Height>
+                    <Width>9.32cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="LblInvDate">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -709,6 +589,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.32cm</Height>
                     <Width>3.95cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -737,6 +618,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.58cm</Height>
                     <Width>3.95cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -764,6 +646,7 @@
                     <Left>4.55cm</Left>
                     <Height>0.86cm</Height>
                     <Width>0.02cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <BackgroundColor>#D5E1EC</BackgroundColor>
                       <Border>
@@ -792,6 +675,7 @@
                     <Left>4.84cm</Left>
                     <Height>0.32cm</Height>
                     <Width>4.12cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -819,6 +703,7 @@
                     <Left>4.84cm</Left>
                     <Height>0.58cm</Height>
                     <Width>4.12cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -827,21 +712,34 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>4.52cm</Top>
+                <Top>2.38cm</Top>
                 <Left>9.68cm</Left>
                 <Height>1.22cm</Height>
                 <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
               <Rectangle Name="BoxSeller">
                 <ReportItems>
+                  <Image Name="BgSeller">
+                    <Source>Embedded</Source>
+                    <Value>CardBgParty</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>2.96cm</Height>
+                    <Width>9.32cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="TagSeller">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -863,6 +761,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>0.08cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <BackgroundColor>#1A74BA</BackgroundColor>
                       <Border>
@@ -891,6 +790,7 @@
                     <Left>0.56cm</Left>
                     <Height>0.34cm</Height>
                     <Width>8.30cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -919,6 +819,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.44cm</Height>
                     <Width>8.56cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -947,6 +848,7 @@
                     <Left>0.38cm</Left>
                     <Height>1.18cm</Height>
                     <Width>8.56cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -984,6 +886,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.40cm</Height>
                     <Width>8.56cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -992,21 +895,34 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>5.92cm</Top>
+                <Top>3.78cm</Top>
                 <Left>0cm</Left>
                 <Height>2.96cm</Height>
                 <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
               <Rectangle Name="BoxBillTo">
                 <ReportItems>
+                  <Image Name="BgBillTo">
+                    <Source>Embedded</Source>
+                    <Value>CardBgParty</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>2.96cm</Height>
+                    <Width>9.32cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="TagBillTo">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -1028,6 +944,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>0.08cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <BackgroundColor>#1A74BA</BackgroundColor>
                       <Border>
@@ -1056,6 +973,7 @@
                     <Left>0.56cm</Left>
                     <Height>0.34cm</Height>
                     <Width>8.30cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -1084,6 +1002,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.44cm</Height>
                     <Width>8.56cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -1112,6 +1031,7 @@
                     <Left>0.38cm</Left>
                     <Height>1.18cm</Height>
                     <Width>8.56cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -1149,6 +1069,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.40cm</Height>
                     <Width>8.56cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -1157,16 +1078,13 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>5.92cm</Top>
+                <Top>3.78cm</Top>
                 <Left>9.68cm</Left>
                 <Height>2.96cm</Height>
                 <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
@@ -1187,7 +1105,7 @@
                     </TextRuns>
                   </Paragraph>
                 </Paragraphs>
-                <Top>9.08cm</Top>
+                <Top>6.92cm</Top>
                 <Left>0cm</Left>
                 <Height>0.34cm</Height>
                 <Width>8.00cm</Width>
@@ -1217,7 +1135,7 @@
                     </Style>
                   </Paragraph>
                 </Paragraphs>
-                <Top>9.08cm</Top>
+                <Top>6.92cm</Top>
                 <Left>10.50cm</Left>
                 <Height>0.34cm</Height>
                 <Width>8.50cm</Width>
@@ -1231,7 +1149,7 @@
             <KeepTogether>true</KeepTogether>
             <Top>0cm</Top>
             <Left>0cm</Left>
-            <Height>9.46cm</Height>
+            <Height>7.32cm</Height>
             <Width>19.00cm</Width>
             <Style>
               <Border>
@@ -1921,7 +1839,7 @@
               </Filter>
             </Filters>
             <KeepTogether>false</KeepTogether>
-            <Top>9.52cm</Top>
+            <Top>7.38cm</Top>
             <Left>0cm</Left>
             <Height>1.16cm</Height>
             <Width>19.00cm</Width>
@@ -1950,7 +1868,7 @@
                 </TextRuns>
               </Paragraph>
             </Paragraphs>
-            <Top>10.96cm</Top>
+            <Top>8.82cm</Top>
             <Left>0cm</Left>
             <Height>0.34cm</Height>
             <Width>19.00cm</Width>
@@ -2256,7 +2174,7 @@
               </Filter>
             </Filters>
             <KeepTogether>true</KeepTogether>
-            <Top>11.34cm</Top>
+            <Top>9.20cm</Top>
             <Left>0cm</Left>
             <Height>1.08cm</Height>
             <Width>19.00cm</Width>
@@ -2286,7 +2204,7 @@
                 </TextRuns>
               </Paragraph>
             </Paragraphs>
-            <Top>12.50cm</Top>
+            <Top>10.36cm</Top>
             <Left>0cm</Left>
             <Height>0.38cm</Height>
             <Width>19.00cm</Width>
@@ -2300,6 +2218,22 @@
             <ReportItems>
               <Rectangle Name="BoxAmountWords">
                 <ReportItems>
+                  <Image Name="BgAmountWords">
+                    <Source>Embedded</Source>
+                    <Value>CardBgAmountWords</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>1.74cm</Height>
+                    <Width>9.32cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="LblWords">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -2321,6 +2255,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.32cm</Height>
                     <Width>8.56cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2349,6 +2284,7 @@
                     <Left>0.38cm</Left>
                     <Height>1.06cm</Height>
                     <Width>8.56cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2363,11 +2299,8 @@
                 <Height>1.74cm</Height>
                 <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#F7FAFD</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
@@ -2583,34 +2516,22 @@
               </Tablix>
               <Rectangle Name="BoxTotalBar">
                 <ReportItems>
-                  <Textbox Name="CoralStripTotal">
-                    <CanGrow>false</CanGrow>
-                    <Paragraphs>
-                      <Paragraph>
-                        <TextRuns>
-                          <TextRun>
-                            <Value />
-                            <Style>
-                              <FontFamily>DejaVu Sans</FontFamily>
-                              <FontSize>7.2pt</FontSize>
-                              <FontWeight>Normal</FontWeight>
-                              <Color>#14233C</Color>
-                            </Style>
-                          </TextRun>
-                        </TextRuns>
-                      </Paragraph>
-                    </Paragraphs>
+                  <Image Name="BgTotalBar">
+                    <Source>Embedded</Source>
+                    <Value>CardBgTotalBar</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
                     <Top>0cm</Top>
                     <Left>0cm</Left>
                     <Height>0.82cm</Height>
-                    <Width>0.18cm</Width>
+                    <Width>9.32cm</Width>
+                    <ZIndex>0</ZIndex>
                     <Style>
-                      <BackgroundColor>#F2666E</BackgroundColor>
                       <Border>
                         <Style>None</Style>
                       </Border>
                     </Style>
-                  </Textbox>
+                  </Image>
                   <Textbox Name="LblInvTotal">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -2632,6 +2553,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.46cm</Height>
                     <Width>3.50cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2664,6 +2586,7 @@
                     <Left>4.00cm</Left>
                     <Height>0.62cm</Height>
                     <Width>5.10cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2679,7 +2602,6 @@
                 <Height>0.82cm</Height>
                 <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#1A74BA</BackgroundColor>
                   <Border>
                     <Style>None</Style>
                   </Border>
@@ -2687,7 +2609,7 @@
               </Rectangle>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>13.04cm</Top>
+            <Top>10.90cm</Top>
             <Left>0cm</Left>
             <Height>1.82cm</Height>
             <Width>19.00cm</Width>
@@ -2701,6 +2623,22 @@
             <ReportItems>
               <Rectangle Name="BoxNarration">
                 <ReportItems>
+                  <Image Name="BgNarration">
+                    <Source>Embedded</Source>
+                    <Value>CardBgNarration</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>1.12cm</Height>
+                    <Width>19.00cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="TagNarration">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -2722,6 +2660,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>0.08cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <BackgroundColor>#1A74BA</BackgroundColor>
                       <Border>
@@ -2750,6 +2689,7 @@
                     <Left>0.56cm</Left>
                     <Height>0.32cm</Height>
                     <Width>5.00cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2776,8 +2716,9 @@
                     </Paragraphs>
                     <Top>0.50cm</Top>
                     <Left>0.38cm</Left>
-                    <Height>0.48cm</Height>
+                    <Height>0.50cm</Height>
                     <Width>18.24cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2788,19 +2729,32 @@
                 <KeepTogether>true</KeepTogether>
                 <Top>0cm</Top>
                 <Left>0cm</Left>
-                <Height>1.08cm</Height>
+                <Height>1.12cm</Height>
                 <Width>19.00cm</Width>
                 <Style>
-                  <BackgroundColor>#F7FAFD</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
               <Rectangle Name="BoxBank">
                 <ReportItems>
+                  <Image Name="BgBank">
+                    <Source>Embedded</Source>
+                    <Value>CardBgBankContact</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>1.50cm</Height>
+                    <Width>9.32cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="LblBankDetails">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -2822,6 +2776,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>5.50cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2849,6 +2804,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>2.25cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2876,6 +2832,7 @@
                     <Left>2.68cm</Left>
                     <Height>0.30cm</Height>
                     <Width>6.26cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2903,6 +2860,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>2.25cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2930,6 +2888,7 @@
                     <Left>2.68cm</Left>
                     <Height>0.30cm</Height>
                     <Width>6.26cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2957,6 +2916,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>2.25cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2984,6 +2944,7 @@
                     <Left>2.68cm</Left>
                     <Height>0.30cm</Height>
                     <Width>6.26cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -2992,21 +2953,34 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>1.26cm</Top>
+                <Top>1.30cm</Top>
                 <Left>0cm</Left>
                 <Height>1.50cm</Height>
                 <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
               <Rectangle Name="BoxContact">
                 <ReportItems>
+                  <Image Name="BgContact">
+                    <Source>Embedded</Source>
+                    <Value>CardBgBankContact</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>1.50cm</Height>
+                    <Width>9.32cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="LblContactDetails">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -3028,6 +3002,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>5.50cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3055,6 +3030,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>2.25cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3082,6 +3058,7 @@
                     <Left>2.68cm</Left>
                     <Height>0.30cm</Height>
                     <Width>6.26cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3109,6 +3086,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>2.25cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3136,6 +3114,7 @@
                     <Left>2.68cm</Left>
                     <Height>0.30cm</Height>
                     <Width>6.26cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3144,21 +3123,34 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>1.26cm</Top>
+                <Top>1.30cm</Top>
                 <Left>9.68cm</Left>
                 <Height>1.50cm</Height>
                 <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
               <Rectangle Name="BoxDeclaration">
                 <ReportItems>
+                  <Image Name="BgDeclaration">
+                    <Source>Embedded</Source>
+                    <Value>CardBgDeclSig</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>1.78cm</Height>
+                    <Width>9.32cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="LblDeclaration">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -3180,6 +3172,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.30cm</Height>
                     <Width>5.50cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3207,6 +3200,7 @@
                     <Left>0.38cm</Left>
                     <Height>1.08cm</Height>
                     <Width>8.56cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3216,21 +3210,34 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>2.94cm</Top>
+                <Top>2.98cm</Top>
                 <Left>0cm</Left>
                 <Height>1.78cm</Height>
                 <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
               <Rectangle Name="BoxSignature">
                 <ReportItems>
+                  <Image Name="BgSignature">
+                    <Source>Embedded</Source>
+                    <Value>CardBgDeclSig</Value>
+                    <MIMEType>image/png</MIMEType>
+                    <Sizing>Fit</Sizing>
+                    <Top>0cm</Top>
+                    <Left>0cm</Left>
+                    <Height>1.78cm</Height>
+                    <Width>9.32cm</Width>
+                    <ZIndex>0</ZIndex>
+                    <Style>
+                      <Border>
+                        <Style>None</Style>
+                      </Border>
+                    </Style>
+                  </Image>
                   <Textbox Name="ValForCompany">
                     <CanGrow>false</CanGrow>
                     <Paragraphs>
@@ -3255,6 +3262,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.36cm</Height>
                     <Width>8.56cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3282,6 +3290,7 @@
                     <Left>2.50cm</Left>
                     <Height>0.02cm</Height>
                     <Width>6.44cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Color>#D5E1EC</Color>
@@ -3311,6 +3320,7 @@
                     <Left>0.38cm</Left>
                     <Height>0.34cm</Height>
                     <Width>2.00cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3341,6 +3351,7 @@
                     <Left>2.50cm</Left>
                     <Height>0.34cm</Height>
                     <Width>6.44cm</Width>
+                    <ZIndex>1</ZIndex>
                     <Style>
                       <Border>
                         <Style>None</Style>
@@ -3349,24 +3360,21 @@
                   </Textbox>
                 </ReportItems>
                 <KeepTogether>true</KeepTogether>
-                <Top>2.94cm</Top>
+                <Top>2.98cm</Top>
                 <Left>9.68cm</Left>
                 <Height>1.78cm</Height>
                 <Width>9.32cm</Width>
                 <Style>
-                  <BackgroundColor>#FFFFFF</BackgroundColor>
                   <Border>
-                    <Color>#D5E1EC</Color>
-                    <Style>Solid</Style>
-                    <Width>0.5pt</Width>
+                    <Style>None</Style>
                   </Border>
                 </Style>
               </Rectangle>
             </ReportItems>
             <KeepTogether>true</KeepTogether>
-            <Top>15.06cm</Top>
+            <Top>12.92cm</Top>
             <Left>0cm</Left>
-            <Height>4.74cm</Height>
+            <Height>4.78cm</Height>
             <Width>19.00cm</Width>
             <Style>
               <Border>
@@ -3380,11 +3388,11 @@
       <Width>19.0cm</Width>
       <Page>
         <PageHeader>
-          <Height>2.02cm</Height>
-          <PrintOnFirstPage>false</PrintOnFirstPage>
+          <Height>2.12cm</Height>
+          <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
-            <Textbox Name="ContBlue">
+            <Textbox Name="TopAccentBlue">
               <CanGrow>false</CanGrow>
               <Paragraphs>
                 <Paragraph>
@@ -3412,7 +3420,7 @@
                 </Border>
               </Style>
             </Textbox>
-            <Textbox Name="ContCoral">
+            <Textbox Name="TopAccentCoral">
               <CanGrow>false</CanGrow>
               <Paragraphs>
                 <Paragraph>
@@ -3440,7 +3448,7 @@
                 </Border>
               </Style>
             </Textbox>
-            <Textbox Name="ContLogoAIR">
+            <Textbox Name="LogoAIR">
               <CanGrow>false</CanGrow>
               <Paragraphs>
                 <Paragraph>
@@ -3449,7 +3457,7 @@
                       <Value>AIR</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>18pt</FontSize>
+                        <FontSize>21pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Color>#1A74BA</Color>
                       </Style>
@@ -3458,7 +3466,7 @@
                       <Value>iQ</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>18pt</FontSize>
+                        <FontSize>21pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Color>#F2666E</Color>
                       </Style>
@@ -3468,15 +3476,15 @@
               </Paragraphs>
               <Top>0.36cm</Top>
               <Left>0cm</Left>
-              <Height>0.78cm</Height>
-              <Width>5.50cm</Width>
+              <Height>0.86cm</Height>
+              <Width>6.50cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
               </Style>
             </Textbox>
-            <Textbox Name="ContSubtitle">
+            <Textbox Name="LogoSubtitle">
               <CanGrow>false</CanGrow>
               <Paragraphs>
                 <Paragraph>
@@ -3485,7 +3493,7 @@
                       <Value>T R A V E L   P L A T F O R M</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>5pt</FontSize>
+                        <FontSize>5.2pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Color>#6B7A90</Color>
                       </Style>
@@ -3493,17 +3501,17 @@
                   </TextRuns>
                 </Paragraph>
               </Paragraphs>
-              <Top>1.14cm</Top>
+              <Top>1.22cm</Top>
               <Left>0cm</Left>
-              <Height>0.28cm</Height>
-              <Width>5.50cm</Width>
+              <Height>0.30cm</Height>
+              <Width>6.50cm</Width>
               <Style>
                 <Border>
                   <Style>None</Style>
                 </Border>
               </Style>
             </Textbox>
-            <Textbox Name="ContTitle">
+            <Textbox Name="TitleTaxInvoice">
               <CanGrow>false</CanGrow>
               <Paragraphs>
                 <Paragraph>
@@ -3512,7 +3520,7 @@
                       <Value>TAX INVOICE</Value>
                       <Style>
                         <FontFamily>DejaVu Sans</FontFamily>
-                        <FontSize>13.5pt</FontSize>
+                        <FontSize>16pt</FontSize>
                         <FontWeight>Bold</FontWeight>
                         <Color>#14233C</Color>
                       </Style>
@@ -3525,7 +3533,7 @@
               </Paragraphs>
               <Top>0.36cm</Top>
               <Left>11.50cm</Left>
-              <Height>0.60cm</Height>
+              <Height>0.74cm</Height>
               <Width>7.50cm</Width>
               <Style>
                 <Border>
@@ -3533,7 +3541,7 @@
                 </Border>
               </Style>
             </Textbox>
-            <Textbox Name="ContSub">
+            <Textbox Name="TitleSampleSub">
               <CanGrow>false</CanGrow>
               <Paragraphs>
                 <Paragraph>
@@ -3553,9 +3561,9 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>1.00cm</Top>
+              <Top>1.14cm</Top>
               <Left>10.00cm</Left>
-              <Height>0.34cm</Height>
+              <Height>0.36cm</Height>
               <Width>9.00cm</Width>
               <Style>
                 <Border>
@@ -3580,10 +3588,13 @@
                   </TextRuns>
                 </Paragraph>
               </Paragraphs>
-              <Top>1.48cm</Top>
+              <Top>1.62cm</Top>
               <Left>0cm</Left>
               <Height>0.02cm</Height>
               <Width>19.00cm</Width>
+              <Visibility>
+                <Hidden>=Globals!PageNumber = 1</Hidden>
+              </Visibility>
               <Style>
                 <BackgroundColor>#D5E1EC</BackgroundColor>
                 <Border>
@@ -3608,10 +3619,13 @@
                   </TextRuns>
                 </Paragraph>
               </Paragraphs>
-              <Top>1.58cm</Top>
+              <Top>1.70cm</Top>
               <Left>0cm</Left>
-              <Height>0.36cm</Height>
+              <Height>0.34cm</Height>
               <Width>8.00cm</Width>
+              <Visibility>
+                <Hidden>=Globals!PageNumber = 1</Hidden>
+              </Visibility>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -3639,10 +3653,13 @@
                   </Style>
                 </Paragraph>
               </Paragraphs>
-              <Top>1.58cm</Top>
+              <Top>1.70cm</Top>
               <Left>8.20cm</Left>
-              <Height>0.36cm</Height>
+              <Height>0.34cm</Height>
               <Width>10.80cm</Width>
+              <Visibility>
+                <Hidden>=Globals!PageNumber = 1</Hidden>
+              </Visibility>
               <Style>
                 <Border>
                   <Style>None</Style>
@@ -3658,7 +3675,7 @@
           </Style>
         </PageHeader>
         <PageFooter>
-          <Height>0.96cm</Height>
+          <Height>0.94cm</Height>
           <PrintOnFirstPage>true</PrintOnFirstPage>
           <PrintOnLastPage>true</PrintOnLastPage>
           <ReportItems>
@@ -3850,6 +3867,44 @@
       </Page>
     </ReportSection>
   </ReportSections>
+  <EmbeddedImages>
+    <EmbeddedImage Name="CardBgEInvoice">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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AAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAAAICqCGIAAAAAAAAAAKiKIAYAAAAAAAAAgKoIYgAAAAAAAAAAqIogBgAAAAAAAACAqghiAAAAAAAAAACoiiAGAAAAAAAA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vdnGreN1HK9OxyglLl16sFkuly+uT5e/8OSjD//V28UwEffYrZztWxqe+/KXL1288IO/vbO783NDP8RicTJEZu5Pd5qD+W7MdruYtG1kxhthTBRrlQAAAAAAAAAAeJPMN0KYUiK2wxCr0z6Ol6dxst6MUUrZ29tv266Nzenmj2/d/udf++QTT9w8b1je7vju3r5DDlevlvaTT+TNiPjv//QvR384Rv7mxQcuXem32zg+Pi4n683QtU2zO+lyttPldKeLpsmYdO1ZGQMAAAAAAAAAwPe9jNhu+xjHEutNH6tNX063femHcYwS7cHBQdNNJrFaLq+Xof+Nj/3A4V9GRFy9em8xzNlH3LtSyt04J3O8ev36zo9e+PDPN23ziyXKp2bzvVivVrFar6KMZciMkpnRni92AgAAAAAAAACAiBjGUkopUUpkNtnOprOYzmaxWi4iI780DuPv/93tb/zRM1eubEopTUSUzLznkSzvKla5erW0zzzzreLmxVePPjX05WeylJ8uER/b29tv2q6LUkr0/fbdfgwAAAAAAAAAANUp0XWTyMwY+j4Wi5MxI75aMv+i7fLPHn/48EvnT761UblX77pUOZsW00TEeF7glFLal14/fTwiPn56un5yGPrDtm2f6vs+smn8ngAAAAAAAAAA38fKOEbXdTEMw/Nt2x3t7k5fiIivPPrg7ovn65C+XZPyTnXv9guefeAQcbfGuXw5MjP7iPjK2Z//4WcEAAAAAAAAAOBePPts6W7ciHIWxgz/nrP+HwUwvhZajv2XAAAAAElFTkSuQmCC</ImageData>
+    </EmbeddedImage>
+    <EmbeddedImage Name="CardBgMetaLeft">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+    <EmbeddedImage Name="CardBgMetaRight">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+    <EmbeddedImage Name="CardBgParty">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>iVBORw0KGgoAAAANSUhEUgAABE0AAAFeCAYAAABw5eGzAAAUsUlEQVR42u3dzY9l513g8d9zzrlVde+tcrW72zg2xHEsHILT9gBGRBP2MxqxA8liIjYIJSBALPkjWCJAKBFCGqEINQKNkBCabLwiIyM1MHYTTBwlHhvsGHe3u7ruS92695xnFlXll+bn+HVC3Pl8pO5F6ZznHp2z++p5ifgQXL5c2yefrF0AAAAA/Ad68snaXb5c2w9jrPJ+b6y1lohoImIopdTTv7XPX1s9HBGfXq2OHu37zX7bto9tNpsoTePLAQAAAB9YHYboui76vn+6bbuD7e2dZyLi2Qcvbj9XSukj8m7xXr2vaHL5cm2feOLkISIinnvl4HP9pv58qfXnasSnptPdpu26qLXGZr2OKCUiqq8KAAAAfAhKRK3RjUZRSol+s4n5fDaUiG/UUv6q7cpfPHzv/tfOrr69Y7yHX3n3TitNKaUMl69e3fqJcx//paZtfqVG/dxkMo3lchnLo2UMQ+1LidqUEm1Tio8JAAAAfNj6odah1qg1StOUdrwzjvF4HIvFPEqUrw398Ef/cPPFP3ni0qXjWmsTEfW9zDp510HjzVXmmy8d/Lchyu+MJ5NLm/U6bh0e1hLRd23TjLe7Mt0ZlfHWKNq2xFbX+ooAAADAh+5400ff11ger2N+tK7L1aZu+mGoEe1de3ulG41iuVhcbaL+9o/ev//XEe9t1sm7iia11raU0j/19a9fuPvcj/ze1vbWL/abPubzWR+llL3xdnNuuh3T8ShGrb1LAAAAgO+9dT/EfLmOm/NVHC5XQ9Rap9Pdtu3aOF4d/+lrN//lNz/7yCPXzzrHO433jtGk1tqVUjbPPP/Kz+5sT/54Mpk8fP36tSGixP50u7m4P4nJ9lsPzqnvdnAAAACAD+DtGsRitYlrB4s4mK+GiBoXLlxsFovFc0erxS8/+uC9f3PWO77b2N+1a5wNcPX5f/vCZLL7B7UO3Ww234x3Rt19d+/G7nj0locUSQAAAID/SLf3idlyHS+/Novl0XqzuzvtSmk2i8Xs1y89+ENffqdw8rad483BZG9v/0vzxayu1/1wfm/c3nd+Gm0jkQAAAADf//qhxss35nHjcNmPRm0zneyWw8ODL75TOEnLx9nanv/zre984dz+3V9azOf9erNu7r94V7mwt3NyTZhZAgAAAHx/e3O/uH54FC9du1VH3WiYTKftzYPXvvifHvrYl99uj5N/1z1qrU0pZfjHb7382a3x7v/ebNZ1vV6Xj9+zX87tboslAAAAwEfOWc+4OVvFi68e1NFoVLtuVI6Xs//8mYfue+qsh7z5nrccdVNrLRERV1944Xy7PflK05RYHa/jhy/edRJMqmACAAAAfPSUiKg14tzudvzwxbvK6ngdTVOi3Z585eoLL5yPeKOLnLn9fOCmlDLUfucP9/Z2H5rN5/2FuybN+b2dk2CimAAAAAAfUaWchJPzeztx4a5JM5vP+7293Ydqv/OHp7NM3tJJXs8gZ+t3nvm/r/yXu3bP/a9btw767a2ufehj52z6CgAAANxR+qHGt75zM1bHm/6uu/bbW7Ob//XRT9z71Tfvb9JEvD79ZLha61YT3e9uNptaa5T7z+9G25TXzzwGAAAA+KirEdE2Je4/vxu1RtlsNrWJ7nev1roVEcPZMp2zaSdNKaW2L1z//P7+/o/N5rNhf3enme6MbPwKAAAA3FFKnIST6c4o9nd3mtl8Nuzv7/9Y+8L1z5dSapz2krNoUmutzWYYfmO9XtemlLhnf+wtAgAAAHe0e/bH0ZQS6/W6bobhN2qtTZw0lWhO1+oMTz//ys+Mx5Ofms1mdW+y3Y63uogwywQAAAC485z1jvFWF3uT7XY2m9XxePJTTz//ys+UUoZaa9tcuXKliYhom+4XxpNJM9Q67E+3I+JkR1kAAACAO9FZ99ifbsdQ6zCeTJq26X4hIuLKlStNqbWWuBLdP168dnVnZ/yp9fHR8KP33910bePtAQAAAHe8TT/EN196bRht7TRHR8tvfObaxUvxeGyaUkr9p4+9+smt7a1PLpfLOt4eCSYAAADAD4yubWK8PWqWy2Xd2t765D997NVPllJqExExbOpj4/FkNNQ6TLZP9jKxNAcAAAC40531j8l2d7JEZzwZDZv6WMTp6TmlaT/dtl2UEnW8NTq52g6wAAAAwJ3utH+Mt0ZRStS27aI07acjzqJJjXO1DtGUEm2rlgAAAAA/WNq2RFNK1DpEqXEu4jSa1Cg/udlsom1K2eraiDDRBAAAALjznfWPra6Ntills9lEjfKTEafRpCmx8ZoAAAAA3ugkJxvBmlgCAAAAEBFvdBJnCwMAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAAEqIJAAAAQEI0AQAAAEiIJgAAAAAJ0QQAAAAgIZoAAAAAJEQTAAAAgIRoAgAAAJAQTQAAAAASogkAAABAQjQBAAAASIgmAAAAAAnRBAAAACAhmgAAAAAkRBMAAACAhGgCAAAAkBBNAAAAABKiCQAAAEBCNAEAAABIiCYAAAAACdEEAAAAICGaAAAAACREEwAAAICEaAIAAACQEE0AAAAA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</ImageData>
+    </EmbeddedImage>
+    <EmbeddedImage Name="CardBgAmountWords">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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NAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKBCNAEAAACoEE0AAAAAKkQTAAAAgArRBAAAAKAin/wqlgIAAADgtU6SIyKGEq0lAQAAAHitk+SIiBTln9q2jX4oZdsPkVKyQgAAAMB7Qkoptv0Q/VBK27aRovxTxEk0KSlup5SilBJ9cVIHAAAAeG/pS4lSSqSUoqS4HXEaTYb+ub7ropRIx8fbSMmQEwAAAODsKxGRUsTx8TZKidR3XZShfy7idBBsm55ZrZbblFNeb7ooJcIBHQAAAOCsSxFRSsR600XKKa9Wy21u0zMREbmUkn7gpYtf2Ww2X5lOpmm97YZtN4gmAAAAwJmXImLbDbHedsN0Mk2bzeYrP/DSxa+UUlK+evVqm340bSOlv5rOZtF1w7DcbCPn5IgOAAAAcGaViMg5xXKzja4bhulsFpHSX6UfTdurV6+2+YknnhgiIvqh+/PVcjmklPLR8tgRHQAAAOBMOz2ac7Q8jpRSXi2XQz90fx4R8cQTTww5pdSXUvLjD136h9Vq+Y+7u7tpcbztV5suslcPAwAAAGdUTilWmy4Wx9t+d3c3rVbLf3z8oUv/UErJKaU+n1yXUkpDm/PvjUajVIYhbh2urB4AAABwpt06XEUZhhiNRqnN+fdSSkOcHL45jSZDKSX1D1743MHBwb/P57v5cHU8LNbbaOw2AQAAAM6YJqVYrLdxuDoe5vPdfHBw8O/9gxc+V0pJETFEnESTlFKJiHw5pc0Q3W+2bZtSRLlxsIhuKGabAAAAAGdGiohuKHHjYBEporRtm4bofvNySpuIyCed5NWdJnEy26R57EOXPn/nzsGf3XfhQnO82XbXDxaR7DYBAAAAzoiUUlw/WMTxZtvdd+FCc+fOwZ899qFLny+lNCml/vS6/Ib7hlJKTs36Vw8Pj748n8+bg8PVcOtoHU3OXkEMAAAAvGuViGhyjltH6zg4XA3z+bw5PDz6cmrWv1pKyXFyLOfU/4kmp9tPLj/44Nf64+Unh6HEeDyK67cOy+3FOtqcrTAAAADwrtTmHLcX67h+67CMx6MYhhL98fKTlx988GsRr3WRU19XQVJKQyml+djDH3h6uVr8ymw2z6PRaHjp5p3ytcNV5JTuvsfYWgMAAADf5UrcnWGSU4qvHa7ipZt3ymg0GmazeV6uFr/ysYc/8PTJsZzhjfd+w2ElpZQ2pdRde+H6p/b29j+zWB6V7bYf9ncnzQP7s2iaHMMgnQAAAADfvXJO0fdDXD9YxsHRuh+Nmjyf7abDw4NPX37ogc+e9o/avd90wuvrw8lstvv7pQzt0WLRTcaj9uL+LOaTcUREDKW8Wm4AAAAAvlNev7MkImKx3sSNg2WsN9tudz5vU8rdcnn0a28WTCLuoXOcPuDZF17+icnO7I9ms9kjN2++MkRKsTfdyef3JjEZjyKnk3hSQkABAAAAvm1OO0RKd2PJUCLWm23cOlzH4ep4iFLiwoX783K5fH59vPylxx669HdvFkwi7rFtnL5y5+kvfvHC+XPf+7vjnfHP910fi8VRHyml3ck47812YrrTxqhpIqV4NZ5EcYQHAAAA+H9wMnf1tENs+z5Wx10cLo/jaL0ZopQyn+82TdvE5njzp7du/9dvfPzRR2++8dXC30h7b58h9VeulObjj6abEfEL//HfB388RPrt8/dduNxtt3F4eFiO1pu+bXLeGbVpOm7TZNxGzilGbWNqLAAAAPDOShHbbRfDUGK96WK16crxtitdPwxRotnb28vtaBSr5fJa6bvf+sj37P9NRMSVK/cWTE7+xL0rpdwNOCkNV65dG//QuQ/+Ym7yL5con5jO5rFerWK1XkUZSp9SlJRSNKeHiAAAAADeQf1QSrk7KiSlnJrpZBqT6TRWy0WkSF8Y+uEP//n2V//kycuXN6WUHBHlja8V/mbeVtC4cqU0Tz75WpV5/uWDT/Rd+dlUys+UiI/M57u5adsopUTXbcOEEwAAAOCdVaJtR5FSir7rYrE4GlLEl0pKf9206S8eubT/hdMr39gx7tXbrhknu05yRAynlaaU0rzwyvEjEfHR4+P1Y33f7TdN83jXdZFy9n0CAAAA37IyDNG2bfR9/0zTtAc7O5NnI+K5h+7fef706E2tW7xV7dv9gCd/sI+4W2wuXox0MnX2uZOfv/Q1AgAAAN9OTz1V2hs3opzEk/5bedb/AkPkvbTnhXPOAAAAAElFTkSuQmCC</ImageData>
+    </EmbeddedImage>
+    <EmbeddedImage Name="CardBgTotalBar">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+    <EmbeddedImage Name="CardBgNarration">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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</ImageData>
+    </EmbeddedImage>
+    <EmbeddedImage Name="CardBgBankContact">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>iVBORw0KGgoAAAANSUhEUgAABE0AAACxCAYAAAAxgENQAAAQHUlEQVR42u3dy48l113A8d+pqtu376OnxzPjTGyIY1vYJM7YQBwREfYgxA4kK0RsoigBAWLJH8ESEYQSISQURdFEIBQpisjGqwQZaXjYQzBx5Bgb7Jh5eHr6Pvr2rarDovv6MRzHT0Lc+XykmUWr6txS1e6r84h4F1y8mOtHH81NAAAAAPw/evTR3Fy8mOt3Y6z0dm/MOaeIqCKiTynl47/Vz1xd3RcRH1qtDh7suna3ruuH2raNVFW+HAAAAPCO5b6Ppmmi67rH67rZGw63n4iIJ+8+N3wqpdRFlLvFW/W2osnFi7l+5JGjh4iIeOrFvU90bf6NlPOv54j7J5NpVTdN5JyjXa8jUoqI7KsCAAAA74IUkXM0g0GklKJr25jPZ32K+G5O6et1k/7mvvO7395cfWvHeAu/8uYdV5qUUuovXr689fOnP/DbVV19Jkf+xHg8ieVyGcuDZfR97lKKXKUUdZWSjwkAAAC827o+5z7nyDlSVaV6tD2K0WgUi8U8UqRv913/F/9847kvPXLhwmHOuYqI/FZmnbzpoPHqKvO95/d+rY/0x6Px+EK7XsfN/f2cIrqmrqrRsEmT7UEabQ2irlNsNbWvCAAAALzrDtsuui7H8nAd84N1Xq7a3HZ9nyPqUzs7qRkMYrlYXK4i/9HP3Ln7jYi3NuvkTUWTnHOdUuoe+853zt52+qf/dGu49cmu7WI+n3WRUtoZDavTk2FMRoMY1PYuAQAAAH701l0f8+U6bsxXsb9c9ZFznkymdd3Ucbg6/MpLN/7zDz7+wAPXNp3jjcZ7w2iSc25SSu0Tz7z4y9vD8V+Ox+P7rl272kek2J0Mq3O74xgPX3twTn6zgwMAAAC8A6/XIBarNq7uLWJvvuojcpw9e65aLBZPHawWn37w7vPf2vSOHzb2D+0amwEuP/Pfnx2Pp3+Wc9/MZvN2tD1o7rhtGtPR4DUPKZIAAAAA/59u7ROz5TpeeGkWy4N1O51OmpSqdrGY/d6Fu9/3xTcKJ6/bOV4dTHZ2dr8wX8zyet31Z3ZG9R1nJlFXEgkAAADw46/rc7xwfR7X95fdYFBXk/E07e/vfe6NwkmxfGzW9vzL0z/47Ond276wmM+7dbuu7jx3Kp3d2T66JswsAQAAAH68vbpfXNs/iOev3syDZtCPJ5P6xt5Ln/u5e9//xdfb4+R/dY+cc5VS6v/16Rc+vjWa/n3brvN6vU4fuH03nZ4OxRIAAADgPWfTM27MVvHclb08GAxy0wzS4XL2Sx+5947HNj3k1fe85qibnHOKiLj87LNn6uH4y1WVYnW4jp86d+oomGTBBAAAAHjvSRGRc8Tp6TB+6typtDpcR1WlqIfjL19+9tkzEa90kY1bzweuUkp97rb/fGdneu9sPu/OnhpXZ3a2j4KJYgIAAAC8R6V0FE7O7GzH2VPjajafdzs703tzt/3nx7NMXtNJXs4gm/U7T/zHi79yanr6727e3OuGW0197/tP2/QVAAAAOFG6PsfTP7gRq8O2O3Vqt745u/GrD37w/Ddfvb9JFfHy9JP+cs5bVTR/0rZtzjnSnWemUVfp5TOPAQAAAN7rckTUVYo7z0wj50ht2+Yqmj+5nPNWRPSbZTqbaSdVSinXz1771O7u7s/O5rN+d7pdTbYHNn4FAAAATpQUR+Fksj2I3el2NZvP+t3d3Z+tn732qZRSjuNesokmOedctX3/++v1Olcpxe27I28RAAAAONFu3x1FlVKs1+vc9v3v55yrOGoqUR2v1ekff+bFXxyNxh+dzWZ5ZzysR1tNRJhlAgAAAJw8m94x2mpiZzysZ7NZHo3GH338mRd/MaXU55zr6tKlS1VERF01vzkaj6s+5353MoyIox1lAQAAAE6iTffYnQyjz7kfjcdVXTW/GRFx6dKlKuWcU1yK5l/PXb28vT26f3140P/MnbdVTV15ewAAAMCJ13Z9fO/5l/rB1nZ1cLD87keunrsQD0dbpZTyv73/yj1bw617lstlHg0HggkAAADwE6OpqxgNB9Vyucxbw617/u39V+5JKeUqIqJv80Oj0XjQ59yPh0d7mViaAwAAAJx0m/4xHjZHS3RG40Hf5ocijk/PSVX9obpuIqXIo63B0dV2gAUAAABOuuP+MdoaREqR67qJVNUfithEkxync+6jSinqWi0BAAAAfrLUdYoqpci5j5TjdMRxNMmRfqFt26irlLaaOiJMNAEAAABOvk3/2GrqqKuU2raNHOkXIo6jSZWi9ZoAAAAAXukkRxvBmlgCAAAAEBGvdBJnCwMAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFBQHf+XvQoAAACAVzpJFRHR52i8EgAAAIBXOkkVEZEi/1PTNNH1OR+2XUSYegIAAACcfJv+cdh20fU5N00TKfI/RRxHk5ziRkpV9DlH18klAAAAwE+WrsvR5xwpVZFT3IjYRJO+e7Lr2sg50vJwfXS1dgIAAACcdMf9Y3m4jpwjdV0bue+ejNhsBNukx5fLxbpKqVqs2oiISMl7AwAAAE62Tf9YrNqoUqqWy8W6atLjERFVzjl9+Ae3f/9wdfj90WiUlqt133a9twYAAAD8RGi7PpardT8ajdLh6vD7H/7B7d/POafq0qVLTfpYWkdKXxuNx3HY9v3s4GiJTrZEBwAAADihNt1jdrCOw7bvR+NxREpfSx9L60uXLjXVww8/3EdEdH3718vFoq9Sqvbmq4iwRAcAAAA4uTbdY2++Olqas1j0Xd/+dUTEww8/3FcppS7nXD109/l/WC4X/zidTtP+YtUtD4/2NjHZBAAAADhpNr1jedjG/mLVTafTtFwu/vGhu8//Q865Sil11fE1KaXUN1X1+cFgkPqc48re0hsEAAAATrQre8voc47BYJCaqvp8SqmPiBRxfHpORPQ559TddfbLe3t7/z6dTKu92UE/P1hHCrNNAAAAgJMjx1EVmR+sY2920E8n02pvb+/fu7vOfjnnnCKijziOJimlHBHVhZQO+2j/sGmalFLk56/Poutz2NoEAAAAOClSRHR9juevzyKlyE3TpD7aP7yQ0mFEVMed5OWZJnG8t0n94AfPf/Pmzb2vnjl7tl6u1u0L1+cR4SQdAAAA4L1v0zdeuD6P5Wrdnjl7tr55c++rD37w/DdzznVKqdtcW91yb59zrlJ98Lv7+7Onp5NJfe3mor++fxApCScAAADAe1fORyfmXN8/iGs3F/10Mqn392dPp/rgd3POVRwvy9l4TTTZTD+5cNdd17vV4lN9n2O4NYj/unoz35itjsKJdwwAAAC8x+Q4CiY3Zqv4r6s383BrEH2fo1stPnXhrruuR7zSRTZunWkSKaU+51x/5N47Hlss578zHk+qQTPon7uyl6/tH7y8v4l4AgAAAPy42/SLFBHX9g/iuSt7edAM+vF4Ui2W89/5yL13PHa8LKe/9d7X3eM159yklNrLz/z3Z3d2dr8wX8zyet31Z3ZG9R1nJlFXtocFAAAAfvx1fY4Xrs/j+v6yGwzqajKepv39vc9duPt9X9z0j9J9P7R8vDqcjMfTP8u5b2azeTvaHjR33DaN6WjwyrVvNBgAAADA/7Fb+8RsuY4XXprF8mDdTqeTJqWqXSxmv/dGwSTiTXSOzQBPPPPiL28Px385Ho/vu3btah+RYncyrM7tjmM8bP7XA76pwQEAAADegddrEItVG1f3FrE3X/UROc6ePVctFounDlaLTz949/lvvVEwKY1ZfoDjI3ce+853zt52+qf/dGu49cmu7WI+n3WRUtoZDavTk2FMRoMY1JUvBgAAAPzIrbs+5st13JivYn+56iPnPJlM67qp43B1+JWXbvznH3z8gQeu3Xq08Otp3syPppS6ixdz/fEH0rWI+K3vPb/3V32kP77tzNkL7XodN/f38/5i1TV1VY2GTZpsD9JoaxB1nWKrqX01AAAA4F132HbRdTmWh+uYH6zzctXmtuv7HFGf2tmpmsEglovF5dy1f3T/nbvfiIi4ePHNBZOIt7iCJuecIiKllPqLly9v/fzpD/x2VVefyZE/MR5PYrlcxvJgGX2fu5QiVylFXSWrdAAAAIB3Xdfn3OccOUeqqlSPtkcxGo1isZhHivTtvuv/4p9vPPelRy5cOMw5VxGRbz1W+Id5W0Hj4sVcP/LIK1XmqRf3PtG1+TdSzr+eI+6fTKZV3TSRc452vT46CNkhxQAAAMC7IkXkHM1gECml6No25vNZnyK+m1P6et2kv7nv/O63N1ff2jHewq+8PcezTqqI6DeVJudcP3N1dV9EfGi1Oniw69rduq4fats2UmWvEwAAAOCdy30fTdNE13WP13WzNxxuPxERT959bvjUZulNqVu8Vc3bfcDjH+wijorN7bdHOt519snjf3/rMwIAAAA/So8+mpsrVyIfx5PunYz1P4R3hCo+KQOHAAAAAElFTkSuQmCC</ImageData>
+    </EmbeddedImage>
+    <EmbeddedImage Name="CardBgDeclSig">
+      <MIMEType>image/png</MIMEType>
+      <ImageData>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AFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAUiCYAAAAABaIJAAAAQIFoAgAAAFAgmgAAAAAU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</ImageData>
+    </EmbeddedImage>
+  </EmbeddedImages>
   <Language>=User!Language</Language>
   <ConsumeContainerWhitespace>true</ConsumeContainerWhitespace>
   <rd:ReportUnitType>Cm</rd:ReportUnitType>

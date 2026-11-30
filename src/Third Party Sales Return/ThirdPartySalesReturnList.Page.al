@@ -173,6 +173,25 @@ page 50470 "Third Party Sales Return"
     {
         area(Processing)
         {
+            action("Export to Excel")
+            {
+                ApplicationArea = All;
+                Caption = 'Export to Excel';
+                ToolTip = 'Export selected Third Party Sales Return records with passenger names, IDs and types.';
+                Image = ExportToExcel;
+
+                trigger OnAction()
+                var
+                    ExportMgt: Codeunit "AIRIQ TP SR Excel Export";
+                    SelectedSales: Record "Third Party Sales Return";
+                begin
+                    CurrPage.SaveRecord();
+                    SelectedSales.Copy(Rec);
+                    CurrPage.SetSelectionFilter(SelectedSales);
+                    ExportMgt.ExportToExcel(SelectedSales);
+                end;
+            }
+
             action(AIRIQCreateTPMemo)
             {
                 Caption = 'Create Sales Credit Memo';
@@ -186,11 +205,43 @@ page 50470 "Third Party Sales Return"
                 var
                     Creator: Codeunit "AIRIQ TP SR Create Memo";
                     Header: Record "Sales Header";
+                    SelectedReturn: Record "Third Party Sales Return";
+                    CreatedCount: Integer;
+                    TotalCount: Integer;
                 begin
                     CurrPage.SaveRecord();
-                    Creator.Create(Rec."Serial No.", Header);
+                    CurrPage.SetSelectionFilter(SelectedReturn);
+                    // Explicit multi-row selection takes precedence over checkbox selection.
+                    if SelectedReturn.Count() <= 1 then begin
+                        SelectedReturn.Reset();
+                        SelectedReturn.CopyFilters(Rec);
+                        SelectedReturn.SetRange("Select", true);
+                        if SelectedReturn.IsEmpty() then begin
+                            SelectedReturn.Reset();
+                            CurrPage.SetSelectionFilter(SelectedReturn);
+                        end;
+                    end;
+                    TotalCount := SelectedReturn.Count();
+                    if TotalCount = 0 then
+                        Error('No sales return records were selected.');
+
+                    // Keep the existing fail-fast error and transaction behavior.
+                    // Do not catch errors or commit individual records.
+                    if SelectedReturn.FindSet() then
+                        repeat
+                            Clear(Header);
+                            Creator.Create(SelectedReturn."Serial No.", Header);
+                            CreatedCount += 1;
+                        until SelectedReturn.Next() = 0;
+
                     CurrPage.Update(false);
-                    Page.Run(Page::"Sales Credit Memo", Header);
+                    Message(
+                        'Sales Credit Memo Creation Successful.\Total Selected Records: %1\Successfully Created: %2\Failed: 0\\Verify GST Statistics and Preview Posting before posting.',
+                        TotalCount, CreatedCount);
+
+                    // Preserve the existing document opening for a single return.
+                    if CreatedCount = 1 then
+                        Page.Run(Page::"Sales Credit Memo", Header);
                 end;
             }
             action("Refresh Posted Invoice Values")
