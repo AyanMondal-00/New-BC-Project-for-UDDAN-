@@ -13,23 +13,17 @@ pageextension 50701 "AIRIQ Posted Return Memo Page" extends "Posted Purchase Cre
                     Editable = false;
                     ToolTip = 'Specifies the source purchase return serial no. copied from the AIRIQ Purchase Return.';
                 }
+                field("AIRIQ Original Purch Invoice"; Rec."AIRIQ Original Purch Invoice")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                    ToolTip = 'Specifies the original posted purchase invoice identified by PNR.';
+                }
                 field("AIRIQ Voucher Number"; Rec."AIRIQ Voucher Number")
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the voucher number copied from the AIRIQ Purchase Return.';
-                }
-                field("AIRIQ Entry Date"; Rec."AIRIQ Entry Date")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                    ToolTip = 'Specifies the entry date copied from the AIRIQ Purchase Return.';
-                }
-                field("AIRIQ Purchase Date"; Rec."AIRIQ Purchase Date")
-                {
-                    ApplicationArea = All;
-                    Editable = false;
-                    ToolTip = 'Specifies the original purchase date copied from the AIRIQ Purchase Return.';
                 }
                 field("AIRIQ Reference"; Rec."AIRIQ Reference")
                 {
@@ -61,6 +55,24 @@ pageextension 50703 "AIRIQ Posted Return Lines" extends "Posted Purch. Cr. Memo 
     {
         addafter(Description)
         {
+                field("Sample Entry Date"; Rec."Sample Entry Date")
+                {
+                    Caption = 'Entry Date';
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field("Sample Purchase Date"; Rec."Sample Purchase Date")
+                {
+                    Caption = 'Original Purchase Date';
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field("Sample Airline"; Rec."Sample Airline")
+                {
+                    Caption = 'Airline';
+                    ApplicationArea = All;
+                    Editable = false;
+                }
                 field("AIRIQ PNR"; Rec."AIRIQ PNR")
                 {
                     ApplicationArea = All;

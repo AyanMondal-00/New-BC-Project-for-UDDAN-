@@ -32,6 +32,13 @@ tableextension 50702 "AIRIQ Return Posted Header" extends "Purch. Cr. Memo Hdr."
             Caption = 'Narration';
             DataClassification = CustomerContent;
         }
+        field(50707; "AIRIQ Original Purch Invoice"; Code[20])
+        {
+            Caption = 'Original Posted Purchase Invoice No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+            TableRelation = "Purch. Inv. Header"."No.";
+        }
         field(50706; "AIRIQ Airline ID"; Code[20])
         {
             Caption = 'Airline ID';
@@ -49,6 +56,21 @@ tableextension 50703 "AIRIQ Return Posted Line" extends "Purch. Cr. Memo Line"
 {
     fields
     {
+        field(50324; "Sample Purchase Date"; DateTime)
+        {
+            Caption = 'Original Purchase Date';
+            DataClassification = CustomerContent;
+        }
+        field(50325; "Sample Entry Date"; DateTime)
+        {
+            Caption = 'Entry Date';
+            DataClassification = CustomerContent;
+        }
+        field(50327; "Sample Airline"; Text[100])
+        {
+            Caption = 'Airline';
+            DataClassification = CustomerContent;
+        }
         field(50700; "AIRIQ PNR"; Text[10])
         {
             Caption = 'PNR';
