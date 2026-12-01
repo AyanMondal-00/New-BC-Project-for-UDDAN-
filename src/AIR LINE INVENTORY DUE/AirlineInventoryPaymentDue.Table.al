@@ -5,47 +5,56 @@ table 50303 "Airline Inventory Payment Due"
 
     fields
     {
-        field(1; "Serial No."; Integer)
+        field(1; "Serial No."; Code[20])
         {
             Caption = 'Serial No.';
             DataClassification = SystemMetadata;
+            Editable = false;
         }
 
         field(2; "Purchase Date"; DateTime)
         {
             Caption = 'Purchase Date';
             DataClassification = CustomerContent;
+
             trigger OnValidate()
             var
                 SelectedDate: Date;
                 CurrentTime: Time;
             begin
                 SelectedDate := DT2Date(Rec."Purchase Date");
+
                 if DT2Time(Rec."Purchase Date") = 000000T then
                     CurrentTime := DT2Time(CurrentDateTime())
                 else
                     CurrentTime := DT2Time(Rec."Purchase Date");
-                Rec."Purchase Date" := CreateDateTime(SelectedDate, CurrentTime);
+
+                Rec."Purchase Date" :=
+                    CreateDateTime(SelectedDate, CurrentTime);
             end;
-    }
+        }
 
         field(3; "Travel Date"; DateTime)
         {
             Caption = 'Travel Date';
             DataClassification = CustomerContent;
+
             trigger OnValidate()
             var
                 SelectedDate: Date;
                 CurrentTime: Time;
             begin
                 SelectedDate := DT2Date(Rec."Travel Date");
+
                 if DT2Time(Rec."Travel Date") = 000000T then
                     CurrentTime := DT2Time(CurrentDateTime())
                 else
                     CurrentTime := DT2Time(Rec."Travel Date");
-                Rec."Travel Date" := CreateDateTime(SelectedDate, CurrentTime);
+
+                Rec."Travel Date" :=
+                    CreateDateTime(SelectedDate, CurrentTime);
             end;
-    }
+        }
 
         field(4; Sector; Text[200])
         {
@@ -110,9 +119,9 @@ table 50303 "Airline Inventory Payment Due"
             DataClassification = CustomerContent;
         }
 
-        field(12; "Agency ID"; Code[20])
+        field(12; "Supplier ID"; Code[20])
         {
-            Caption = 'Agency ID';
+            Caption = 'Supplier ID';
             DataClassification = CustomerContent;
         }
 
@@ -132,24 +141,14 @@ table 50303 "Airline Inventory Payment Due"
     }
 
     trigger OnInsert()
+    var
+        NoSeries: Codeunit "No. Series";
     begin
-        if "Serial No." <= 0 then
-            "Serial No." := GetNextSerialNo();
+        if "Serial No." = '' then
+            "Serial No." :=
+                NoSeries.GetNextNo('AIR-LIN-INV-DUE', WorkDate());
 
         CalculateAmounts();
-    end;
-
-    local procedure GetNextSerialNo(): Integer
-    var
-        AirlineInventoryPaymentDue: Record "Airline Inventory Payment Due";
-    begin
-        AirlineInventoryPaymentDue.Reset();
-
-        if AirlineInventoryPaymentDue.FindLast() then
-            if AirlineInventoryPaymentDue."Serial No." >= 1 then
-                exit(AirlineInventoryPaymentDue."Serial No." + 1);
-
-        exit(1);
     end;
 
     local procedure CalculateAmounts()

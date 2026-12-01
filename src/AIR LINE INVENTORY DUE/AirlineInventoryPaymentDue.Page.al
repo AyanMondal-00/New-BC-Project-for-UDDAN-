@@ -12,6 +12,12 @@ page 50313 "Airline Inventory Payment Due"
         {
             repeater(General)
             {
+                field("Serial No."; Rec."Serial No.")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
                 field("Purchase Date"; Rec."Purchase Date")
                 {
                     ApplicationArea = All;
@@ -62,7 +68,7 @@ page 50313 "Airline Inventory Payment Due"
                     ApplicationArea = All;
                 }
 
-                field("Agency ID"; Rec."Agency ID")
+                field("Supplier ID"; Rec."Supplier ID")
                 {
                     ApplicationArea = All;
                 }
