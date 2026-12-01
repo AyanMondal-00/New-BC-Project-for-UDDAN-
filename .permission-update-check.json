@@ -14,9 +14,9 @@
             {
               "uri": "C:\\Users\\admin\\OneDrive - SILICON SYSTEMS\\Desktop\\My Project\\BC new project AIR IQ\\src\\API Purchase Return\\APIPurchaseReturn.Table.al",
               "region": {
-                "startLine": 181,
+                "startLine": 183,
                 "startColumn": 19,
-                "endLine": 181,
+                "endLine": 183,
                 "endColumn": 60
               }
             }
@@ -43,9 +43,9 @@
             {
               "uri": "C:\\Users\\admin\\OneDrive - SILICON SYSTEMS\\Desktop\\My Project\\BC new project AIR IQ\\src\\Third Party Purchase Return\\ThirdPartyPurchaseReturn.Table.al",
               "region": {
-                "startLine": 197,
+                "startLine": 196,
                 "startColumn": 19,
-                "endLine": 197,
+                "endLine": 196,
                 "endColumn": 60
               }
             }
@@ -116,7 +116,7 @@
       "ruleId": "AL1025",
       "locations": [
       ],
-      "fullMessage": "The file at location 'C:\\Users\\admin\\OneDrive - SILICON SYSTEMS\\Desktop\\My Project\\BC new project AIR IQ\\P&L Vertical Format\\README.txt' does not match any definition.",
+      "fullMessage": "The file at location 'C:\\Users\\admin\\OneDrive - SILICON SYSTEMS\\Desktop\\My Project\\BC new project AIR IQ\\Cashback_Calculator\\README.txt' does not match any definition.",
       "properties": {
         "severity": "Warning",
         "warningLevel": "4",
@@ -132,7 +132,23 @@
       "ruleId": "AL1025",
       "locations": [
       ],
-      "fullMessage": "The file at location 'C:\\Users\\admin\\OneDrive - SILICON SYSTEMS\\Desktop\\My Project\\BC new project AIR IQ\\Cashback_Calculator\\Cashback_Calculator\\README.txt' does not match any definition.",
+      "fullMessage": "The file at location 'C:\\Users\\admin\\OneDrive - SILICON SYSTEMS\\Desktop\\My Project\\BC new project AIR IQ\\CMF_TFEE_Calculator\\README.txt' does not match any definition.",
+      "properties": {
+        "severity": "Warning",
+        "warningLevel": "4",
+        "defaultSeverity": "Warning",
+        "category": "Compiler",
+        "helpLink": "https://learn.microsoft.com/dynamics365/business-central/dev-itpro/developer/diagnostics/diagnostic-al1025?wt.mc_id=d365bc_inproduct_alextension",
+        "isEnabledByDefault": "True",
+        "isSuppressedInSource": "False",
+        "customTags": "Compiler;Telemetry"
+      }
+    },
+    {
+      "ruleId": "AL1025",
+      "locations": [
+      ],
+      "fullMessage": "The file at location 'C:\\Users\\admin\\OneDrive - SILICON SYSTEMS\\Desktop\\My Project\\BC new project AIR IQ\\P&L Vertical Format\\README.txt' does not match any definition.",
       "properties": {
         "severity": "Warning",
         "warningLevel": "4",
