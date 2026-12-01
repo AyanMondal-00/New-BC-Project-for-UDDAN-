@@ -69,6 +69,7 @@ codeunit 50668 "TP Purchase Inv Worker"
             "Vendor Invoice No.",
             InvoiceNoMgt.GetNextInvoiceNo());
 
+        Header.Validate("Purchase Type", Header."Purchase Type"::"Third Party Purchase");
         Header.Modify(true);
 
         // STEP 8: CREATE PURCHASE INVOICE LINE

@@ -181,6 +181,7 @@ codeunit 50736 "AIRIQ API SR Create Memo"
         Header.Init();
         Header."Document Type" :=
             Header."Document Type"::"Credit Memo";
+        Header.Validate("Sales Return Type", Header."Sales Return Type"::"API Sales Return");
         Header."No. Series" := 'API-SR-CM';
         Header."No." := NoSeries.GetNextNo(Header."No. Series");
         Header.Insert(true);

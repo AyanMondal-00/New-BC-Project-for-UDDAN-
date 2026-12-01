@@ -167,6 +167,7 @@ codeunit 50700 "AIRIQ Return Credit Memo"
 
         Header."Document Type" :=
             Header."Document Type"::"Credit Memo";
+        Header.Validate("Purchase Return Type", Header."Purchase Return Type"::"Normal Purchase Return");
 
         Header."No. Series" := 'AIRIQ-AQPR';
 

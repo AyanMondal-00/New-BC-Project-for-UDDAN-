@@ -1,4 +1,3 @@
-
 table 50476 "API Purchase Return"
 {
     Caption = 'API Purchase Return';
@@ -8,7 +7,7 @@ table 50476 "API Purchase Return"
 
     fields
     {
-        field(1; "Serial No."; Integer)
+        field(1; "Serial No."; Code[20])
         {
             Caption = 'Serial No.';
             DataClassification = SystemMetadata;
@@ -32,7 +31,8 @@ table 50476 "API Purchase Return"
                 else
                     CurrentTime := DT2Time(Rec."Entry Date");
 
-                Rec."Entry Date" := CreateDateTime(SelectedDate, CurrentTime);
+                Rec."Entry Date" :=
+                    CreateDateTime(SelectedDate, CurrentTime);
             end;
         }
 
@@ -53,7 +53,8 @@ table 50476 "API Purchase Return"
                 else
                     CurrentTime := DT2Time(Rec."Refund Date");
 
-                Rec."Refund Date" := CreateDateTime(SelectedDate, CurrentTime);
+                Rec."Refund Date" :=
+                    CreateDateTime(SelectedDate, CurrentTime);
             end;
         }
 
@@ -167,7 +168,8 @@ table 50476 "API Purchase Return"
                 else
                     CurrentTime := DT2Time(Rec."Travel Date");
 
-                Rec."Travel Date" := CreateDateTime(SelectedDate, CurrentTime);
+                Rec."Travel Date" :=
+                    CreateDateTime(SelectedDate, CurrentTime);
             end;
         }
 
@@ -208,35 +210,26 @@ table 50476 "API Purchase Return"
     }
 
     trigger OnInsert()
-    var
-        LastPurchaseReturn: Record "API Purchase Return";
-        NextSerialNo: Integer;
     begin
-        // Always generate Serial No. inside BC.
-        // Never accept the Serial No. from Excel.
-        LastPurchaseReturn.LockTable();
-        LastPurchaseReturn.Reset();
-        LastPurchaseReturn.SetCurrentKey("Serial No.");
+        // =========================================
+        // GENERATE SERIAL NO. FROM BC NUMBER SERIES
+        // NUMBER SERIES CODE: API-PR
+        // =========================================
 
-        if LastPurchaseReturn.FindLast() then
-            NextSerialNo := LastPurchaseReturn."Serial No." + 1
-        else
-            NextSerialNo := 1;
-
-        // Additional protection against existing Serial Nos.
-        while LastPurchaseReturn.Get(NextSerialNo) do
-            NextSerialNo += 1;
-
-        "Serial No." := NextSerialNo;
+        "Serial No." := GetNextSerialNo();
 
         // PNR Duplicate Validation
+        // Blank PNR is allowed during manual entry.
+
         CheckDuplicatePNR();
 
         // Default Entry Date
+
         if "Entry Date" = 0DT then
             "Entry Date" := CurrentDateTime();
 
         // Default Status
+
         "Select" := false;
         "Third Party Purchase Return Inv Created" := false;
     end;
@@ -246,15 +239,55 @@ table 50476 "API Purchase Return"
         CheckDuplicatePNR();
     end;
 
+    // =============================================
+    // STANDARD BC NUMBER SERIES MANAGEMENT
+    // SUPPORTS CODE[20] WITHOUT INTEGER OVERFLOW
+    // =============================================
+
+    local procedure GetNextSerialNo(): Code[20]
+    var
+        NoSeries: Codeunit "No. Series";
+        ExistingReturn: Record "API Purchase Return";
+        NextNo: Code[20];
+    begin
+        NextNo := NoSeries.GetNextNo('API-PR');
+
+        if NextNo = '' then
+            Error(
+                'No. Series API-PR must generate a valid Serial No.');
+
+        // Additional duplicate Serial No. protection.
+
+        if ExistingReturn.Get(NextNo) then
+            Error(
+                'API Purchase Return Serial No. %1 already exists. Check No. Series API-PR.',
+                NextNo);
+
+        exit(NextNo);
+    end;
+
+    // =============================================
+    // DUPLICATE PNR VALIDATION
+    // BLANK PNR ALLOWED FOR MANUAL ENTRY
+    // =============================================
+
     local procedure CheckDuplicatePNR()
     var
         ExistingPurchaseReturn: Record "API Purchase Return";
     begin
+        // Allow blank PNR during manual entry
+        // and Business Central automatic saving.
+
         if PNR = '' then
-            Error('PNR cannot be blank.');
+            exit;
 
         ExistingPurchaseReturn.Reset();
-        ExistingPurchaseReturn.SetRange(PNR, PNR);
+
+        ExistingPurchaseReturn.SetRange(
+            PNR,
+            PNR);
+
+        // Exclude current record during modification.
 
         ExistingPurchaseReturn.SetFilter(
             "Serial No.",

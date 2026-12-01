@@ -1,4 +1,3 @@
-
 table 50464 "Third Party Purchase Return"
 {
     Caption = 'Third Party Purchase Return';
@@ -107,6 +106,7 @@ table 50464 "Third Party Purchase Return"
             trigger OnValidate()
             begin
                 CheckDuplicatePNR();
+                RefreshPostedPurchaseValues();
             end;
         }
 
@@ -120,6 +120,11 @@ table 50464 "Third Party Purchase Return"
         {
             Caption = 'Pax';
             DataClassification = CustomerContent;
+
+            trigger OnValidate()
+            begin
+                CalculateReturnAmount();
+            end;
         }
 
         field(14; "Rate"; Decimal)
@@ -134,6 +139,11 @@ table 50464 "Third Party Purchase Return"
             Caption = 'COST VALUE';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
+
+            trigger OnValidate()
+            begin
+                CalculateReturnAmount();
+            end;
         }
 
         field(16; "Cancellation Charges"; Decimal)
@@ -141,6 +151,11 @@ table 50464 "Third Party Purchase Return"
             Caption = 'Cancellation Charges';
             DataClassification = CustomerContent;
             DecimalPlaces = 0 : 5;
+
+            trigger OnValidate()
+            begin
+                CalculateReturnAmount();
+            end;
         }
 
         field(17; "Amount"; Decimal)
@@ -185,6 +200,27 @@ table 50464 "Third Party Purchase Return"
             InitValue = false;
             Editable = false;
         }
+
+        field(21; "AIRIQ Credit Memo No."; Code[20])
+        {
+            Caption = 'Purchase Credit Memo No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(22; "AIRIQ Vendor Cr. Memo No."; Code[35])
+        {
+            Caption = 'Vendor Credit Memo No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(23; "AIRIQ Posted Cr. Memo No."; Code[20])
+        {
+            Caption = 'Posted Purchase Credit Memo No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
     }
 
     keys
@@ -208,29 +244,19 @@ table 50464 "Third Party Purchase Return"
     }
 
     trigger OnInsert()
-    var
-        LastPurchaseReturn: Record "Third Party Purchase Return";
-        NextSerialNo: Integer;
     begin
-        // Always generate Serial No. inside BC.
-        // Never accept the Serial No. from Excel.
-        LastPurchaseReturn.LockTable();
-        LastPurchaseReturn.Reset();
-        LastPurchaseReturn.SetCurrentKey("Serial No.");
+        // Generate Serial No. using BC Standard Number Series.
+        // Number Series Code: TP-PR
 
-        if LastPurchaseReturn.FindLast() then
-            NextSerialNo := LastPurchaseReturn."Serial No." + 1
-        else
-            NextSerialNo := 1;
-
-        // Additional protection against existing Serial Nos.
-        while LastPurchaseReturn.Get(NextSerialNo) do
-            NextSerialNo += 1;
-
-        "Serial No." := NextSerialNo;
+        "Serial No." := GetNextSerialNo();
 
         // PNR Duplicate Validation
         CheckDuplicatePNR();
+
+        RefreshPostedPurchaseValues();
+
+        if Amount = 0 then
+            CalculateReturnAmount();
 
         // Default Entry Date
         if "Entry Date" = 0DT then
@@ -246,12 +272,43 @@ table 50464 "Third Party Purchase Return"
         CheckDuplicatePNR();
     end;
 
+    // =============================================
+    // STANDARD BC NUMBER SERIES MANAGEMENT
+    // NUMBER SERIES CODE: TP-PR
+    // =============================================
+
+    local procedure GetNextSerialNo(): Integer
+    var
+        NoSeries: Codeunit "No. Series";
+        ExistingReturn: Record "Third Party Purchase Return";
+        NextNoText: Code[20];
+        NextNo: Integer;
+    begin
+        NextNoText := NoSeries.GetNextNo('TP-PR');
+
+        if not Evaluate(NextNo, NextNoText) then
+            Error(
+                'No. Series TP-PR must generate a positive integer within 1 to 2147483647. Received: %1.',
+                NextNoText);
+
+        if NextNo <= 0 then
+            Error(
+                'No. Series TP-PR must generate a positive Serial No.');
+
+        if ExistingReturn.Get(NextNo) then
+            Error(
+                'Third Party Purchase Return Serial No. %1 already exists. Check No. Series TP-PR.',
+                NextNo);
+
+        exit(NextNo);
+    end;
+
     local procedure CheckDuplicatePNR()
     var
         ExistingPurchaseReturn: Record "Third Party Purchase Return";
     begin
         if PNR = '' then
-            Error('PNR cannot be blank.');
+            exit;
 
         ExistingPurchaseReturn.Reset();
         ExistingPurchaseReturn.SetRange(PNR, PNR);
@@ -266,5 +323,126 @@ table 50464 "Third Party Purchase Return"
                 'Duplicate PNR detected! PNR %1 already exists. Existing Serial No.: %2.',
                 PNR,
                 ExistingPurchaseReturn."Serial No.");
+    end;
+
+    procedure RefreshPostedPurchaseValues()
+    var
+        OriginalInvoice: Record "Purch. Inv. Header";
+        OriginalLine: Record "Purch. Inv. Line";
+        InvoicedQty: Decimal;
+    begin
+        if FindOriginalPostedInvoice(OriginalInvoice, OriginalLine, InvoicedQty) then
+            Rate := OriginalLine."Direct Unit Cost";
+    end;
+
+    procedure FindOriginalPostedInvoice(
+        var OriginalInvoice: Record "Purch. Inv. Header";
+        var OriginalLine: Record "Purch. Inv. Line";
+        var InvoicedQty: Decimal): Boolean
+    var
+        PurchaseSource: Record "Third Party Sample Purchase";
+        CandidateHeader: Record "Purch. Inv. Header";
+        PostedLine: Record "Purch. Inv. Line";
+        SourceInvoiceNo: Code[20];
+    begin
+        Clear(OriginalInvoice);
+        Clear(OriginalLine);
+        InvoicedQty := 0;
+
+        if PNR = '' then
+            exit(false);
+
+        // Provenance: source staging table identifies the purchase module.
+        PurchaseSource.SetRange(PNR, PNR);
+        PurchaseSource.SetFilter("Purchase Invoice No.", '<>%1', '');
+
+        if not PurchaseSource.FindSet() then
+            exit(false);
+
+        repeat
+            SourceInvoiceNo := PurchaseSource."Purchase Invoice No.";
+
+            PostedLine.Reset();
+            PostedLine.SetRange(Type, PostedLine.Type::Item);
+            PostedLine.SetRange(Description, PNR);
+            PostedLine.SetFilter(Quantity, '>0');
+
+            if PostedLine.FindSet() then
+                repeat
+                    CandidateHeader.Get(PostedLine."Document No.");
+
+                    if ((PurchaseSource."Invoice Posted") and
+                        (CandidateHeader."No." = SourceInvoiceNo)) or
+                       (CandidateHeader."Pre-Assigned No." = SourceInvoiceNo)
+                    then begin
+
+                        if OriginalInvoice."No." = '' then begin
+                            OriginalInvoice := CandidateHeader;
+                            OriginalLine := PostedLine;
+                        end else begin
+
+                            if OriginalInvoice."No." <> CandidateHeader."No." then
+                                Error(
+                                    'PNR %1 matches multiple posted purchase invoices. A unique invoice is required.',
+                                    PNR);
+
+                            if (OriginalLine."No." <> PostedLine."No.") or
+                               (OriginalLine."Direct Unit Cost" <> PostedLine."Direct Unit Cost")
+                            then
+                                Error(
+                                    'Posted invoice %1 has inconsistent item or rate for PNR %2.',
+                                    CandidateHeader."No.",
+                                    PNR);
+                        end;
+                    end;
+                until PostedLine.Next() = 0;
+
+        until PurchaseSource.Next() = 0;
+
+        if OriginalInvoice."No." = '' then
+            exit(false);
+
+        PostedLine.Reset();
+        PostedLine.SetRange("Document No.", OriginalInvoice."No.");
+        PostedLine.SetRange(Type, PostedLine.Type::Item);
+        PostedLine.SetRange(Description, PNR);
+        PostedLine.SetFilter(Quantity, '>0');
+
+        if PostedLine.FindSet() then
+            repeat
+                InvoicedQty += PostedLine.Quantity;
+            until PostedLine.Next() = 0;
+
+        exit(true);
+    end;
+
+    procedure GetNumericPax(): Integer
+    var
+        PaxCount: Integer;
+    begin
+        if not Evaluate(PaxCount, Pax) then
+            Error(
+                'PAX must be a positive whole number for PNR %1.',
+                PNR);
+
+        if PaxCount <= 0 then
+            Error(
+                'PAX must be a positive whole number for PNR %1.',
+                PNR);
+
+        exit(PaxCount);
+    end;
+
+    local procedure CalculateReturnAmount()
+    var
+        PaxCount: Integer;
+    begin
+        if not Evaluate(PaxCount, Pax) then
+            exit;
+
+        if PaxCount <= 0 then
+            exit;
+
+        Amount := PaxCount * ("Cost Value" - "Cancellation Charges");
     end;
 }

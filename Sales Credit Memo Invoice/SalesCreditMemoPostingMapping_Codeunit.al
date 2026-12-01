@@ -21,6 +21,8 @@ codeunit 50719 "AIRIQ SR Posting"
         var IsHandled: Boolean;
         var SalesInvHeader: Record "Sales Invoice Header")
     begin
+        SalesCrMemoHeader."Sales Return Type" := SalesHeader."Sales Return Type";
+
         // Only AIRIQ Sales Return Credit Memos.
         if SalesHeader."AIRIQ Return No." = '' then
             exit;

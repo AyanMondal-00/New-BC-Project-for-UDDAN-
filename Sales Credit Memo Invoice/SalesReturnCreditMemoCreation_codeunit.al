@@ -176,6 +176,7 @@ codeunit 50715 "AIRIQ SR Create Memo"
         Header.Init();
         Header."Document Type" :=
             Header."Document Type"::"Credit Memo";
+        Header.Validate("Sales Return Type", Header."Sales Return Type"::"Normal Sales Return");
         Header.Insert(true);
 
         Header.Validate(

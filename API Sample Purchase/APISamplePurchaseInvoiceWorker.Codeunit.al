@@ -69,6 +69,7 @@ codeunit 50316 "API SP Purchase Inv Worker"
             "Vendor Invoice No.",
             InvoiceNoMgt.GetNextInvoiceNo());
 
+        Header.Validate("Purchase Type", Header."Purchase Type"::"API Purchase");
         Header.Modify(true);
 
         // STEP 8: CREATE PURCHASE INVOICE LINE

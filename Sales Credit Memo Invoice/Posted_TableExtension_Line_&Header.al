@@ -2,6 +2,14 @@ tableextension 50718 "AIRIQ SR Posted Header" extends "Sales Cr.Memo Header"
 {
     fields
     {
+
+        field(50527; "Sales Return Type"; Enum "AIRIQ Sales Return Type")
+        {
+            Caption = 'Sales Return Type';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
         field(50731; "AIRIQ API Return Serial"; Code[20])
         {
             Caption = 'API Return Serial No.';

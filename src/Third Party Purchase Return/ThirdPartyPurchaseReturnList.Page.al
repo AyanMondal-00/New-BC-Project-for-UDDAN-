@@ -10,7 +10,7 @@ page 50465 "Third Party Purchase Return"
     InsertAllowed = true;
     ModifyAllowed = true;
     DeleteAllowed = true;
-    DelayedInsert = true;
+   
 
     layout
     {
@@ -19,6 +19,18 @@ page 50465 "Third Party Purchase Return"
             repeater(General)
             {
                 ShowCaption = false;
+                field("AIRIQ Credit Memo No."; Rec."AIRIQ Credit Memo No.")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
+                field("AIRIQ Posted Cr. Memo No."; Rec."AIRIQ Posted Cr. Memo No.")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
 
                 field("Select"; Rec."Select")
                 {
@@ -142,6 +154,26 @@ page 50465 "Third Party Purchase Return"
     {
         area(Processing)
         {
+            action(AIRIQCreateCreditMemo)
+            {
+                Caption = 'Create Purchase Credit Memo';
+                ApplicationArea = All;
+                Image = CreditMemo;
+                Promoted = true;
+                PromotedCategory = Process;
+                trigger OnAction()
+                var
+                    Creator: Codeunit "AIRIQ TP Purch Return Create";
+                    Header: Record "Purchase Header";
+                begin
+                    CurrPage.SaveRecord();
+                    Creator.Create(Rec."Serial No.", Header);
+                    CurrPage.Update(false);
+                    Message('Purchase Credit Memo %1 created successfully.', Header."No.");
+                    Page.Run(Page::"Purchase Credit Memo", Header);
+                end;
+            }
+
             action(ImportThirdPartyPurchaseReturn)
             {
                 Caption = 'Import Excel';

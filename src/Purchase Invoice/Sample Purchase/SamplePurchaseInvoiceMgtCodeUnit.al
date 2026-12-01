@@ -404,6 +404,7 @@
             "Vendor Invoice No.",
             AIRIQInvoiceNoMgt.GetNextInvoiceNo());
 
+        PurchHeader.Validate("Purchase Type", PurchHeader."Purchase Type"::"Normal Purchase");
         PurchHeader.Insert(true);
 
         // =========================================================

@@ -2,6 +2,56 @@ tableextension 50702 "AIRIQ Return Posted Header" extends "Purch. Cr. Memo Hdr."
 {
     fields
     {
+
+        field(50526; "Purchase Return Type"; Enum "AIRIQ Purchase Return Type")
+        {
+            Caption = 'Purchase Return Type';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(50515; "AIRIQ Refund Date"; DateTime)
+        {
+            Caption = 'Refund Date';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(50510; "AIRIQ TP PR Serial"; Integer)
+        {
+            Caption = 'Third Party Return Serial No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(50511; "AIRIQ API PR Serial"; Integer)
+        {
+            Caption = 'API Return Serial No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(50512; "AIRIQ Return Bill No."; Text[50])
+        {
+            Caption = 'Bill No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(50513; "AIRIQ Return Invoice No."; Text[50])
+        {
+            Caption = 'Invoice No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(50514; "AIRIQ Purch Return No."; Text[50])
+        {
+            Caption = 'Return No.';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
         field(50700; "AIRIQ Return Serial No."; Integer)
         {
             Caption = 'Source Purchase Return Serial No.';
@@ -56,6 +106,20 @@ tableextension 50703 "AIRIQ Return Posted Line" extends "Purch. Cr. Memo Line"
 {
     fields
     {
+        field(50515; "AIRIQ Refund Date"; DateTime)
+        {
+            Caption = 'Refund Date';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
+        field(50516; "AIRIQ Cost Value"; Decimal)
+        {
+            Caption = 'Cost Value';
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+
         field(50324; "Sample Purchase Date"; DateTime)
         {
             Caption = 'Original Purchase Date';
@@ -71,7 +135,7 @@ tableextension 50703 "AIRIQ Return Posted Line" extends "Purch. Cr. Memo Line"
             Caption = 'Airline';
             DataClassification = CustomerContent;
         }
-        field(50700; "AIRIQ PNR"; Text[10])
+        field(50700; "AIRIQ PNR"; Text[50])
         {
             Caption = 'PNR';
             DataClassification = CustomerContent;
@@ -81,7 +145,7 @@ tableextension 50703 "AIRIQ Return Posted Line" extends "Purch. Cr. Memo Line"
             Caption = 'Sector';
             DataClassification = CustomerContent;
         }
-        field(50701; "AIRIQ Country"; Text[50])
+        field(50701; "AIRIQ Country"; Text[100])
         {
             Caption = 'Country';
             DataClassification = CustomerContent;

@@ -3,6 +3,17 @@ pageextension 50715 "AIRIQ SR Memo Page" extends "Sales Credit Memo"
 {
     layout
     {
+        addlast(General)
+        {
+            field(AIRIQSalesReturnType; Rec."Sales Return Type")
+            {
+                ApplicationArea = All;
+                Caption = 'Sales Return Type';
+                Editable = true;
+                ToolTip = 'Specifies the source sales return classification.';
+            }
+        }
+
         addafter(General)
         {
             group(AIRIQReturn)

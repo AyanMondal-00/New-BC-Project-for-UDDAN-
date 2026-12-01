@@ -3,6 +3,17 @@ pageextension 50720 "AIRIQ Posted SR Memo Page"
 {
     layout
     {
+        addlast(General)
+        {
+            field(AIRIQSalesReturnType; Rec."Sales Return Type")
+            {
+                ApplicationArea = All;
+                Caption = 'Sales Return Type';
+                Editable = false;
+                ToolTip = 'Specifies the source sales return classification.';
+            }
+        }
+
         addafter(General)
         {
             group(AIRIQReturn)

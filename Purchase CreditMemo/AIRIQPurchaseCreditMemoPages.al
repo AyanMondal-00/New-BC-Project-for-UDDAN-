@@ -65,11 +65,58 @@ pageextension 50700 "AIRIQ Return Cr Memo Page" extends "Purchase Credit Memo"
 {
     layout
     {
+        addlast(General)
+        {
+            field(AIRIQPurchaseReturnType; Rec."Purchase Return Type")
+            {
+                ApplicationArea = All;
+                Caption = 'Purchase Return Type';
+                Editable = true;
+                ToolTip = 'Specifies the source purchase return classification.';
+            }
+        }
+
         addafter(General)
         {
             group(AIRIQReturnDetails)
             {
                 Caption = 'AIRIQ Purchase Return Details';
+                field("AIRIQ Refund Date"; Rec."AIRIQ Refund Date")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
+                field("AIRIQ TP PR Serial"; Rec."AIRIQ TP PR Serial")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
+                field("AIRIQ API PR Serial"; Rec."AIRIQ API PR Serial")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
+                field("AIRIQ Return Bill No."; Rec."AIRIQ Return Bill No.")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
+                field("AIRIQ Return Invoice No."; Rec."AIRIQ Return Invoice No.")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
+                field("AIRIQ Purch Return No."; Rec."AIRIQ Purch Return No.")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
                 field("AIRIQ Return Serial No."; Rec."AIRIQ Return Serial No.")
                 {
                     ApplicationArea = All;
@@ -118,6 +165,18 @@ pageextension 50702 "AIRIQ Return Memo Subform" extends "Purch. Cr. Memo Subform
     {
         addafter(Description)
         {
+                field("AIRIQ Refund Date"; Rec."AIRIQ Refund Date")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
+                field("AIRIQ Cost Value"; Rec."AIRIQ Cost Value")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
                 field("Sample Entry Date"; Rec."Sample Entry Date")
                 {
                     Caption = 'Entry Date';

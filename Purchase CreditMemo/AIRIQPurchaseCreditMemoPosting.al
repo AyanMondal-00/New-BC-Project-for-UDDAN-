@@ -34,6 +34,8 @@ codeunit 50702 "AIRIQ Return Posting"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePurchCrMemoHeaderInsert', '', false, false)]
     local procedure CopyHeader(var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchHeader: Record "Purchase Header"; CommitIsSupressed: Boolean)
     begin
+        PurchCrMemoHdr."Purchase Return Type" := PurchHeader."Purchase Return Type";
+
         if PurchHeader."AIRIQ Return Serial No." = 0 then
             exit;
         PurchCrMemoHdr."AIRIQ Original Purch Invoice" := PurchHeader."AIRIQ Original Purch Invoice";
