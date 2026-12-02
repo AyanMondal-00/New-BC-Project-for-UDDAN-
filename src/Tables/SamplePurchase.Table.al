@@ -228,10 +228,11 @@ table 50300 "Sample Purchase"
     trigger OnInsert()
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
         // Allocate the serial from the standard Business Central number series.
         if "Serial No." = '' then
-            "Serial No." := NoSeries.GetNextNo('AIR-IQ-SP');
+            "Serial No." := AIRIQSeries.GetNextNo('SAMPLE-PURCHASE');
 
         // Normalize and check PNR
         Rec.PNR := UpperCase(DelChr(Rec.PNR, '<>', ' '));

@@ -152,10 +152,11 @@ table 50401 "API Sales Format"
     trigger OnInsert()
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
         if "Serial No." = '' then
             "Serial No." :=
-                NoSeries.GetNextNo('API-SALES');
+                AIRIQSeries.GetNextNo('API-SALES-STAGING');
 
         CalculateTotalAmount();
     end;

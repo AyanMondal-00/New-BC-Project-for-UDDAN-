@@ -158,10 +158,11 @@ table 50303 "Airline Inventory Payment Due"
     trigger OnInsert()
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
         if "Serial No." = '' then
             "Serial No." :=
-                NoSeries.GetNextNo('AIR-LIN-INV-DUE', WorkDate());
+                AIRIQSeries.GetNextNo('AIRLINE-INVENTORY-DUE');
 
         CalculateAmounts();
     end;

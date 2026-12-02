@@ -3,6 +3,7 @@ codeunit 50437 "Third Party Sales Invoice"
 {
     procedure CreateThirdPartySalesInvoice(var ThirdPartySales: Record "Third-Party Supplier Sales")
     var
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
         SalesHeader: Record "Sales Header";
         Customer: Record Customer;
         Item: Record Item;
@@ -39,7 +40,7 @@ codeunit 50437 "Third Party Sales Invoice"
         // Third Party Sales Invoice numbering is separate from TP-SALES staging numbering.
         SalesHeader.Init();
         SalesHeader."Document Type" := SalesHeader."Document Type"::Invoice;
-        SalesHeader."No. Series" := 'THIRD-PARTY';
+        SalesHeader."No. Series" := AIRIQSeries.GetSeriesCode('TP-SALES-INVOICE');
         SalesHeader."No." := NoSeries.GetNextNo(SalesHeader."No. Series");
         SalesHeader.Insert(true);
 

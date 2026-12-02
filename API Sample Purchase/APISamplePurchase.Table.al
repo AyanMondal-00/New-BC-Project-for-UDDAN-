@@ -193,9 +193,10 @@ table 50304 "API Sample Purchase"
     trigger OnInsert()
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
         if "Serial No." = '' then
-            "Serial No." := NoSeries.GetNextNo('API-SP');
+            "Serial No." := AIRIQSeries.GetNextNo('API-SAMPLE-PURCHASE');
 
         RecalculateAmount();
         CheckDuplicatePNR();

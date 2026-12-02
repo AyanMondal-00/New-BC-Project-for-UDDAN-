@@ -11,6 +11,7 @@ codeunit 50426 "AIRIQ Create Sales Invoice"
     [CommitBehavior(CommitBehavior::Error)]
     procedure CreateOwnSalesInvoice(var NormalSales: Record "Normal Sales")
     var
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
         SalesHeader: Record "Sales Header";
         NoSeries: Codeunit "No. Series";
         SalesLine: Record "Sales Line";
@@ -103,7 +104,7 @@ codeunit 50426 "AIRIQ Create Sales Invoice"
             SalesHeader."Document Type"::Invoice;
 
         // Own Sales invoices use their dedicated document number series.
-        SalesHeader."No. Series" := 'AIR-IQ-OSI';
+        SalesHeader."No. Series" := AIRIQSeries.GetSeriesCode('OWN-SALES-INVOICE');
         SalesHeader."No." := NoSeries.GetNextNo(SalesHeader."No. Series");
 
         SalesHeader.Insert(true);

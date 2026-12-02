@@ -193,9 +193,10 @@ table 50660 "Third Party Sample Purchase"
     trigger OnInsert()
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
         if "Serial No." = '' then
-            "Serial No." := NoSeries.GetNextNo('TP-P');
+            "Serial No." := AIRIQSeries.GetNextNo('TP-SAMPLE-PURCHASE');
 
         RecalculateAmount();
         CheckDuplicatePNR();

@@ -229,12 +229,13 @@ table 50479 "API Sales Return"
     trigger OnInsert()
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
         // Validate before requesting a number from the series.
         CheckDuplicateReturnNo();
 
         // Generate Serial No. from BC Standard No. Series.
-        "Serial No." := NoSeries.GetNextNo('API-SALES-RETURN');
+        "Serial No." := AIRIQSeries.GetNextNo('API-SALES-RETURN');
 
         RefreshPostedInvoiceData();
     end;

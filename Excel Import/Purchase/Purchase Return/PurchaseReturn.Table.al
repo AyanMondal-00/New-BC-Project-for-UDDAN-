@@ -398,12 +398,13 @@ table 50302 "Purchase Return"
     local procedure GetNextSerialNo(): Integer
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
         PurchaseReturn: Record "Purchase Return";
         NextNoText: Code[20];
         NextNo: Integer;
     begin
         NextNoText :=
-            NoSeries.GetNextNo('N-PR');
+            AIRIQSeries.GetNextNo('NORMAL-PURCHASE-RETURN');
 
         if not Evaluate(NextNo, NextNoText) then
             Error(

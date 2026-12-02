@@ -128,8 +128,9 @@ codeunit 50542 "AIRIQ Cost Revision Tracking"
 
     local procedure InsertWithNoSeries(var History: Record "AIRIQ Cost Revision History")
     var NoSeries: Codeunit "No. Series";
+ AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
-        History."Cost Revision No." := NoSeries.GetNextNo('CR');
+        History."Cost Revision No." := AIRIQSeries.GetNextNo('COST-REVISION');
         History.Insert(true);
     end;
 }

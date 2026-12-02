@@ -290,11 +290,12 @@ table 50403 "Sales Return"
     local procedure GetNextSerialNo(): Integer
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
         NextNoText: Code[20];
         NextNo: Integer;
         SalesReturn: Record "Sales Return";
     begin
-        NextNoText := NoSeries.GetNextNo('N-SR');
+        NextNoText := AIRIQSeries.GetNextNo('NORMAL-SALES-RETURN');
 
         if not Evaluate(NextNo, NextNoText) then
             Error(

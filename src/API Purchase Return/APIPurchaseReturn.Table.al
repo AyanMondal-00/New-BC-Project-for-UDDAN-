@@ -247,10 +247,11 @@ table 50476 "API Purchase Return"
     local procedure GetNextSerialNo(): Code[20]
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
         ExistingReturn: Record "API Purchase Return";
         NextNo: Code[20];
     begin
-        NextNo := NoSeries.GetNextNo('API-PR');
+        NextNo := AIRIQSeries.GetNextNo('API-PURCHASE-RETURN');
 
         if NextNo = '' then
             Error(

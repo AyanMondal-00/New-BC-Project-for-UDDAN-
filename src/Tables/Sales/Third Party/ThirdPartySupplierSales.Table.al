@@ -152,10 +152,11 @@ table 50402 "Third-Party Supplier Sales"
     trigger OnInsert()
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
         if "Serial No." = '' then
             "Serial No." :=
-                NoSeries.GetNextNo('TP-SALES');
+                AIRIQSeries.GetNextNo('TP-SALES-STAGING');
 
         CalculateTotalAmount();
     end;

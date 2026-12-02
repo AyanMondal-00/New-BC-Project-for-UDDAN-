@@ -252,10 +252,11 @@ table 50400 "Normal Sales"
     trigger OnInsert()
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
         if "Serial No." = '' then
             "Serial No." :=
-                NoSeries.GetNextNo('AIR-IQ-OS');
+                AIRIQSeries.GetNextNo('OWN-SALES-STAGING');
 
         if "API Calculation" then
             CalculateAmounts()

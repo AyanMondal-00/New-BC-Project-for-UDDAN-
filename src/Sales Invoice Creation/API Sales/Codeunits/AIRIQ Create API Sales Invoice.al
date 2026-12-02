@@ -2,6 +2,7 @@ codeunit 50435 "AIRIQ Create API Sales Invoice"
 {
     procedure CreateAPISalesInvoice(var APISales: Record "API Sales Format")
     var
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
         SalesHeader: Record "Sales Header";
         Customer: Record Customer;
         Item: Record Item;
@@ -77,7 +78,7 @@ codeunit 50435 "AIRIQ Create API Sales Invoice"
             SalesHeader."Document Type"::Invoice;
 
         // Dedicated API Sales Invoice No. Series
-        SalesHeader."No. Series" := 'API-SLI';
+        SalesHeader."No. Series" := AIRIQSeries.GetSeriesCode('API-SALES-INVOICE');
 
         SalesHeader."No." :=
             NoSeries.GetNextNo(SalesHeader."No. Series");

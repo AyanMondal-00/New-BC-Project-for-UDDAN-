@@ -229,12 +229,13 @@ table 50467 "Third Party Sales Return"
     trigger OnInsert()
     var
         NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
         // Validate before requesting a number from the series.
         CheckDuplicateReturnNo();
 
         // Generate Serial No. from BC Standard No. Series.
-        "Serial No." := NoSeries.GetNextNo('TP-SR');
+        "Serial No." := AIRIQSeries.GetNextNo('TP-SALES-RETURN');
 
         RefreshPostedInvoiceData();
     end;
