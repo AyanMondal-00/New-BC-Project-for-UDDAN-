@@ -20,10 +20,41 @@ codeunit 50739 "AIRIQ Dynamic No Series"
         Mapping: Record "AIRIQ No Series Mapping";
         NoSeries: Codeunit "No. Series";
         Number: Code[20];
+        Candidate: Code[20];
         ParsedNumber: Integer;
+        OldSeriesCode: Code[20];
+        CurrentSeriesCode: Code[20];
     begin
-        Mapping.Get(ModuleCode);
-        Number := NoSeries.GetNextNo(GetSeriesCode(ModuleCode), WorkDate());
+        // Lock the mapping row before reading it, serializing switches for
+        // users inserting into the same AIRIQ module simultaneously.
+        Mapping.LockTable();
+        if not Mapping.Get(ModuleCode) then
+            Error('AIRIQ No. Series mapping for %1 is missing.', ModuleCode);
+        CurrentSeriesCode := GetSeriesCode(ModuleCode);
+
+        // Fail closed: no rollover merely because GetNextNo raises an error.
+        // Only an explicitly configured, independently verified exhausted
+        // active series is eligible for rollover.
+        if Mapping."Auto Rollover" and IsSeriesExhausted(CurrentSeriesCode, WorkDate()) then begin
+            Mapping.TestField("Next No. Series");
+            if Mapping."Next No. Series" = CurrentSeriesCode then
+                Error('Next series must differ from active series for %1.', ModuleCode);
+
+            // Validate and preview the successor before changing the mapping.
+            ValidateSuccessor(Mapping, NoSeries, Candidate);
+            OldSeriesCode := CurrentSeriesCode;
+            CurrentSeriesCode := Mapping."Next No. Series";
+            Mapping.Validate("Active No. Series", CurrentSeriesCode);
+            Mapping."Next No. Series" := '';
+            Mapping.Modify(true);
+
+            // Create the log within the calling transaction: no COMMIT.
+            // If a later operation fails, the mapping/log roll back together.
+            LogSwitch(ModuleCode, OldSeriesCode, CurrentSeriesCode, 'AUTO-EXHAUSTED');
+        end;
+
+        // Use BC's standard atomic allocator; never FindLast()+1.
+        Number := NoSeries.GetNextNo(CurrentSeriesCode, WorkDate());
         if Mapping."Numeric Only" then begin
             if not Evaluate(ParsedNumber, Number) then
                 Error('AIRIQ module %1 requires numeric serial numbers. Series returned %2.', ModuleCode, Number);
@@ -33,18 +64,112 @@ codeunit 50739 "AIRIQ Dynamic No Series"
         exit(Number);
     end;
 
+    local procedure ValidateSuccessor(Mapping: Record "AIRIQ No Series Mapping"; var NoSeries: Codeunit "No. Series"; var Candidate: Code[20])
+    var
+        Series: Record "No. Series";
+        Line: Record "No. Series Line";
+        ParsedNumber: Integer;
+    begin
+        if not Series.Get(Mapping."Next No. Series") then
+            Error('Next series %1 does not exist.', Mapping."Next No. Series");
+        Series.TestField("Default Nos.", true);
+        if not NoSeries.GetNoSeriesLine(Line, Mapping."Next No. Series", WorkDate(), true) then
+            Error('Next series %1 has no usable line on %2.', Mapping."Next No. Series", WorkDate());
+        if IsSeriesExhausted(Mapping."Next No. Series", WorkDate()) then
+            Error('Next series %1 is already exhausted.', Mapping."Next No. Series");
+        Candidate := NoSeries.PeekNextNo(Mapping."Next No. Series", WorkDate());
+        if Candidate = '' then
+            Error('Next series %1 returned a blank number.', Mapping."Next No. Series");
+        if Mapping."Numeric Only" then begin
+            if not Evaluate(ParsedNumber, Candidate) then
+                Error('Next series %1 must generate numeric Integer values; found %2.', Mapping."Next No. Series", Candidate);
+            if ParsedNumber <= 0 then
+                Error('Next series %1 must generate positive Integer values.', Mapping."Next No. Series");
+        end;
+    end;
+
+    local procedure IsSeriesExhausted(SeriesCode: Code[20]; UsageDate: Date): Boolean
+    var
+        NoSeries: Codeunit "No. Series";
+        CurrentLine: Record "No. Series Line";
+        AllLines: Record "No. Series Line";
+        LatestLine: Record "No. Series Line";
+        HasEligibleLine: Boolean;
+    begin
+        // First use BC's date-aware selection. An open, usable line wins.
+        if NoSeries.GetNoSeriesLine(CurrentLine, SeriesCode, UsageDate, true) then
+            exit(IsLineAtEnd(CurrentLine));
+
+        // BC may not select a closed/exhausted line. Locate the latest
+        // date-eligible line for a strictly bounded exhaustion check.
+        AllLines.SetRange("Series Code", SeriesCode);
+        if AllLines.FindSet() then
+            repeat
+                if (AllLines."Starting Date" = 0D) or
+                   (AllLines."Starting Date" <= UsageDate) then
+                    if (not HasEligibleLine) or
+                       (AllLines."Starting Date" > LatestLine."Starting Date") or
+                       ((AllLines."Starting Date" = LatestLine."Starting Date") and
+                        (AllLines."Line No." > LatestLine."Line No.")) then begin
+                        LatestLine := AllLines;
+                        HasEligibleLine := true;
+                    end;
+            until AllLines.Next() = 0;
+
+        if not HasEligibleLine then
+            exit(false);
+
+        exit(IsLineAtEnd(LatestLine));
+    end;
+
+    local procedure IsLineAtEnd(var SeriesLine: Record "No. Series Line"): Boolean
+    var
+        NoSeries: Codeunit "No. Series";
+        ActualLastUsed: Code[20];
+    begin
+        if SeriesLine."Ending No." = '' then
+            exit(false);
+
+        // Important for the Sequence implementation: the current value
+        // may be held by the BC sequence rather than the line record.
+        ActualLastUsed := NoSeries.GetLastNoUsed(SeriesLine);
+        if ActualLastUsed = '' then
+            exit(false);
+
+        exit(ActualLastUsed = SeriesLine."Ending No.");
+    end;
+
+    local procedure LogSwitch(ModuleCode: Code[50]; PreviousCode: Code[20]; NewCode: Code[20]; Reason: Code[30])
+    var
+        LogEntry: Record "AIRIQ No Series Switch Log";
+    begin
+        LogEntry.Init();
+        LogEntry."Module Code" := ModuleCode;
+        LogEntry."Previous No. Series" := PreviousCode;
+        LogEntry."New No. Series" := NewCode;
+        LogEntry."Switch Reason" := Reason;
+        LogEntry."Changed At" := CurrentDateTime();
+        LogEntry."Changed By" := CopyStr(UserId(), 1, MaxStrLen(LogEntry."Changed By"));
+        LogEntry.Insert(true);
+    end;
+
     procedure ActivateNextSeries(var Mapping: Record "AIRIQ No Series Mapping")
     var
         Series: Record "No. Series";
+        OldSeriesCode: Code[20];
     begin
+        Mapping.LockTable();
+        Mapping.Get(Mapping."Module Code");
         Mapping.TestField("Next No. Series");
         if Mapping."Active No. Series" = Mapping."Next No. Series" then
             Error('Next No. Series cannot be the active series.');
         Series.Get(Mapping."Next No. Series");
         Series.TestField("Default Nos.", true);
+        OldSeriesCode := Mapping."Active No. Series";
         Mapping.Validate("Active No. Series", Mapping."Next No. Series");
         Mapping."Next No. Series" := '';
         Mapping.Modify(true);
+        LogSwitch(Mapping."Module Code", OldSeriesCode, Mapping."Active No. Series", 'MANUAL-ACTIVATION');
     end;
 
     procedure InitializeMappings()

@@ -332,8 +332,9 @@ table 50400 "Normal Sales"
         case UpperCase(DelChr(Type, '<>', ' ')) of
             'DOMESTIC':
                 begin
+                    // MODIFIED: Taxable Basis without PAX
                     "Taxable Basis" :=
-                        Round(TotalBaseFare * 0.05, 0.01);
+                        Round("Base Fare" * 0.05, 0.01);
 
                     CGST :=
                         Round("Taxable Basis" * 0.09, 0.01);
@@ -388,8 +389,9 @@ table 50400 "Normal Sales"
         case UpperCase(DelChr(Type, '<>', ' ')) of
             'DOMESTIC':
                 begin
+                    // MODIFIED: Taxable Basis without PAX
                     "Taxable Basis" :=
-                        Round(TotalBaseFare * 0.05, 0.01);
+                        Round("Base Fare" * 0.05, 0.01);
 
                     CGST :=
                         Round("Taxable Basis" * 0.09, 0.01);

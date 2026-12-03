@@ -55,6 +55,13 @@ table 50742 "AIRIQ No Series Mapping"
             Caption = 'Numeric Only';
             DataClassification = CustomerContent;
         }
+        field(6; "Auto Rollover"; Boolean)
+        {
+            Caption = 'Auto Rollover';
+            DataClassification = CustomerContent;
+            InitValue = false;
+            ToolTip = 'Switch to the configured next series only when the current series is verifiably exhausted.';
+        }
     }
     keys { key(PK; "Module Code") { Clustered = true; } }
 }

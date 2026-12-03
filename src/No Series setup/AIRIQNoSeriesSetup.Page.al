@@ -20,6 +20,11 @@ page 50743 "AIRIQ No Series Setup"
                 field("Active No. Series"; Rec."Active No. Series") { ApplicationArea = All; }
                 field("Next No. Series"; Rec."Next No. Series") { ApplicationArea = All; }
                 field("Numeric Only"; Rec."Numeric Only") { ApplicationArea = All; Editable = false; }
+                field("Auto Rollover"; Rec."Auto Rollover")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'When enabled, after the active number series is exhausted the configured Next No. Series becomes active automatically.';
+                }
             }
         }
     }
@@ -27,6 +32,14 @@ page 50743 "AIRIQ No Series Setup"
     {
         area(Processing)
         {
+            action(ShowRolloverHistory)
+            {
+                Caption = 'Rollover History';
+                ApplicationArea = All;
+                Image = History;
+                RunObject = page "AIRIQ No Series Switch Log";
+                RunPageLink = "Module Code" = field("Module Code");
+            }
             action(InitializeMissingMappings)
             {
                 Caption = 'Initialize Missing Mappings';
