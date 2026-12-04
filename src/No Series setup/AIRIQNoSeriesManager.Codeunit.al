@@ -192,6 +192,11 @@ codeunit 50739 "AIRIQ Dynamic No Series"
         AddIfMissing('API-SALES-CREDIT-MEMO', 'API Return Credit Memo', 'API-SR-CM', false);
         AddIfMissing('COST-REVISION', 'Cost Revision history', 'CR', false);
         AddIfMissing('AIRLINE-INVENTORY-DUE', 'Airline Inventory Payment Due', 'AIR-LIN-INV-DUE', false);
+        AddIfMissing('INDIGO-RECON-SPLIT','IndiGo Reconciliation & Split','INDIGO-RECON-SPLIT', false);
+                     
+                      
+                       
+                          
         // AIRIQ-AQPR uses a custom No. Series - Single implementation.
         // It is NOT initialized here until its special compatibility rules are redesigned.
     end;
