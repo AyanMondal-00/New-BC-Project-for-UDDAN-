@@ -173,7 +173,10 @@ codeunit 50739 "AIRIQ Dynamic No Series"
     end;
 
     procedure InitializeMappings()
+    var
+        PurchSetup: Record "Purchases & Payables Setup";
     begin
+        PurchSetup.Get();
         AddIfMissing('OWN-SALES-STAGING', 'Normal Sales staging', 'AIR-IQ-OS', false);
         AddIfMissing('API-SALES-STAGING', 'API Sales staging', 'API-SALES', false);
         AddIfMissing('TP-SALES-STAGING', 'Third Party Sales staging', 'TP-SALES', false);
@@ -194,11 +197,33 @@ codeunit 50739 "AIRIQ Dynamic No Series"
         AddIfMissing('AIRLINE-INVENTORY-DUE', 'Airline Inventory Payment Due', 'AIR-LIN-INV-DUE', false);
         AddIfMissing('INDIGO-RECON-SPLIT','IndiGo Reconciliation & Split','INDIGO-RECON-SPLIT', false);
                      
-                      
-                       
-                          
+                                        
+        // Purchase: initialize mapping once from each company's standard BC setup.
+        // User can then choose independent series for every purpose.
+        AddIfMissingConfigured('NORMAL-PURCHASE-INVOICE', 'Normal Purchase Invoice', PurchSetup."Invoice Nos.");
+        AddIfMissingConfigured('API-PURCHASE-INVOICE', 'API Purchase Invoice', PurchSetup."Invoice Nos.");
+        AddIfMissingConfigured('TP-PURCHASE-INVOICE', 'Third Party Purchase Invoice', PurchSetup."Invoice Nos.");
+        AddIfMissingConfigured('NORMAL-PURCHASE-POSTED-INVOICE', 'Normal Posted Purchase Invoice', PurchSetup."Posted Invoice Nos.");
+        AddIfMissingConfigured('API-PURCHASE-POSTED-INVOICE', 'API Posted Purchase Invoice', PurchSetup."Posted Invoice Nos.");
+        AddIfMissingConfigured('TP-PURCHASE-POSTED-INVOICE', 'Third Party Posted Purchase Invoice', PurchSetup."Posted Invoice Nos.");
+        AddIfMissingConfigured('NORMAL-PURCHASE-CREDIT-MEMO', 'Normal Purchase Credit Memo', 'AIRIQ-AQPR');
+        AddIfMissingConfigured('TP-PURCHASE-CREDIT-MEMO', 'Third Party Purchase Credit Memo', 'AIRIQ-AQPR');
+        // No API Purchase Credit Memo creation worker exists in this ZIP.
+        // Reserve mapping for future implementation, but do not claim it is connected.
+        AddIfMissingConfigured('API-PURCHASE-CREDIT-MEMO', 'API Purchase Credit Memo (future)', PurchSetup."Credit Memo Nos.");
+        AddIfMissingConfigured('NORMAL-PURCHASE-POSTED-CM', 'Normal Posted Purchase Credit Memo', PurchSetup."Posted Credit Memo Nos.");
+        AddIfMissingConfigured('TP-PURCHASE-POSTED-CM', 'TP Posted Purchase Credit Memo', PurchSetup."Posted Credit Memo Nos.");
+        AddIfMissingConfigured('API-PURCHASE-POSTED-CM', 'API Posted Purchase Credit Memo (future)', PurchSetup."Posted Credit Memo Nos.");
         // AIRIQ-AQPR uses a custom No. Series - Single implementation.
         // It is NOT initialized here until its special compatibility rules are redesigned.
+    end;
+
+    local procedure AddIfMissingConfigured(ModuleCode: Code[50]; ModuleDescription: Text[100]; SeriesCode: Code[20])
+    begin
+        // If the standard setup is blank, do not create an invalid mapping.
+        if SeriesCode = '' then
+            exit;
+        AddIfMissing(ModuleCode, ModuleDescription, SeriesCode, false);
     end;
 
     local procedure AddIfMissing(ModuleCode: Code[50]; ModuleDescription: Text[100]; SeriesCode: Code[20]; NumericOnly: Boolean)

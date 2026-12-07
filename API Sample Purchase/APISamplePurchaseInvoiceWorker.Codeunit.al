@@ -15,6 +15,7 @@ codeunit 50316 "API SP Purchase Inv Worker"
         Header: Record "Purchase Header";
         Line: Record "Purchase Line";
         InvoiceNoMgt: Codeunit "AIRIQ Invoice No. Mgt";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
         ExistingNo: Code[20];
     begin
         // STEP 1: GET SELECTED PURCHASE RECORD
@@ -53,7 +54,9 @@ codeunit 50316 "API SP Purchase Inv Worker"
         Header."Document Type" :=
             Header."Document Type"::Invoice;
 
-        // Standard BC Purchase Invoice No. Series
+        // Module-specific dynamic unposted Purchase Invoice number.
+        Header."No." := AIRIQSeries.GetNextNo('API-PURCHASE-INVOICE');
+        Header."No. Series" := AIRIQSeries.GetSeriesCode('API-PURCHASE-INVOICE');
         Header.Insert(true);
 
         Header.Validate(

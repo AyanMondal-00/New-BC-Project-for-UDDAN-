@@ -21,7 +21,7 @@ codeunit 50500 "AIRIQ TP Purch Return Create"
         PostingSetup: Record "General Posting Setup";
         CancellationAccount: Record "G/L Account";
         CancellationLine: Record "Purchase Line";
-        NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
         GrossAmount: Decimal;
         ExpectedAmount: Decimal;
         AmountPrecision: Decimal;
@@ -165,10 +165,9 @@ codeunit 50500 "AIRIQ TP Purch Return Create"
             Header."Document Type"::"Credit Memo";
         Header.Validate("Purchase Return Type", Header."Purchase Return Type"::"Third Party Purchase Return");
 
-        Header."No. Series" := 'AIRIQ-AQPR';
-
-        Header."No." :=
-            NoSeries.GetNextNo(Header."No. Series");
+        // Former hardcoded AIRIQ-AQPR. Configure the active code in AIRIQ No. Series Setup.
+        Header."No." := AIRIQSeries.GetNextNo('TP-PURCHASE-CREDIT-MEMO');
+        Header."No. Series" := AIRIQSeries.GetSeriesCode('TP-PURCHASE-CREDIT-MEMO');
 
         Header.Insert(true);
 

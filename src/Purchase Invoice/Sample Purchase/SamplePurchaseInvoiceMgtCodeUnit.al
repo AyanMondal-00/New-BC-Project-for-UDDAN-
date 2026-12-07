@@ -315,6 +315,7 @@
         Vendor: Record Vendor;
         Item: Record Item;
         AIRIQInvoiceNoMgt: Codeunit "AIRIQ Invoice No. Mgt";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
         // -------------------------
         // Vendor lookup
@@ -405,6 +406,10 @@
             AIRIQInvoiceNoMgt.GetNextInvoiceNo());
 
         PurchHeader.Validate("Purchase Type", PurchHeader."Purchase Type"::"Normal Purchase");
+
+        // Dynamic unposted document number. Posting number is resolved during posting.
+        PurchHeader."No." := AIRIQSeries.GetNextNo('NORMAL-PURCHASE-INVOICE');
+        PurchHeader."No. Series" := AIRIQSeries.GetSeriesCode('NORMAL-PURCHASE-INVOICE');
         PurchHeader.Insert(true);
 
         // =========================================================
