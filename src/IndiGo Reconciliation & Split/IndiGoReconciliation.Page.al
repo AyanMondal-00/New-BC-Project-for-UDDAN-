@@ -3,6 +3,7 @@ page 50734 "IndiGo Reconciliation List"
     Caption = 'IndiGo Reconciliation & Split';
     PageType = List;
     SourceTable = "IndiGo Reconciliation";
+    SourceTableView = sorting("Source Organisation Code", "Root PNR", "Group Sequence", "Record Locator", "Transaction Sequence", "Payment Date", "SL. No.") order(ascending);
     ApplicationArea = All;
     UsageCategory = Lists;
 

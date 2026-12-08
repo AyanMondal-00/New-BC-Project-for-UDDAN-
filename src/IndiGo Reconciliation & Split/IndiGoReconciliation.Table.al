@@ -191,6 +191,37 @@ table 50734 "IndiGo Reconciliation"
             Caption = 'Temp Cr.';
             DataClassification = CustomerContent;
         }
+        field(19; "Root PNR"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+        field(20; "Parent PNR"; Text[50])
+        {
+            DataClassification = CustomerContent;
+            Editable = false;
+        }
+        field(21; "Group Sequence"; Integer)
+        {
+            DataClassification = SystemMetadata;
+            Editable = false;
+        }
+        field(22; "Transaction Sequence"; Integer)
+        {
+            DataClassification = SystemMetadata;
+            Editable = false;
+        }
+        field(23; "Validation Status"; Text[250]) { DataClassification = CustomerContent; Editable = false; }
+        field(24; "Matched Invoice No."; Code[20]) { DataClassification = CustomerContent; Editable = false; }
+        field(25; "Purchase Posting Date"; Date) { DataClassification = CustomerContent; Editable = false; }
+        field(26; "RAW Data Captured"; Boolean) { DataClassification = SystemMetadata; Editable = false; }
+        field(27; "RAW PAX"; Integer) { DataClassification = CustomerContent; Editable = false; }
+        field(28; "RAW Sector"; Text[100]) { DataClassification = CustomerContent; Editable = false; }
+        field(29; "RAW Flight No."; Text[20]) { DataClassification = CustomerContent; Editable = false; }
+        field(30; "RAW Travel Date"; DateTime) { DataClassification = CustomerContent; Editable = false; }
+        field(31; "Charge Evidence"; Boolean) { DataClassification = CustomerContent; Editable = false; }
+        field(32; "Legacy Snapshot Saved"; Boolean) { DataClassification = SystemMetadata; Editable = false; }
+
     }
 
     keys
@@ -204,6 +235,12 @@ table 50734 "IndiGo Reconciliation"
         {
         }
 
+        key(FamilySort; "Source Organisation Code", "Root PNR", "Group Sequence", "Record Locator", "Transaction Sequence", "Payment Date", "SL. No.")
+        {
+        }
+
+        key(ReprocessOrder; "Source Organisation Code", "Record Locator", "Transaction Sequence", "Payment Date", "SL. No.") { }
+
         key(PaymentKey; "Payment Number")
         {
         }
@@ -213,6 +250,12 @@ table 50734 "IndiGo Reconciliation"
     var
         AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
+        if "Root PNR" = '' then
+            "Root PNR" := "Record Locator";
+        if not Evaluate("Transaction Sequence", "Payment Number") then
+            "Transaction Sequence" := 2147483647;
+        if "Transaction Sequence" <= 0 then
+            "Transaction Sequence" := 2147483647;
         if "SL. No." = '' then
             "SL. No." :=
                 AIRIQSeries.GetNextNo('INDIGO-RECON-SPLIT');
