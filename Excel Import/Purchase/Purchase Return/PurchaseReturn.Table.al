@@ -5,7 +5,7 @@ table 50302 "Purchase Return"
 
     fields
     {
-        field(1; "Serial No."; Integer)
+        field(1; "Serial No."; Code[20])
         {
             Caption = 'Serial No.';
             DataClassification = SystemMetadata;
@@ -269,7 +269,7 @@ table 50302 "Purchase Return"
 
     trigger OnInsert()
     begin
-        if "Serial No." = 0 then
+        if "Serial No." = '' then
             "Serial No." := GetNextSerialNo();
 
         RefreshPostedPurchaseValues();
@@ -395,31 +395,20 @@ table 50302 "Purchase Return"
     // STANDARD BC NUMBER SERIES - N-PCM
     // =========================================
 
-    local procedure GetNextSerialNo(): Integer
+    local procedure GetNextSerialNo(): Code[20]
     var
-        NoSeries: Codeunit "No. Series";
         AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
         PurchaseReturn: Record "Purchase Return";
         NextNoText: Code[20];
-        NextNo: Integer;
     begin
-        NextNoText :=
-            AIRIQSeries.GetNextNo('NORMAL-PURCHASE-RETURN');
+        NextNoText := AIRIQSeries.GetNextNo('NORMAL-PURCHASE-RETURN');
 
-        if not Evaluate(NextNo, NextNoText) then
-            Error(
-                'No. Series N-PR must generate a positive integer within 1 to 2147483647. Received: %1.',
-                NextNoText);
+        if NextNoText = '' then
+            Error('AIRIQ No. Series returned a blank serial for NORMAL-PURCHASE-RETURN.');
 
-        if NextNo <= 0 then
-            Error(
-                'No. Series N-PR must generate a positive Serial No.');
+        if PurchaseReturn.Get(NextNoText) then
+            Error('Purchase Return Serial No. %1 already exists. Check the Active No. Series mapping.', NextNoText);
 
-        if PurchaseReturn.Get(NextNo) then
-            Error(
-                'Purchase Return Serial No. %1 already exists. Check No. Series N-PR.',
-                NextNo);
-
-        exit(NextNo);
+        exit(NextNoText);
     end;
 }

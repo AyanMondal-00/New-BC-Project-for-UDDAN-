@@ -18,6 +18,8 @@ codeunit 50715 "AIRIQ SR Create Memo"
         Serial: Integer;
         var Header: Record "Sales Header")
     var
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+        NoSeries: Codeunit "No. Series";
         Source: Record "Sales Return";
         Customer: Record Customer;
         Passenger: Record "Sales Return Passenger Name";
@@ -177,6 +179,8 @@ codeunit 50715 "AIRIQ SR Create Memo"
         Header."Document Type" :=
             Header."Document Type"::"Credit Memo";
         Header.Validate("Sales Return Type", Header."Sales Return Type"::"Normal Sales Return");
+        Header."No. Series" := AIRIQSeries.GetSeriesCode('OWN-SALES-CREDIT-MEMO');
+        Header."No." := NoSeries.GetNextNo(Header."No. Series");
         Header.Insert(true);
 
         Header.Validate(

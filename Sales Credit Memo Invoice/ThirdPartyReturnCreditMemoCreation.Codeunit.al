@@ -19,6 +19,8 @@ codeunit 50731 "AIRIQ TP SR Create Memo"
         Serial: Code[20];
         var Header: Record "Sales Header")
     var
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+        NoSeries: Codeunit "No. Series";
         Source: Record "Third Party Sales Return";
         Customer: Record Customer;
         Passenger: Record "TP Sales Return Passenger";
@@ -181,6 +183,8 @@ codeunit 50731 "AIRIQ TP SR Create Memo"
         Header."Document Type" :=
             Header."Document Type"::"Credit Memo";
         Header.Validate("Sales Return Type", Header."Sales Return Type"::"Third Party Sales Return");
+        Header."No. Series" := AIRIQSeries.GetSeriesCode('TP-SALES-CREDIT-MEMO');
+        Header."No." := NoSeries.GetNextNo(Header."No. Series");
         Header.Insert(true);
 
         Header.Validate(

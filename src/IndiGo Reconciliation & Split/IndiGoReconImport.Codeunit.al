@@ -188,6 +188,8 @@ codeunit 50740 "AIRIQ IndiGo Recon Import"
         InvoiceNo: Code[20];
         InvoiceDate: Date;
         InvoiceIssue: Text;
+        ResolvedVendorNo: Code[20];
+        VendorResolutionIssue: Text;
         Balance: Decimal;
         BookingTotal: Decimal;
         BookingPax: Integer;
@@ -200,6 +202,8 @@ codeunit 50740 "AIRIQ IndiGo Recon Import"
         RawFlight: Text[20];
         RawTravel: DateTime;
     begin
+        // Resolve the source organization once per vendor history, not per transaction.
+        ResolveSourceVendor(VendorNo, ResolvedVendorNo, VendorResolutionIssue);
         H.SetRange("Source Organisation Code", VendorNo);
         H.SetRange(AG, 'AG');
         // Normalize the numeric sequence before walking histories (legacy rows too).
@@ -264,7 +268,7 @@ codeunit 50740 "AIRIQ IndiGo Recon Import"
                     PaymentNo >= 3: H.Remarks := 'ADDITIONAL CHARGES';
                     else begin
                         if not InvoiceLoaded then begin
-                            FindInvoiceRate(VendorNo, CurrentPNR, InvoiceRate, InvoicePax, InvoiceNo, InvoiceDate, InvoiceIssue);
+                            FindInvoiceRate(CurrentPNR, ResolvedVendorNo, VendorResolutionIssue, InvoiceRate, InvoicePax, InvoiceNo, InvoiceDate, InvoiceIssue);
                             InvoiceLoaded := true;
                         end;
                         H."Matched Invoice No." := InvoiceNo;
@@ -350,7 +354,81 @@ codeunit 50740 "AIRIQ IndiGo Recon Import"
             Entry."Validation Status" := CopyStr(Entry."Validation Status" + '; ' + Issue, 1, MaxStrLen(Entry."Validation Status"));
     end;
 
-    local procedure FindInvoiceRate(VendorNo: Text; PNR: Text; var Rate: Decimal; var InvoicePax: Decimal; var InvoiceNo: Code[20]; var PostingDate: Date; var Issue: Text)
+    local procedure ResolveSourceVendor(SourceCode: Text; var ResolvedVendorNo: Code[20]; var Issue: Text)
+    var
+        Vendor: Record Vendor;
+        SearchCode: Text;
+    begin
+        Clear(ResolvedVendorNo);
+        Clear(Issue);
+        SearchCode := UpperCase(DelChr(SourceCode, '<>', ' '));
+        if SearchCode = '' then begin
+            Issue := 'Source organization code is blank';
+            exit;
+        end;
+
+        // Literal, case-insensitive substring matching. No posting group restriction.
+        // Use a database name filter for ordinary alphanumeric organization codes.
+        // For special characters, use literal StrPos only to avoid AL filter operators.
+        Vendor.SetLoadFields(Name);
+        if DelChr(SearchCode, '=', 'ABCDEFGHIJKLMNOPQRSTUVWXYZ0123456789') = '' then
+            Vendor.SetFilter(Name, '@*' + SearchCode + '*');
+        if Vendor.FindSet() then
+            repeat
+                if StrPos(UpperCase(Vendor.Name), SearchCode) > 0 then begin
+                    if ResolvedVendorNo <> '' then begin
+                        Clear(ResolvedVendorNo);
+                        Issue := 'Multiple vendor names match source organization code';
+                        exit;
+                    end;
+                    ResolvedVendorNo := Vendor."No.";
+                end;
+            until Vendor.Next() = 0;
+        if ResolvedVendorNo = '' then
+            Issue := 'Vendor name not found for source organization code';
+    end;
+
+    local procedure FindInvoiceRate(PNR: Text; ResolvedVendorNo: Code[20]; VendorResolutionIssue: Text; var Rate: Decimal; var InvoicePax: Decimal; var InvoiceNo: Code[20]; var PostingDate: Date; var Issue: Text)
+    var
+        Matches: Integer;
+    begin
+        Clear(Rate);
+        Clear(InvoicePax);
+        Clear(InvoiceNo);
+        Clear(PostingDate);
+        Clear(Issue);
+        if (PNR = '') or (StrLen(PNR) > 20) then begin
+            Issue := 'PNR is blank or exceeds posted invoice field length';
+            exit;
+        end;
+
+        // PNR is the primary lookup; a single normal purchase line needs no vendor filter.
+        Matches := ReadNormalPurchaseLine(PNR, '', Rate, InvoicePax, InvoiceNo, PostingDate);
+        if Matches > 1 then begin
+            // Resolve ambiguity only using a uniquely identified vendor.
+            if ResolvedVendorNo = '' then begin
+                Issue := 'Multiple matching normal purchase lines; ' + VendorResolutionIssue;
+                exit;
+            end;
+            Matches := ReadNormalPurchaseLine(PNR, ResolvedVendorNo, Rate, InvoicePax, InvoiceNo, PostingDate);
+            if Matches = 0 then begin
+                Issue := 'Multiple PNR lines; no line matches resolved vendor';
+                exit;
+            end;
+        end;
+        if Matches = 0 then
+            Issue := 'Purchase Invoice Not Found'
+        else
+            if Matches > 1 then
+                Issue := 'Multiple matching normal purchase lines; verify invoice'
+            else
+                if Rate <= 0 then begin
+                    Clear(Rate);
+                    Issue := 'Invalid posted purchase rate';
+                end;
+    end;
+
+    local procedure ReadNormalPurchaseLine(PNR: Text; VendorNo: Code[20]; var Rate: Decimal; var InvoicePax: Decimal; var InvoiceNo: Code[20]; var PostingDate: Date): Integer
     var
         L: Record "Purch. Inv. Line";
         H: Record "Purch. Inv. Header";
@@ -360,29 +438,25 @@ codeunit 50740 "AIRIQ IndiGo Recon Import"
         Clear(InvoicePax);
         Clear(InvoiceNo);
         Clear(PostingDate);
-        Clear(Issue);
-        if (StrLen(VendorNo) > MaxStrLen(L."Buy-from Vendor No.")) or (StrLen(PNR) > MaxStrLen(L."No.")) then begin
-            Issue := 'Vendor or PNR exceeds posted invoice field length';
-            exit;
-        end;
         L.SetCurrentKey(Type, "No.", "Buy-from Vendor No.");
         L.SetRange(Type, L.Type::Item);
         L.SetRange("No.", PNR);
-        L.SetRange("Buy-from Vendor No.", VendorNo);
-        L.SetLoadFields(Quantity, "Direct Unit Cost", "Document No.");
+        if VendorNo <> '' then
+            L.SetRange("Buy-from Vendor No.", VendorNo);
+        L.SetLoadFields(Quantity, "Direct Unit Cost", "Document No.", "Buy-from Vendor No.");
         H.SetLoadFields("Purchase Type", "Buy-from Vendor No.", "Posting Date");
         if L.FindSet() then
             repeat
                 if H.Get(L."Document No.") then
-                    if (H."Purchase Type" = H."Purchase Type"::"Normal Purchase") and (H."Buy-from Vendor No." = VendorNo) then begin
+                    if (H."Purchase Type" = H."Purchase Type"::"Normal Purchase") and
+                       (H."Buy-from Vendor No." = L."Buy-from Vendor No.") then begin
                         Matches += 1;
                         if Matches > 1 then begin
                             Clear(Rate);
                             Clear(InvoicePax);
                             Clear(InvoiceNo);
                             Clear(PostingDate);
-                            Issue := 'Multiple matching normal purchase lines; verify invoice';
-                            exit;
+                            exit(Matches);
                         end;
                         Rate := L."Direct Unit Cost";
                         InvoicePax := L.Quantity;
@@ -390,13 +464,7 @@ codeunit 50740 "AIRIQ IndiGo Recon Import"
                         PostingDate := H."Posting Date";
                     end;
             until L.Next() = 0;
-        if Matches = 0 then
-            Issue := 'Purchase Invoice Not Found'
-        else
-            if Rate <= 0 then begin
-                Clear(Rate);
-                Issue := 'Invalid posted purchase rate';
-            end;
+        exit(Matches);
     end;
 
     local procedure StoredSplitClassification(Entry: Record "IndiGo Reconciliation"): Text

@@ -9,7 +9,7 @@ codeunit 50702 "AIRIQ Return Posting"
         Posted: Record "Purch. Cr. Memo Hdr.";
         OriginalInvoice: Record "Purch. Inv. Header";
     begin
-        if PurchaseHeader."AIRIQ Return Serial No." = 0 then
+        if PurchaseHeader."AIRIQ Return Serial No." = '' then
             exit;
         PurchaseHeader.TestField("Document Type", PurchaseHeader."Document Type"::"Credit Memo");
         if not Source.Get(PurchaseHeader."AIRIQ Return Serial No.") then
@@ -36,7 +36,7 @@ codeunit 50702 "AIRIQ Return Posting"
     begin
         PurchCrMemoHdr."Purchase Return Type" := PurchHeader."Purchase Return Type";
 
-        if PurchHeader."AIRIQ Return Serial No." = 0 then
+        if PurchHeader."AIRIQ Return Serial No." = '' then
             exit;
         PurchCrMemoHdr."AIRIQ Original Purch Invoice" := PurchHeader."AIRIQ Original Purch Invoice";
         PurchCrMemoHdr."AIRIQ Return Serial No." := PurchHeader."AIRIQ Return Serial No.";
@@ -52,7 +52,7 @@ codeunit 50702 "AIRIQ Return Posting"
     [EventSubscriber(ObjectType::Codeunit, Codeunit::"Purch.-Post", 'OnBeforePurchCrMemoLineInsert', '', false, false)]
     local procedure CopyLine(var PurchCrMemoLine: Record "Purch. Cr. Memo Line"; var PurchCrMemoHdr: Record "Purch. Cr. Memo Hdr."; var PurchLine: Record "Purchase Line"; CommitIsSupressed: Boolean; var xPurchaseLine: Record "Purchase Line")
     begin
-        if PurchCrMemoHdr."AIRIQ Return Serial No." = 0 then
+        if PurchCrMemoHdr."AIRIQ Return Serial No." = '' then
             exit;
         if PurchLine.Type <> PurchLine.Type::Item then
             exit;
@@ -82,7 +82,7 @@ codeunit 50702 "AIRIQ Return Posting"
     var
         Source: Record "Purchase Return";
     begin
-        if PreviewMode or (PurchHeader."AIRIQ Return Serial No." = 0) then
+        if PreviewMode or (PurchHeader."AIRIQ Return Serial No." = '') then
             exit;
         if Source.Get(PurchHeader."AIRIQ Return Serial No.") then begin
             Source."AIRIQ Posted Cr. Memo No." := PurchCrMemoHdr."No.";

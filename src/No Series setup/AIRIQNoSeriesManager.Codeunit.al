@@ -175,8 +175,10 @@ codeunit 50739 "AIRIQ Dynamic No Series"
     procedure InitializeMappings()
     var
         PurchSetup: Record "Purchases & Payables Setup";
+        SalesSetup: Record "Sales & Receivables Setup";
     begin
         PurchSetup.Get();
+        SalesSetup.Get();
         AddIfMissing('OWN-SALES-STAGING', 'Normal Sales staging', 'AIR-IQ-OS', false);
         AddIfMissing('API-SALES-STAGING', 'API Sales staging', 'API-SALES', false);
         AddIfMissing('TP-SALES-STAGING', 'Third Party Sales staging', 'TP-SALES', false);
@@ -193,6 +195,16 @@ codeunit 50739 "AIRIQ Dynamic No Series"
         AddIfMissing('API-SALES-INVOICE', 'API Sales Invoice creation', 'API-SLI', false);
         AddIfMissing('TP-SALES-INVOICE', 'Third Party Sales Invoice creation', 'THIRD-PARTY', false);
         AddIfMissing('API-SALES-CREDIT-MEMO', 'API Return Credit Memo', 'API-SR-CM', false);
+
+        // Sales: initialize only missing mappings from the company standard setup.
+        AddIfMissingConfigured('OWN-SALES-POSTED-INVOICE', 'Normal Posted Sales Invoice', SalesSetup."Posted Invoice Nos.");
+        AddIfMissingConfigured('OWN-SALES-POSTED-CM', 'Normal Posted Sales Credit Memo', SalesSetup."Posted Credit Memo Nos.");
+        AddIfMissingConfigured('OWN-SALES-CREDIT-MEMO', 'Normal Sales Credit Memo', SalesSetup."Credit Memo Nos.");
+        AddIfMissingConfigured('API-SALES-POSTED-INVOICE', 'API Posted Sales Invoice', SalesSetup."Posted Invoice Nos.");
+        AddIfMissingConfigured('API-SALES-POSTED-CM', 'API Posted Sales Credit Memo', SalesSetup."Posted Credit Memo Nos.");
+        AddIfMissingConfigured('TP-SALES-POSTED-INVOICE', 'Third Party Posted Sales Invoice', SalesSetup."Posted Invoice Nos.");
+        AddIfMissingConfigured('TP-SALES-POSTED-CM', 'Third Party Posted Sales Credit Memo', SalesSetup."Posted Credit Memo Nos.");
+        AddIfMissingConfigured('TP-SALES-CREDIT-MEMO', 'Third Party Sales Credit Memo', SalesSetup."Credit Memo Nos.");
         AddIfMissing('COST-REVISION', 'Cost Revision history', 'CR', false);
         AddIfMissing('AIRLINE-INVENTORY-DUE', 'Airline Inventory Payment Due', 'AIR-LIN-INV-DUE', false);
         AddIfMissing('INDIGO-RECON-SPLIT','IndiGo Reconciliation & Split','INDIGO-RECON-SPLIT', false);

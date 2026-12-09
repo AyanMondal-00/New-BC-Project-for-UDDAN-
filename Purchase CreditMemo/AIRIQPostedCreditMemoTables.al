@@ -52,7 +52,7 @@ tableextension 50702 "AIRIQ Return Posted Header" extends "Purch. Cr. Memo Hdr."
             Editable = false;
         }
 
-        field(50700; "AIRIQ Return Serial No."; Integer)
+        field(50700; "AIRIQ Return Serial No."; Code[20])
         {
             Caption = 'Source Purchase Return Serial No.';
             DataClassification = CustomerContent;

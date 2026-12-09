@@ -7,7 +7,7 @@ codeunit 50700 "AIRIQ Return Credit Memo"
 
     [CommitBehavior(CommitBehavior::Error)]
     procedure Create(
-        SerialNo: Integer;
+        SerialNo: Code[20];
         var Header: Record "Purchase Header")
     var
         Source: Record "Purchase Return";

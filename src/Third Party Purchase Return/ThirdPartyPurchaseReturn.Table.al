@@ -246,7 +246,7 @@ table 50464 "Third Party Purchase Return"
     trigger OnInsert()
     begin
         // Generate Serial No. using BC Standard Number Series.
-        // Number Series Code: TP-PR
+        // Dynamic Module: TP-PURCHASE-RETURN
 
         "Serial No." := GetNextSerialNo();
 
@@ -274,30 +274,30 @@ table 50464 "Third Party Purchase Return"
 
     // =============================================
     // STANDARD BC NUMBER SERIES MANAGEMENT
-    // NUMBER SERIES CODE: TP-PR
+    // DYNAMIC MODULE: TP-PURCHASE-RETURN
     // =============================================
 
     local procedure GetNextSerialNo(): Integer
     var
-        NoSeries: Codeunit "No. Series";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
         ExistingReturn: Record "Third Party Purchase Return";
         NextNoText: Code[20];
         NextNo: Integer;
     begin
-        NextNoText := NoSeries.GetNextNo('TP-PR');
+        NextNoText := AIRIQSeries.GetNextNo('TP-PURCHASE-RETURN');
 
         if not Evaluate(NextNo, NextNoText) then
             Error(
-                'No. Series TP-PR must generate a positive integer within 1 to 2147483647. Received: %1.',
+                'Dynamic module TP-PURCHASE-RETURN must generate a positive integer within 1 to 2147483647. Received: %1.',
                 NextNoText);
 
         if NextNo <= 0 then
             Error(
-                'No. Series TP-PR must generate a positive Serial No.');
+                'Dynamic module TP-PURCHASE-RETURN must generate a positive Serial No.');
 
         if ExistingReturn.Get(NextNo) then
             Error(
-                'Third Party Purchase Return Serial No. %1 already exists. Check No. Series TP-PR.',
+                'Third Party Purchase Return Serial No. %1 already exists. Check the Active No. Series for TP-PURCHASE-RETURN.',
                 NextNo);
 
         exit(NextNo);
