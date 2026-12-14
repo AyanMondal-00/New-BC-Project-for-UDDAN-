@@ -1,9 +1,8 @@
-table 50424 "MLB"
+
+table 50428 "Target Incentive"
 {
-    Caption = 'MLB';
+    Caption = 'Target Incentive';
     DataClassification = CustomerContent;
-    DrillDownPageId = "MLB";
-    LookupPageId = "MLB";
 
     fields
     {
@@ -14,9 +13,9 @@ table 50424 "MLB"
             Editable = false;
         }
 
-        field(2; "PNR"; Text[10])
+        field(2; "Ref"; Text[50])
         {
-            Caption = 'PNR';
+            Caption = 'Ref';
             DataClassification = CustomerContent;
         }
 
@@ -26,9 +25,9 @@ table 50424 "MLB"
             DataClassification = CustomerContent;
         }
 
-        field(4; "Airline ID's"; Text[250])
+        field(4; "Airline IDs"; Text[250])
         {
-            Caption = 'Airline ID''s';
+            Caption = 'Airline IDs';
             DataClassification = CustomerContent;
         }
 
@@ -57,49 +56,69 @@ table 50424 "MLB"
             DataClassification = CustomerContent;
         }
 
-        field(9; "Commission %"; Decimal)
+        field(9; "Percent"; Decimal)
         {
-            Caption = 'Commission %';
-            DecimalPlaces = 0 : 4;
+            Caption = 'Percent';
+            DecimalPlaces = 2 : 4;
             DataClassification = CustomerContent;
         }
 
-        field(10; "Commission Amount"; Decimal)
+        field(10; "Commission"; Decimal)
         {
-            Caption = 'Commission Amount';
+            Caption = 'Commission';
             DecimalPlaces = 2 : 2;
             DataClassification = CustomerContent;
         }
 
-        field(11; "GST"; Decimal)
+        field(11; "GST Percent"; Decimal)
+        {
+            Caption = 'GST Percent';
+            DecimalPlaces = 2 : 4;
+            DataClassification = CustomerContent;
+        }
+
+        field(12; "GST Type"; Text[50])
+        {
+            Caption = 'GST Type';
+            DataClassification = CustomerContent;
+        }
+
+        field(13; "GST"; Decimal)
         {
             Caption = 'GST';
             DecimalPlaces = 2 : 2;
             DataClassification = CustomerContent;
         }
 
-        field(12; "Invoice Amount"; Decimal)
+        field(14; "Invoice Amount"; Decimal)
         {
             Caption = 'Invoice Amount';
             DecimalPlaces = 2 : 2;
             DataClassification = CustomerContent;
         }
 
-        field(13; "TDS"; Decimal)
+        field(15; "TDS Percent"; Decimal)
+        {
+            Caption = 'TDS Percent';
+            DecimalPlaces = 2 : 4;
+            DataClassification = CustomerContent;
+        }
+
+        field(16; "TDS"; Decimal)
         {
             Caption = 'TDS';
             DecimalPlaces = 2 : 2;
             DataClassification = CustomerContent;
         }
 
-        field(14; "Net Receivable"; Decimal)
+        field(17; "Net Receivable"; Decimal)
         {
             Caption = 'Net Receivable';
             DecimalPlaces = 2 : 2;
             DataClassification = CustomerContent;
         }
 
-        field(15; "Received On"; Date)
+        field(18; "Received On"; Date)
         {
             Caption = 'Received On';
             DataClassification = CustomerContent;
@@ -110,13 +129,13 @@ table 50424 "MLB"
             end;
         }
 
-        field(16; "Received In"; Text[100])
+        field(19; "Received In"; Text[100])
         {
             Caption = 'Received In';
             DataClassification = CustomerContent;
         }
 
-        field(17; "Status"; Text[100])
+        field(20; "Status"; Text[100])
         {
             Caption = 'Status';
             DataClassification = CustomerContent;
@@ -131,11 +150,11 @@ table 50424 "MLB"
             Clustered = true;
         }
 
-        key(PNRKey; "PNR")
+        key(AirlineKey; "Airline")
         {
         }
 
-        key(AirlineKey; "Airline")
+        key(StatusKey; "Status")
         {
         }
     }
@@ -145,6 +164,11 @@ table 50424 "MLB"
         if "Serial No." = '' then
             GenerateSerialNo();
 
+        UpdateStatus();
+    end;
+
+    trigger OnModify()
+    begin
         UpdateStatus();
     end;
 
@@ -158,23 +182,18 @@ table 50424 "MLB"
 
     local procedure GenerateSerialNo()
     var
-        MLBRecord: Record "MLB";
-        LastSerialNo: Code[20];
+        TargetRec: Record "Target Incentive";
     begin
-        MLBRecord.LockTable();
+        TargetRec.LockTable();
+        TargetRec.SetCurrentKey("Serial No.");
+        TargetRec.SetFilter("Serial No.", 'TI*');
 
-        MLBRecord.SetCurrentKey("Serial No.");
-        MLBRecord.SetFilter("Serial No.", 'MLB*');
-
-        if MLBRecord.FindLast() then begin
-            LastSerialNo := MLBRecord."Serial No.";
-            "Serial No." := IncStr(LastSerialNo);
+        if TargetRec.FindLast() then begin
+            "Serial No." := IncStr(TargetRec."Serial No.");
 
             if "Serial No." = '' then
-                Error(
-                    'Unable to generate the next MLB Serial No. after %1.',
-                    LastSerialNo);
+                Error('Unable to generate the next Target Incentive Serial No.');
         end else
-            "Serial No." := 'MLB000001';
+            "Serial No." := 'TI000001';
     end;
 }

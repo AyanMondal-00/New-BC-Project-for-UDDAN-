@@ -6,8 +6,11 @@ page 50427 "Annual PLB"
     SourceTable = "Annual PLB";
     ApplicationArea = All;
     UsageCategory = Lists;
+
     Editable = true;
     InsertAllowed = false;
+    ModifyAllowed = true;
+    DeleteAllowed = true;
 
     layout
     {
@@ -17,15 +20,16 @@ page 50427 "Annual PLB"
             {
                 field("Serial No."; Rec."Serial No.")
                 {
+                    Caption = '#';
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Automatically generated Annual PLB serial number.';
                 }
 
-                field("PNR"; Rec."PNR")
+                field("Ref"; Rec."Ref")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the PNR reference.';
+                    ToolTip = 'Specifies the reference.';
                 }
 
                 field("Airline"; Rec."Airline")
@@ -67,12 +71,13 @@ page 50427 "Annual PLB"
 
                 field("Commission %"; Rec."Commission %")
                 {
+                    Caption = '%';
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the commission percentage.';
                 }
 
-                field("Commission Amount"; Rec."Commission Amount")
+                field("Commission"; Rec."Commission")
                 {
                     ApplicationArea = All;
                     Editable = false;
@@ -112,6 +117,12 @@ page 50427 "Annual PLB"
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the date when payment was received.';
+
+                    trigger OnValidate()
+                    begin
+                        UpdateStatusStyle();
+                        CurrPage.Update(false);
+                    end;
                 }
 
                 field("Received In"; Rec."Received In")

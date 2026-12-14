@@ -1,3 +1,4 @@
+
 table 50426 "Annual PLB"
 {
     Caption = 'Annual PLB';
@@ -9,14 +10,14 @@ table 50426 "Annual PLB"
     {
         field(1; "Serial No."; Code[20])
         {
-            Caption = 'Serial No.';
+            Caption = '#';
             DataClassification = SystemMetadata;
             Editable = false;
         }
 
-        field(2; "PNR"; Text[10])
+        field(2; "Ref"; Text[50])
         {
-            Caption = 'PNR';
+            Caption = 'Ref';
             DataClassification = CustomerContent;
         }
 
@@ -59,14 +60,14 @@ table 50426 "Annual PLB"
 
         field(9; "Commission %"; Decimal)
         {
-            Caption = 'Commission %';
+            Caption = '%';
             DecimalPlaces = 0 : 4;
             DataClassification = CustomerContent;
         }
 
-        field(10; "Commission Amount"; Decimal)
+        field(10; "Commission"; Decimal)
         {
-            Caption = 'Commission Amount';
+            Caption = 'Commission';
             DecimalPlaces = 2 : 2;
             DataClassification = CustomerContent;
         }
@@ -131,7 +132,7 @@ table 50426 "Annual PLB"
             Clustered = true;
         }
 
-        key(PNRKey; "PNR")
+        key(RefKey; "Ref")
         {
         }
 

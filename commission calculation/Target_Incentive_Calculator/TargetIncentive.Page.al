@@ -1,13 +1,16 @@
 
-page 50425 "MLB"
+page 50429 "Target Incentive"
 {
-    Caption = 'MLB Statement';
+    Caption = 'Target Incentive Statement';
     PageType = List;
-    SourceTable = "MLB";
+    SourceTable = "Target Incentive";
     ApplicationArea = All;
     UsageCategory = Lists;
+
     Editable = true;
     InsertAllowed = false;
+    ModifyAllowed = true;
+    DeleteAllowed = true;
 
     layout
     {
@@ -19,85 +22,96 @@ page 50425 "MLB"
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    ToolTip = 'Automatically generated MLB serial number.';
                 }
 
-                field("PNR"; Rec."PNR")
+                field("Ref"; Rec."Ref")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the PNR reference.';
+                    Editable = false;
                 }
 
                 field("Airline"; Rec."Airline")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the airline.';
+                    Editable = false;
                 }
 
-                field("Airline ID's"; Rec."Airline ID's")
+                field("Airline IDs"; Rec."Airline IDs")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the airline IDs.';
+                    Editable = false;
                 }
 
                 field("Type"; Rec."Type")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the transaction type.';
+                    Editable = false;
                 }
 
                 field("Basis"; Rec."Basis")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the commission calculation basis.';
+                    Editable = false;
                 }
 
                 field("Period"; Rec."Period")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the commission period.';
+                    Editable = false;
                 }
 
                 field("Commission Base"; Rec."Commission Base")
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    ToolTip = 'Specifies the commission calculation base.';
                 }
 
-                field("Commission %"; Rec."Commission %")
+                field("Percent"; Rec."Percent")
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    ToolTip = 'Specifies the commission percentage.';
                 }
 
-                field("Commission Amount"; Rec."Commission Amount")
+                field("Commission"; Rec."Commission")
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    ToolTip = 'Specifies the calculated commission amount.';
+                }
+
+                field("GST Percent"; Rec."GST Percent")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
+                field("GST Type"; Rec."GST Type")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
                 }
 
                 field("GST"; Rec."GST")
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    ToolTip = 'Specifies the GST amount.';
                 }
 
                 field("Invoice Amount"; Rec."Invoice Amount")
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    ToolTip = 'Specifies the commission invoice amount including GST.';
+                }
+
+                field("TDS Percent"; Rec."TDS Percent")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
                 }
 
                 field("TDS"; Rec."TDS")
                 {
                     ApplicationArea = All;
                     Editable = false;
-                    ToolTip = 'Specifies the TDS amount.';
                 }
 
                 field("Net Receivable"; Rec."Net Receivable")
@@ -105,19 +119,24 @@ page 50425 "MLB"
                     ApplicationArea = All;
                     Editable = false;
                     Style = Strong;
-                    ToolTip = 'Specifies the net receivable amount.';
                 }
 
                 field("Received On"; Rec."Received On")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the date when payment was received.';
+                    Editable = true;
+
+                    trigger OnValidate()
+                    begin
+                        UpdateStatusStyle();
+                        CurrPage.Update(true);
+                    end;
                 }
 
                 field("Received In"; Rec."Received In")
                 {
                     ApplicationArea = All;
-                    ToolTip = 'Specifies the bank or account where payment was received.';
+                    Editable = true;
                 }
 
                 field("Status"; Rec."Status")
@@ -125,7 +144,6 @@ page 50425 "MLB"
                     ApplicationArea = All;
                     Editable = false;
                     StyleExpr = StatusStyle;
-                    ToolTip = 'Specifies whether payment is Received or Pending.';
                 }
             }
         }
@@ -135,18 +153,18 @@ page 50425 "MLB"
     {
         area(Processing)
         {
-            action(OpenPLBCalculator)
+            action(OpenTargetIncentiveCalculator)
             {
-                Caption = 'MLB Calculator';
+                Caption = 'Target Incentive Calculator';
                 ApplicationArea = All;
                 Image = Calculate;
                 Promoted = true;
                 PromotedCategory = Process;
-                ToolTip = 'Opens the PLB Commission Calculator.';
+                PromotedIsBig = true;
 
                 trigger OnAction()
                 begin
-                    Page.Run(Page::"AIRIQ MLB Calculator");
+                    Page.Run(50680);
                 end;
             }
         }
