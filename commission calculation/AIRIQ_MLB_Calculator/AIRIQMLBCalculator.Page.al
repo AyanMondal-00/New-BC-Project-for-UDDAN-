@@ -23,11 +23,19 @@ page 50640 "AIRIQ MLB Calculator"
                     Mapper: Codeunit "AIRIQ MLB Posted Mapping";
                     ResponseJson: Text;
                 begin
-                    // Read-only test: no MLB record insertion.
                     ResponseJson := Mapper.Fetch(FilterJson);
                     if AddInIsReady then
                         CurrPage.MLBCalculator.SetPostedData(ResponseJson);
                 end;
+                trigger StatementSaveRequested(StatementJson: Text)
+                var
+                    Mapper: Codeunit "AIRIQ MLB Posted Mapping";
+                    SerialNo: Text;
+                begin
+                    SerialNo := Mapper.SaveStatement(StatementJson);
+                    CurrPage.MLBCalculator.StatementSaved(SerialNo);
+                end;
+
             }
         }
     }

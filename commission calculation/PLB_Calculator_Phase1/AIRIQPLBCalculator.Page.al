@@ -23,11 +23,19 @@ page 50740 "AIRIQ PLB Calculator"
                     Mapper: Codeunit "AIRIQ PLB Posted Mapping";
                     ResponseJson: Text;
                 begin
-                    // Read-only test: no PLB record insertion.
                     ResponseJson := Mapper.Fetch(FilterJson);
                     if AddInIsReady then
                         CurrPage.PLBCalculator.SetPostedData(ResponseJson);
                 end;
+                trigger StatementSaveRequested(StatementJson: Text)
+                var
+                    Mapper: Codeunit "AIRIQ PLB Posted Mapping";
+                    SerialNo: Text;
+                begin
+                    SerialNo := Mapper.SaveStatement(StatementJson);
+                    CurrPage.PLBCalculator.StatementSaved(SerialNo);
+                end;
+
             }
         }
     }

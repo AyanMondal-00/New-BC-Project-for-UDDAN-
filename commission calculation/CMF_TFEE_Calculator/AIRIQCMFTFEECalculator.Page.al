@@ -23,11 +23,19 @@ page 50555 "AIRIQ CMF TFEE Calculator"
                     Mapper: Codeunit "AIRIQ CMFTFEE Posted Mapping";
                     ResponseJson: Text;
                 begin
-                    // Read-only test: no CMF / TFEE record insertion.
                     ResponseJson := Mapper.Fetch(FilterJson);
                     if AddInIsReady then
                         CurrPage.CMFTFEECalculator.SetPostedData(ResponseJson);
                 end;
+                trigger StatementSaveRequested(StatementJson: Text)
+                var
+                    Mapper: Codeunit "AIRIQ CMFTFEE Posted Mapping";
+                    SerialNo: Text;
+                begin
+                    SerialNo := Mapper.SaveStatement(StatementJson);
+                    CurrPage.CMFTFEECalculator.StatementSaved(SerialNo);
+                end;
+
             }
         }
     }

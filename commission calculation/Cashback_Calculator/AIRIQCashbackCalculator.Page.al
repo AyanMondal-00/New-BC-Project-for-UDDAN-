@@ -23,11 +23,19 @@ page 50670 "AIRIQ Cashback Calculator"
                     Mapper: Codeunit "AIRIQ Cashback Posted Mapping";
                     ResponseJson: Text;
                 begin
-                    // Read-only test: no Cashback record insertion.
                     ResponseJson := Mapper.Fetch(FilterJson);
                     if AddInIsReady then
                         CurrPage.CashbackCalculator.SetPostedData(ResponseJson);
                 end;
+                trigger StatementSaveRequested(StatementJson: Text)
+                var
+                    Mapper: Codeunit "AIRIQ Cashback Posted Mapping";
+                    SerialNo: Text;
+                begin
+                    SerialNo := Mapper.SaveStatement(StatementJson);
+                    CurrPage.CashbackCalculator.StatementSaved(SerialNo);
+                end;
+
             }
         }
     }

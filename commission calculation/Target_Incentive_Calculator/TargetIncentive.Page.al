@@ -24,11 +24,12 @@ page 50429 "Target Incentive"
                     Editable = false;
                 }
 
-                field("Ref"; Rec."Ref")
+                field("PNR"; Rec."PNR")
                 {
                     ApplicationArea = All;
                     Editable = false;
                 }
+          
 
                 field("Airline"; Rec."Airline")
                 {
@@ -72,7 +73,7 @@ page 50429 "Target Incentive"
                     Editable = false;
                 }
 
-                field("Commission"; Rec."Commission")
+                field("Commission Amount"; Rec."Commission Amount")
                 {
                     ApplicationArea = All;
                     Editable = false;

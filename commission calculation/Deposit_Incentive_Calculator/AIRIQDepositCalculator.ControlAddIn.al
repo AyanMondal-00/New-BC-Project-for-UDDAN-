@@ -10,4 +10,6 @@ controladdin "AIRIQ Deposit Calculator AddIn"
     VerticalStretch = false;
     event VendorRequested(VendorNo: Text);
     procedure SetVendorData(DataJson: Text);
+    event StatementSaveRequested(StatementJson: Text);
+    procedure StatementSaved(SerialNo: Text);
 }

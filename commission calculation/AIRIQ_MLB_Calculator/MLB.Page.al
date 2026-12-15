@@ -20,13 +20,13 @@ page 50425 "MLB"
             {
                 field("Serial No."; Rec."Serial No.")
                 {
-                    Caption = '#';
+                    Caption = 'Serial No.';
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Automatically generated MLB serial number.';
                 }
 
-                field("Ref"; Rec."Ref")
+                field("PNR"; Rec."PNR")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the reference.';
@@ -77,7 +77,7 @@ page 50425 "MLB"
                     ToolTip = 'Specifies the commission percentage.';
                 }
 
-                field("Commission"; Rec."Commission")
+                field("Commission Amount"; Rec."Commission Amount")
                 {
                     ApplicationArea = All;
                     Editable = false;

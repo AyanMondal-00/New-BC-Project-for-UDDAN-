@@ -10,14 +10,14 @@ table 50424 "MLB"
     {
         field(1; "Serial No."; Code[20])
         {
-            Caption = '#';
+            Caption = 'Serial No.';
             DataClassification = SystemMetadata;
             Editable = false;
         }
 
-        field(2; "Ref"; Text[50])
+        field(2; "PNR"; Text[50])
         {
-            Caption = 'Ref';
+            Caption = 'PNR';
             DataClassification = CustomerContent;
         }
 
@@ -60,14 +60,14 @@ table 50424 "MLB"
 
         field(9; "Commission %"; Decimal)
         {
-            Caption = '%';
+            Caption = 'Commission %';
             DecimalPlaces = 0 : 4;
             DataClassification = CustomerContent;
         }
 
-        field(10; "Commission"; Decimal)
+        field(10; "Commission Amount"; Decimal)
         {
-            Caption = 'Commission';
+            Caption = 'Commission Amount';
             DecimalPlaces = 2 : 2;
             DataClassification = CustomerContent;
         }
@@ -132,13 +132,6 @@ table 50424 "MLB"
             Clustered = true;
         }
 
-        key(RefKey; "Ref")
-        {
-        }
-
-        key(AirlineKey; "Airline")
-        {
-        }
     }
 
     trigger OnInsert()
@@ -159,23 +152,15 @@ table 50424 "MLB"
 
     local procedure GenerateSerialNo()
     var
-        MLBRecord: Record "MLB";
-        LastSerialNo: Code[20];
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+        ExistingStatement: Record "MLB";
+        NextSerialNo: Code[20];
     begin
-        MLBRecord.LockTable();
-
-        MLBRecord.SetCurrentKey("Serial No.");
-        MLBRecord.SetFilter("Serial No.", 'MLB*');
-
-        if MLBRecord.FindLast() then begin
-            LastSerialNo := MLBRecord."Serial No.";
-            "Serial No." := IncStr(LastSerialNo);
-
-            if "Serial No." = '' then
-                Error(
-                    'Unable to generate the next MLB Serial No. after %1.',
-                    LastSerialNo);
-        end else
-            "Serial No." := 'MLB000001';
+        NextSerialNo := AIRIQSeries.GetNextNo('COMMISSION-MLB');
+        if NextSerialNo = '' then
+            Error('No. Series returned a blank serial number for MLB Statement.');
+        if ExistingStatement.Get(NextSerialNo) then
+            Error('MLB Statement Serial No. %1 already exists. Check the Active No. Series for COMMISSION-MLB.', NextSerialNo);
+        "Serial No." := NextSerialNo;
     end;
 }

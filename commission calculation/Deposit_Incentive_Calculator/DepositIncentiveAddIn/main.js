@@ -150,12 +150,14 @@ window.AIRIQDepositMount = function(host){
         var cd = document.createElement('td');
         var di = document.createElement('input'); di.type = 'date'; di.className = 'inp sm'; di.value = r.recDate || '';
         di.setAttribute('aria-label', 'Received on, line ' + (i + 1));
+        di.readOnly = true;
         cd.appendChild(di); tr.appendChild(cd);
 
         var cb = document.createElement('td');
         var bi = document.createElement('input'); bi.type = 'text'; bi.className = 'inp sm'; bi.value = r.recIn || '';
         bi.setAttribute('list', 'recopts'); bi.setAttribute('placeholder', 'Bank or ID');
         bi.setAttribute('aria-label', 'Received in, line ' + (i + 1));
+        bi.readOnly = true;
         cb.appendChild(bi); tr.appendChild(cb);
 
         var cs = td(status(r), 'stat ' + (r.recDate ? 'got' : 'wait'));
@@ -168,15 +170,16 @@ window.AIRIQDepositMount = function(host){
         var c = document.createElement('td');
         var b = document.createElement('button');
         b.type = 'button'; b.className = 'rm'; b.textContent = 'x';
-        b.setAttribute('aria-label', 'Remove line ' + (i + 1));
-        b.addEventListener('click', function(){ st.rows.splice(i, 1); persist(); st.render(); });
+        b.setAttribute('aria-label', 'Hide line ' + (i + 1));
+        b.title = 'Hide from view only; BC record remains';
+        b.addEventListener('click', function(){ st.rows.splice(i, 1); persist(); st.render(); $(cfg.status).textContent = 'Row hidden only. BC records unchanged.'; });
         c.appendChild(b); tr.appendChild(c);
         tb.appendChild(tr);
       });
       summary();
     };
     st.add = function(row){ st.rows.push(row); persist(); st.render(); };
-    $(cfg.clear).addEventListener('click', function(){ st.rows = []; persist(); st.render(); $(cfg.status).textContent = ''; });
+    $(cfg.clear).addEventListener('click', function(){ st.rows = []; persist(); st.render(); $(cfg.status).textContent = 'View cleared only. BC records unchanged.'; });
     $(cfg.copy).addEventListener('click', function(){
       if(!st.rows.length){ $(cfg.status).textContent = 'Nothing to copy.'; return; }
       var lines = [cfg.copyHead.concat(['Received on','Received in','Status']).join('\t')];
@@ -262,14 +265,14 @@ window.AIRIQDepositMount = function(host){
     '</div></section></div>' +
 
     '<section class="card clip" style="margin-top:24px"><div class="stmt-head">' +
-      head('STATEMENT - PREVIEW ONLY', '<span data-fill="name"></span> statement', ICON_LIST, null, true) +
+      head('STATEMENT - SAVED THIS SESSION', '<span data-fill="name"></span> statement', ICON_LIST, null, true) +
       '<div class="btns"><span id="' + k + '-sum" class="sumtxt"></span><span id="' + k + '-status" class="status" role="status"></span>' +
-      '<button type="button" id="' + k + '-copy" class="btn ghost">Copy for Excel</button><button type="button" id="' + k + '-clear" class="btn ghost">Clear statement</button></div></div>' +
+      '<button type="button" id="' + k + '-copy" class="btn ghost">Copy for Excel</button><button type="button" id="' + k + '-clear" class="btn ghost">Clear view</button></div></div>' +
       '<div class="scroll"><table><thead><tr>' +
         '<th>#</th><th>Ref</th><th>Airline</th><th>Airline ID\'s</th><th>Date range</th><th class="num">Base amount</th><th class="num">Calculation</th><th class="num">Amount</th><th class="num">GST</th><th class="num">Invoice amount</th><th class="num">TDS</th><th class="num">Net receivable</th><th>Received on</th><th>Received in</th><th>Status</th><th><span class="sr">Remove</span></th>' +
       '</tr></thead><tbody id="' + k + '-tbody"></tbody>' +
       '<tfoot><tr><td colspan="5">Totals</td><td class="num" id="' + k + '-t-base">0.00</td><td></td><td class="num" id="' + k + '-t-amt">0.00</td><td class="num" id="' + k + '-t-gst">0.00</td><td class="num" id="' + k + '-t-inv">0.00</td><td class="num" id="' + k + '-t-tds">0.00</td><td class="num" id="' + k + '-t-net">0.00</td><td colspan="4"></td></tr></tfoot>' +
-      '</table></div><div id="' + k + '-empty" class="empty">No entries added yet.</div></section>';
+      '</table></div><div id="' + k + '-empty" class="empty">No entries saved in this session. Open the BC Statement list for all records.</div></section>';
   }
 
   var DEP = {k:'dep', name:'Deposit Incentive', base:'Total deposits in the date range', mode:'percent'};
@@ -410,10 +413,30 @@ window.AIRIQDepositMount = function(host){
       calcT();
       if ($(P + 'from').value && $(P + 'to').value && $(P + 'from').value > $(P + 'to').value) { $(P + 'status').textContent = 'Date From must not be after Date To.'; return; }
       var row = Object.assign({}, lastT, { recDate: $(P + 'recdate').value, recIn: $(P + 'recin').value.trim() });
-      rememberBank(row.recIn);
-      $(P + 'recdate').value = ''; $(P + 'recin').value = '';
-      st.add(row);
-      $(P + 'status').textContent = 'Added to preview only; not saved in BC.';
+      if ($(P + 'add').disabled) return;
+      if (!row.airline) { $(P + 'status').textContent = 'Enter Airline before saving.'; return; }
+      if (!window.Microsoft || !Microsoft.Dynamics || !Microsoft.Dynamics.NAV) { $(P + 'status').textContent = 'BC connection unavailable.'; return; }
+      $(P + 'add').disabled = true;
+      $(P + 'status').textContent = 'Saving statement in Business Central...';
+      var active = true;
+      function failed(){
+        active = false;
+        $(P + 'add').disabled = false;
+        $(P + 'status').textContent = 'Save not confirmed. Check the BC Statement list before retrying.';
+      }
+      window.StatementSaved = function(serialNo){
+        if (!active) return;
+        active = false;
+        row.serialNo = serialNo;
+        rememberBank(row.recIn);
+        if ($(P + 'recdate').value === row.recDate) $(P + 'recdate').value = '';
+        if ($(P + 'recin').value.trim() === row.recIn) $(P + 'recin').value = '';
+        st.add(row);
+        $(P + 'add').disabled = false;
+        $(P + 'status').textContent = 'Saved in BC: ' + serialNo + '. Edit receipts in the BC Statement list.';
+      };
+      try { Microsoft.Dynamics.NAV.InvokeExtensibilityMethod('StatementSaveRequested', [JSON.stringify(row)], false, function(){}, failed); }
+      catch(e){ failed(); }
     });
     $(P + 'reset').addEventListener('click', function(){
       ['ref','base','fixed','recdate','recin'].forEach(function(f){ $(P + f).value = ''; });

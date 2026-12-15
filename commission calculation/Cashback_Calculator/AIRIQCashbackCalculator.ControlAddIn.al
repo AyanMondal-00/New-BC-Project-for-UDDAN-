@@ -15,4 +15,6 @@ controladdin "AIRIQ Cashback AddIn"
     // Reserved for the next phase: request BC posted document totals.
     event PostedDataRequested(FilterJson: Text);
     procedure SetPostedData(DataJson: Text);
+    event StatementSaveRequested(StatementJson: Text);
+    procedure StatementSaved(SerialNo: Text);
 }

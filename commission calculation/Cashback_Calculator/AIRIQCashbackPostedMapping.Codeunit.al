@@ -1,6 +1,5 @@
 codeunit 50671 "AIRIQ Cashback Posted Mapping"
 {
-    // Test-stage mapping only. Reads posted purchasing data; does not save Cashback rows.
     procedure Fetch(FilterJson: Text): Text
     var
         Request: JsonObject;
@@ -90,6 +89,7 @@ codeunit 50671 "AIRIQ Cashback Posted Mapping"
                 until PurchCrLine.Next() = 0;
         end;
 
+        Response.Add('requestId', GetText(Request, 'requestId'));
         Response.Add('ok', true);
         Response.Add('vendorNo', VendorRec."No.");
         Response.Add('airline', VendorRec.Name);
@@ -170,5 +170,101 @@ codeunit 50671 "AIRIQ Cashback Posted Mapping"
         if (ToDate <> 0D) and (ActualDate > ToDate) then
             exit(false);
         exit(true);
+    end;
+
+    // Save the calculated statement snapshot to the existing BC table.
+    procedure SaveStatement(StatementJson: Text): Text
+    var
+        Data: JsonObject;
+        Statement: Record "Cash Back";
+        StatementRef: RecordRef;
+        ReferenceField: FieldRef;
+        CommissionField: FieldRef;
+        CommissionAmount: Decimal;
+    begin
+        if not Data.ReadFrom(StatementJson) then
+            Error('Invalid statement JSON.');
+        Statement.Init();
+        Statement."Airline" := StatementText(Data, 'airline', MaxStrLen(Statement."Airline"));
+        Statement."Airline ID's" := StatementText(Data, 'ids', MaxStrLen(Statement."Airline ID's"));
+        Statement."Type" := StatementText(Data, 'type', MaxStrLen(Statement."Type"));
+        Statement."Basis" := StatementText(Data, 'basis', MaxStrLen(Statement."Basis"));
+        Statement."Period" := StatementText(Data, 'period', MaxStrLen(Statement."Period"));
+        Statement."Commission Base" := StatementDecimal(Data, 'base');
+        Statement."Commission %" := StatementDecimal(Data, 'pct');
+        CommissionAmount := StatementDecimal(Data, 'comm');
+        Statement."GST" := StatementDecimal(Data, 'gst');
+        Statement."Invoice Amount" := StatementDecimal(Data, 'invoice');
+        Statement."TDS" := StatementDecimal(Data, 'tds');
+        Statement."Net Receivable" := StatementDecimal(Data, 'net');
+        Statement."Received On" := StatementDate(Data, 'recdate');
+        Statement."Received In" := StatementText(Data, 'recin', MaxStrLen(Statement."Received In"));
+        Statement.TestField("Airline");
+        if Statement."Invoice Amount" <> Round(CommissionAmount + Statement.GST, 0.01) then
+            Error('Invoice amount does not match commission plus GST.');
+        if Statement."Net Receivable" <> Round(Statement."Invoice Amount" - Statement.TDS, 0.01) then
+            Error('Net receivable does not match invoice amount less TDS.');
+        // Support the original and PLB-style statement field names.
+        StatementRef.GetTable(Statement);
+        ReferenceField := FindStatementField(StatementRef, 'PNR', 'Ref');
+        CommissionField := FindStatementField(StatementRef, 'Commission Amount', 'Commission');
+        ReferenceField.Value := StatementText(Data, 'ref', ReferenceField.Length());
+        CommissionField.Value := CommissionAmount;
+        StatementRef.SetTable(Statement);
+        Statement.Insert(true);
+        exit(Statement."Serial No.");
+    end;
+
+    local procedure FindStatementField(var StatementRef: RecordRef; PreferredName: Text; AlternateName: Text): FieldRef
+    var
+        Candidate: FieldRef;
+        Index: Integer;
+    begin
+        for Index := 1 to StatementRef.FieldCount() do begin
+            Candidate := StatementRef.FieldIndex(Index);
+            if Candidate.Name() = PreferredName then
+                exit(Candidate);
+        end;
+        for Index := 1 to StatementRef.FieldCount() do begin
+            Candidate := StatementRef.FieldIndex(Index);
+            if Candidate.Name() = AlternateName then
+                exit(Candidate);
+        end;
+        Error('Statement table %1 must contain field %2 or %3.', StatementRef.Number(), PreferredName, AlternateName);
+    end;
+
+    local procedure StatementText(Data: JsonObject; PropertyName: Text; MaxLength: Integer): Text
+    var
+        Token: JsonToken;
+        Value: Text;
+    begin
+        if not Data.Get(PropertyName, Token) then
+            Error('Missing statement field %1.', PropertyName);
+        Value := Token.AsValue().AsText();
+        if StrLen(Value) > MaxLength then
+            Error('Statement field %1 exceeds %2 characters.', PropertyName, MaxLength);
+        exit(Value);
+    end;
+
+    local procedure StatementDecimal(Data: JsonObject; PropertyName: Text): Decimal
+    var
+        Token: JsonToken;
+    begin
+        if not Data.Get(PropertyName, Token) then
+            Error('Missing statement amount %1.', PropertyName);
+        exit(Token.AsValue().AsDecimal());
+    end;
+
+    local procedure StatementDate(Data: JsonObject; PropertyName: Text): Date
+    var
+        DateText: Text;
+        Result: Date;
+    begin
+        DateText := StatementText(Data, PropertyName, 10);
+        if DateText = '' then
+            exit(0D);
+        if not Evaluate(Result, DateText, 9) then
+            Error('Invalid statement date %1.', DateText);
+        exit(Result);
     end;
 }

@@ -7,6 +7,7 @@
     fetchedVendorNo = "",
     fetchedKey = "", pendingKey = "", requestSequence = 0;
   var slabs = [{from:100,pct:1},{from:75,pct:0.5}];
+  var savingRow = null;
   var fmt = new Intl.NumberFormat("en-IN", {
     minimumFractionDigits: 2,
     maximumFractionDigits: 2,
@@ -263,7 +264,7 @@
       inp("Received on", "recdate", "date") +
       inp("Received in (bank / ID)", "recin", "text") +
       "</div>" +
-      '<div class="actions"><button class="primary" data-act="fetch">Fetch BC Posted Data</button><button data-act="add">Add to statement preview</button><button data-act="reset">Clear amounts</button></div></div>';
+      '<div class="actions"><button class="primary" data-act="fetch">Fetch BC Posted Data</button><button data-act="add">Add to Statement</button><button data-act="reset">Clear amounts</button></div></div>';
     var cols = [
       "Ref",
       "Airline",
@@ -281,7 +282,7 @@
       "Received on",
       "Received in",
       "Status",
-      "Remove",
+      "Hide",
     ];
     root.innerHTML =
       '<div class="target-title"><div class="eyebrow">AIRIQ 365 LIMITED</div><h1>Target Incentive Calculator</h1></div>' +
@@ -294,15 +295,15 @@
       card("period", "02", "Rule period", dates) +
       card("result", "04", "Breakdown", breakdown) +
       "</div></div>" +
-      '<section class="card statement"><div class="statement-head"><div><div class="eyebrow">STATEMENT · PREVIEW ONLY</div><h2>Target Incentive statement</h2></div>' +
-      '<div class="statement-buttons"><span class="status" data-id="totstatus">Received 0.00 | Pending 0.00</span><button data-act="copy">Copy for Excel</button><button data-act="clear">Clear statement</button></div></div>' +
+      '<section class="card statement"><div class="statement-head"><div><div class="eyebrow">STATEMENT · SAVED THIS SESSION</div><h2>Target Incentive statement</h2></div>' +
+      '<div class="statement-buttons"><span class="status" data-id="totstatus">Received 0.00 | Pending 0.00</span><button data-act="copy">Copy for Excel</button><button data-act="clear">Clear view</button></div></div>' +
       '<div class="table-scroll"><table><thead><tr>' +
       cols
         .map(function (c) {
           return "<th>" + c + "</th>";
         })
         .join("") +
-      '</tr></thead><tbody data-id="tableBody"></tbody><tfoot><tr><td colspan="8">Totals</td><td class="number" data-id="sumcomm">0.00</td><td class="number" data-id="sumgst">0.00</td><td class="number" data-id="suminvoice">0.00</td><td class="number" data-id="sumtds">0.00</td><td class="number" data-id="sumnet">0.00</td><td colspan="4"></td></tr></tfoot></table></div><div class="empty" data-id="empty">No entries added yet.</div><div class="status" data-id="message" style="padding:0 20px 15px"></div></section>';
+      '</tr></thead><tbody data-id="tableBody"></tbody><tfoot><tr><td colspan="8">Totals</td><td class="number" data-id="sumcomm">0.00</td><td class="number" data-id="sumgst">0.00</td><td class="number" data-id="suminvoice">0.00</td><td class="number" data-id="sumtds">0.00</td><td class="number" data-id="sumnet">0.00</td><td colspan="4"></td></tr></tfoot></table></div><div class="empty" data-id="empty">No entries saved in this session. Open the BC Statement list for all records.</div><div class="status" data-id="message" style="padding:0 20px 15px"></div></section>';
     ["ptotal", "rtotal", "nbase", "nyq", "ntotal"].forEach(function (k) {
       get(k).readOnly = true;
     });
@@ -310,6 +311,7 @@
     get("src").value = "posted";
     renderSlabs();
     root.addEventListener("input", function (e) {
+      if (["airline", "basis", "bfrom", "bto", "ffrom", "fto", "ttype", "src"].indexOf(e.target.dataset.id) >= 0) { fetchedKey = ""; pendingKey = ""; }
       if (["airline","basis","bfrom","bto","ffrom","fto","ttype","src"].indexOf(e.target.dataset.id)>=0 && get("src").value==="posted") {
         fetchedKey=""; pendingKey="";
         ["pbase","pyq","rbase","ryq"].forEach(function(k){get(k).value="0";});
@@ -350,10 +352,12 @@
       else if (action === "clear") {
         rows = [];
         renderRows();
+        set("message", "View cleared only. BC records are unchanged.");
       } else if (action === "copy") copy();
       else if (action === "remove") {
         rows.splice(+button.dataset.index, 1);
         renderRows();
+        set("message", "Row hidden only. BC records are unchanged.");
       }
     });
     calculate();
@@ -523,6 +527,8 @@
       recdate: get("recdate").value,
       recin: get("recin").value.trim(),
       gstType: gstType,
+      gstPct: gstPct,
+      tdsPct: tdsPct,
     };
   }
   function reset() {
@@ -537,21 +543,40 @@
     calculate();
   }
   function add() {
+    if (savingRow) return;
     if (get("src").value === "posted" && !fetchedKey) {
-      set("message", "Fetch BC Posted Data for the current filters before adding a statement preview.");
+      set("message", "Fetch BC Posted Data for the current filters before saving.");
       return;
     }
     var r = calculate();
     if (!r.slabValid) { set("message", "Enter valid non-negative target slabs with unique thresholds."); return; }
-    rows.push(r);
-    get("recdate").value = "";
-    get("recin").value = "";
-    set(
-      "message",
-      "Added to this page preview only; not saved in Business Central.",
-    );
-    renderRows();
+    if (!r.airline) { set("message", "Enter Vendor No. before saving."); return; }
+    if (!window.Microsoft || !Microsoft.Dynamics || !Microsoft.Dynamics.NAV) {
+      set("message", "Business Central connection unavailable."); return;
+    }
+    savingRow = r;
+    root.querySelector('[data-act="add"]').disabled = true;
+    set("message", "Saving statement in Business Central...");
+    try {
+      Microsoft.Dynamics.NAV.InvokeExtensibilityMethod("StatementSaveRequested", [JSON.stringify(r)], false, function () {}, saveFailed);
+    } catch (e) { saveFailed(); }
   }
+  function saveFailed() {
+    savingRow = null;
+    root.querySelector('[data-act="add"]').disabled = false;
+    set("message", "Save not confirmed. Check the BC Statement list before retrying.");
+  }
+  window.StatementSaved = function (serialNo) {
+    if (!savingRow) return;
+    savingRow.serialNo = serialNo;
+    rows.push(savingRow);
+    if (get("recdate").value === savingRow.recdate) get("recdate").value = "";
+    if (get("recin").value.trim() === savingRow.recin) get("recin").value = "";
+    savingRow = null;
+    root.querySelector('[data-act="add"]').disabled = false;
+    renderRows();
+    set("message", "Saved in Business Central: " + serialNo + ". Clear view / Hide does not delete BC records.");
+  };
   function renderRows() {
     var body = get("tableBody");
     body.innerHTML = "";
@@ -593,7 +618,7 @@
       var td = document.createElement("td"),
         b = document.createElement("button");
       b.className = "small-btn danger";
-      b.textContent = "Remove";
+      b.textContent = "Hide";
       b.dataset.act = "remove";
       b.dataset.index = i;
       td.appendChild(b);

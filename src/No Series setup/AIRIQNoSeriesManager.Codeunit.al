@@ -205,6 +205,13 @@ codeunit 50739 "AIRIQ Dynamic No Series"
         AddIfMissingConfigured('TP-SALES-POSTED-INVOICE', 'Third Party Posted Sales Invoice', SalesSetup."Posted Invoice Nos.");
         AddIfMissingConfigured('TP-SALES-POSTED-CM', 'Third Party Posted Sales Credit Memo', SalesSetup."Posted Credit Memo Nos.");
         AddIfMissingConfigured('TP-SALES-CREDIT-MEMO', 'Third Party Sales Credit Memo', SalesSetup."Credit Memo Nos.");
+        AddIfMissing('COMMISSION-PLB', 'PLB Statement', 'PLB', false);
+        AddIfMissing('COMMISSION-MLB', 'MLB Statement', 'MLB', false);
+        AddIfMissing('COMMISSION-ANNUAL-PLB', 'Annual PLB Statement', 'ANNUAL-PLB', false);
+        AddIfMissing('COMMISSION-TARGET-INC', 'Target Incentive Statement', 'TARGET-INC', false);
+        AddIfMissing('COMMISSION-CASHBACK', 'Cashback Statement', 'CASHBACK', false);
+        AddIfMissing('COMMISSION-CMF-TFEE', 'CMF / TFEE Statement', 'CMF-TFEE', false);
+        AddIfMissing('COMMISSION-DEPOSIT-INC', 'Deposit Incentive Statement', 'DEPOSIT-INC', false);
         AddIfMissing('COST-REVISION', 'Cost Revision history', 'CR', false);
         AddIfMissing('AIRLINE-INVENTORY-DUE', 'Airline Inventory Payment Due', 'AIR-LIN-INV-DUE', false);
         AddIfMissing('INDIGO-RECON-SPLIT','IndiGo Reconciliation & Split','INDIGO-RECON-SPLIT', false);

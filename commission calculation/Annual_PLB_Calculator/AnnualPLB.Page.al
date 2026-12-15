@@ -20,13 +20,13 @@ page 50427 "Annual PLB"
             {
                 field("Serial No."; Rec."Serial No.")
                 {
-                    Caption = '#';
+                    Caption = 'Serial No.';
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Automatically generated Annual PLB serial number.';
                 }
 
-                field("Ref"; Rec."Ref")
+                field("PNR"; Rec."PNR")
                 {
                     ApplicationArea = All;
                     ToolTip = 'Specifies the reference.';
@@ -77,12 +77,13 @@ page 50427 "Annual PLB"
                     ToolTip = 'Specifies the commission percentage.';
                 }
 
-                field("Commission"; Rec."Commission")
+                field("Commission Amount"; Rec."Commission Amount")
                 {
                     ApplicationArea = All;
                     Editable = false;
                     ToolTip = 'Specifies the calculated commission amount.';
                 }
+
 
                 field("GST"; Rec."GST")
                 {

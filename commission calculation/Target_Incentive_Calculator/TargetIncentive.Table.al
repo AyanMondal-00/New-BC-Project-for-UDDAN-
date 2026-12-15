@@ -13,9 +13,9 @@ table 50428 "Target Incentive"
             Editable = false;
         }
 
-        field(2; "Ref"; Text[50])
+        field(2; "PNR"; Text[50])
         {
-            Caption = 'Ref';
+            Caption = 'PNR';
             DataClassification = CustomerContent;
         }
 
@@ -63,9 +63,9 @@ table 50428 "Target Incentive"
             DataClassification = CustomerContent;
         }
 
-        field(10; "Commission"; Decimal)
+        field(10; "Commission Amount"; Decimal)
         {
-            Caption = 'Commission';
+            Caption = 'Commission Amount';
             DecimalPlaces = 2 : 2;
             DataClassification = CustomerContent;
         }
@@ -149,14 +149,6 @@ table 50428 "Target Incentive"
         {
             Clustered = true;
         }
-
-        key(AirlineKey; "Airline")
-        {
-        }
-
-        key(StatusKey; "Status")
-        {
-        }
     }
 
     trigger OnInsert()
@@ -182,18 +174,15 @@ table 50428 "Target Incentive"
 
     local procedure GenerateSerialNo()
     var
-        TargetRec: Record "Target Incentive";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+        ExistingStatement: Record "Target Incentive";
+        NextSerialNo: Code[20];
     begin
-        TargetRec.LockTable();
-        TargetRec.SetCurrentKey("Serial No.");
-        TargetRec.SetFilter("Serial No.", 'TI*');
-
-        if TargetRec.FindLast() then begin
-            "Serial No." := IncStr(TargetRec."Serial No.");
-
-            if "Serial No." = '' then
-                Error('Unable to generate the next Target Incentive Serial No.');
-        end else
-            "Serial No." := 'TI000001';
+        NextSerialNo := AIRIQSeries.GetNextNo('COMMISSION-TARGET-INC');
+        if NextSerialNo = '' then
+            Error('No. Series returned a blank serial number for Target Incentive Statement.');
+        if ExistingStatement.Get(NextSerialNo) then
+            Error('Target Incentive Statement Serial No. %1 already exists. Check the Active No. Series for COMMISSION-TARGET-INC.', NextSerialNo);
+        "Serial No." := NextSerialNo;
     end;
 }

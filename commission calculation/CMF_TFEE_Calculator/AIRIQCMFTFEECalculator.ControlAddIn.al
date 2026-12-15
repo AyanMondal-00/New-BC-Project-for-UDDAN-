@@ -15,4 +15,6 @@ controladdin "AIRIQ CMF TFEE AddIn"
     // Reserved for the next phase: request BC posted document totals.
     event PostedDataRequested(FilterJson: Text);
     procedure SetPostedData(DataJson: Text);
+    event StatementSaveRequested(StatementJson: Text);
+    procedure StatementSaved(SerialNo: Text);
 }

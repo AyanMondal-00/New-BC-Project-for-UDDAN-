@@ -130,15 +130,8 @@ table 50430 "Cash Back"
         {
             Clustered = true;
         }
-
-        key(PNRKey; "PNR")
-        {
-        }
-
-        key(AirlineKey; "Airline")
-        {
-        }
     }
+
 
     trigger OnInsert()
     begin
@@ -158,23 +151,15 @@ table 50430 "Cash Back"
 
     local procedure GenerateSerialNo()
     var
-        CashbackRecord: Record "Cash Back";
-        LastSerialNo: Code[20];
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+        ExistingStatement: Record "Cash Back";
+        NextSerialNo: Code[20];
     begin
-        CashbackRecord.LockTable();
-
-        CashbackRecord.SetCurrentKey("Serial No.");
-        CashbackRecord.SetFilter("Serial No.", 'CASHBACK*');
-
-        if CashbackRecord.FindLast() then begin
-            LastSerialNo := CashbackRecord."Serial No.";
-            "Serial No." := IncStr(LastSerialNo);
-
-            if "Serial No." = '' then
-                Error(
-                    'Unable to generate the next Cashback Serial No. after %1.',
-                    LastSerialNo);
-        end else
-            "Serial No." := 'CASHBACK000001';
+        NextSerialNo := AIRIQSeries.GetNextNo('COMMISSION-CASHBACK');
+        if NextSerialNo = '' then
+            Error('No. Series returned a blank serial number for Cashback Statement.');
+        if ExistingStatement.Get(NextSerialNo) then
+            Error('Cashback Statement Serial No. %1 already exists. Check the Active No. Series for COMMISSION-CASHBACK.', NextSerialNo);
+        "Serial No." := NextSerialNo;
     end;
 }

@@ -10,14 +10,14 @@ table 50426 "Annual PLB"
     {
         field(1; "Serial No."; Code[20])
         {
-            Caption = '#';
+            Caption = 'Serial No.';
             DataClassification = SystemMetadata;
             Editable = false;
         }
 
-        field(2; "Ref"; Text[50])
+        field(2; "PNR"; Text[50])
         {
-            Caption = 'Ref';
+            Caption = 'PNR';
             DataClassification = CustomerContent;
         }
 
@@ -60,14 +60,14 @@ table 50426 "Annual PLB"
 
         field(9; "Commission %"; Decimal)
         {
-            Caption = '%';
+            Caption = 'Commission %';
             DecimalPlaces = 0 : 4;
             DataClassification = CustomerContent;
         }
 
-        field(10; "Commission"; Decimal)
+        field(10; "Commission Amount"; Decimal)
         {
-            Caption = 'Commission';
+            Caption = 'Commission Amount';
             DecimalPlaces = 2 : 2;
             DataClassification = CustomerContent;
         }
@@ -131,14 +131,6 @@ table 50426 "Annual PLB"
         {
             Clustered = true;
         }
-
-        key(RefKey; "Ref")
-        {
-        }
-
-        key(AirlineKey; "Airline")
-        {
-        }
     }
 
     trigger OnInsert()
@@ -159,23 +151,15 @@ table 50426 "Annual PLB"
 
     local procedure GenerateSerialNo()
     var
-        AnnualPLBRecord: Record "Annual PLB";
-        LastSerialNo: Code[20];
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+        ExistingStatement: Record "Annual PLB";
+        NextSerialNo: Code[20];
     begin
-        AnnualPLBRecord.LockTable();
-
-        AnnualPLBRecord.SetCurrentKey("Serial No.");
-        AnnualPLBRecord.SetFilter("Serial No.", 'ANNUALPLB*');
-
-        if AnnualPLBRecord.FindLast() then begin
-            LastSerialNo := AnnualPLBRecord."Serial No.";
-            "Serial No." := IncStr(LastSerialNo);
-
-            if "Serial No." = '' then
-                Error(
-                    'Unable to generate the next Annual PLB Serial No. after %1.',
-                    LastSerialNo);
-        end else
-            "Serial No." := 'ANNUALPLB000001';
+        NextSerialNo := AIRIQSeries.GetNextNo('COMMISSION-ANNUAL-PLB');
+        if NextSerialNo = '' then
+            Error('No. Series returned a blank serial number for Annual PLB Statement.');
+        if ExistingStatement.Get(NextSerialNo) then
+            Error('Annual PLB Statement Serial No. %1 already exists. Check the Active No. Series for COMMISSION-ANNUAL-PLB.', NextSerialNo);
+        "Serial No." := NextSerialNo;
     end;
 }

@@ -17,6 +17,15 @@ page 50692 "AIRIQ Deposit Calculator"
                 begin
                     CurrPage.Calculator.SetVendorData(Mapper.FetchVendor(VendorNo));
                 end;
+                trigger StatementSaveRequested(StatementJson: Text)
+                var
+                    Mapper: Codeunit "AIRIQ Deposit Vendor Mapping";
+                    SerialNo: Text;
+                begin
+                    SerialNo := Mapper.SaveStatement(StatementJson);
+                    CurrPage.Calculator.StatementSaved(SerialNo);
+                end;
+
             }
         }
     }

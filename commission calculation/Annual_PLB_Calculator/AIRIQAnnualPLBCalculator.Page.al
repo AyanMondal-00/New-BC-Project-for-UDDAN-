@@ -23,11 +23,19 @@ page 50660 "AIRIQ Annual PLB Calculator"
                     Mapper: Codeunit "AIRIQ AnnualPLB Posted Mapping";
                     ResponseJson: Text;
                 begin
-                    // Read-only test: no Annual PLB record insertion.
                     ResponseJson := Mapper.Fetch(FilterJson);
                     if AddInIsReady then
                         CurrPage.AnnualPLBCalculator.SetPostedData(ResponseJson);
                 end;
+                trigger StatementSaveRequested(StatementJson: Text)
+                var
+                    Mapper: Codeunit "AIRIQ AnnualPLB Posted Mapping";
+                    SerialNo: Text;
+                begin
+                    SerialNo := Mapper.SaveStatement(StatementJson);
+                    CurrPage.AnnualPLBCalculator.StatementSaved(SerialNo);
+                end;
+
             }
         }
     }

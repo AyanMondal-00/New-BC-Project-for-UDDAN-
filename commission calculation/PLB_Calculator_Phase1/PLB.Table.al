@@ -130,14 +130,6 @@ table 50460 "PLB"
         {
             Clustered = true;
         }
-
-        key(PNRKey; "PNR")
-        {
-        }
-
-        key(AirlineKey; "Airline")
-        {
-        }
     }
 
     trigger OnInsert()
@@ -158,23 +150,15 @@ table 50460 "PLB"
 
     local procedure GenerateSerialNo()
     var
-        PLBRecord: Record "PLB";
-        LastSerialNo: Code[20];
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+        ExistingStatement: Record "PLB";
+        NextSerialNo: Code[20];
     begin
-        PLBRecord.LockTable();
-
-        PLBRecord.SetCurrentKey("Serial No.");
-        PLBRecord.SetFilter("Serial No.", 'PLB*');
-
-        if PLBRecord.FindLast() then begin
-            LastSerialNo := PLBRecord."Serial No.";
-            "Serial No." := IncStr(LastSerialNo);
-
-            if "Serial No." = '' then
-                Error(
-                    'Unable to generate the next PLB Serial No. after %1.',
-                    LastSerialNo);
-        end else
-            "Serial No." := 'PLB000001';
+        NextSerialNo := AIRIQSeries.GetNextNo('COMMISSION-PLB');
+        if NextSerialNo = '' then
+            Error('No. Series returned a blank serial number for PLB Statement.');
+        if ExistingStatement.Get(NextSerialNo) then
+            Error('PLB Statement Serial No. %1 already exists. Check the Active No. Series for COMMISSION-PLB.', NextSerialNo);
+        "Serial No." := NextSerialNo;
     end;
 }

@@ -131,13 +131,6 @@ table 50432 "CMF TFFE"
             Clustered = true;
         }
 
-        key(PNRKey; "PNR")
-        {
-        }
-
-        key(AirlineKey; "Airline")
-        {
-        }
     }
 
     trigger OnInsert()
@@ -158,23 +151,15 @@ table 50432 "CMF TFFE"
 
     local procedure GenerateSerialNo()
     var
-        CMFTFEERecord: Record "CMF TFFE";
-        LastSerialNo: Code[20];
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+        ExistingStatement: Record "CMF TFFE";
+        NextSerialNo: Code[20];
     begin
-        CMFTFEERecord.LockTable();
-
-        CMFTFEERecord.SetCurrentKey("Serial No.");
-        CMFTFEERecord.SetFilter("Serial No.", 'CMFTFEE*');
-
-        if CMFTFEERecord.FindLast() then begin
-            LastSerialNo := CMFTFEERecord."Serial No.";
-            "Serial No." := IncStr(LastSerialNo);
-
-            if "Serial No." = '' then
-                Error(
-                    'Unable to generate the next CMF / TFEE Serial No. after %1.',
-                    LastSerialNo);
-        end else
-            "Serial No." := 'CMFTFEE000001';
+        NextSerialNo := AIRIQSeries.GetNextNo('COMMISSION-CMF-TFEE');
+        if NextSerialNo = '' then
+            Error('No. Series returned a blank serial number for CMF / TFEE Statement.');
+        if ExistingStatement.Get(NextSerialNo) then
+            Error('CMF / TFEE Statement Serial No. %1 already exists. Check the Active No. Series for COMMISSION-CMF-TFEE.', NextSerialNo);
+        "Serial No." := NextSerialNo;
     end;
 }

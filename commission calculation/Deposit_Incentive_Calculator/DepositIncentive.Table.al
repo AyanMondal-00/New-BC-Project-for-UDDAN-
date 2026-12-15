@@ -114,22 +114,26 @@ table 50690 "Deposit Incentive"
         key(PK; "Serial No.") { Clustered = true; }
     }
     trigger OnInsert()
-    var
-        DepositRec: Record "Deposit Incentive";
     begin
-        if "Serial No." = '' then begin
-            DepositRec.LockTable();
-            DepositRec.SetRange("Serial No.");
-            DepositRec.SetFilter("Serial No.", 'DI*');
-            if DepositRec.FindLast() then
-                "Serial No." := IncStr(DepositRec."Serial No.")
-            else
-                "Serial No." := 'DI000001';
-            if "Serial No." = '' then
-                Error('Unable to generate Deposit Incentive serial number.');
-        end;
+        if "Serial No." = '' then
+            GenerateSerialNo();
         UpdateStatus();
     end;
+
+    local procedure GenerateSerialNo()
+    var
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+        ExistingStatement: Record "Deposit Incentive";
+        NextSerialNo: Code[20];
+    begin
+        NextSerialNo := AIRIQSeries.GetNextNo('COMMISSION-DEPOSIT-INC');
+        if NextSerialNo = '' then
+            Error('No. Series returned a blank serial number for Deposit Incentive Statement.');
+        if ExistingStatement.Get(NextSerialNo) then
+            Error('Deposit Incentive Statement Serial No. %1 already exists. Check the Active No. Series for COMMISSION-DEPOSIT-INC.', NextSerialNo);
+        "Serial No." := NextSerialNo;
+    end;
+
     trigger OnModify()
     begin
         UpdateStatus();
