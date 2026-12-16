@@ -133,6 +133,7 @@
 
         Line."Sample Base Fare" := Purchase."Base Fare";
         Line."Sample Other Charges" := Purchase."Other Charges";
+        Line."Sample Rate" := Purchase.Rate;
         Line.Modify(true);
 
         // SAME transaction as the invoice line and staging flag update.
@@ -475,6 +476,8 @@
 
         PurchLine."Sample Other Charges" :=
             ProcessRec."Other Charges";
+
+        PurchLine."Sample Rate" := ProcessRec.Rate;
 
         PurchLine.Insert(true);
 

@@ -56,5 +56,11 @@ tableextension 50340 "Posted Purch Inv Subform Ext" extends "Purch. Inv. Line"
             Caption = 'Other Charges';
             DataClassification = CustomerContent;
         }
+
+        field(50334; "Sample Rate"; Decimal)
+        {
+            Caption = 'Rate';
+            DataClassification = CustomerContent;
+        }
     }
 }

@@ -41,6 +41,12 @@ pageextension 50343 "Posted Purch Inv Lines Lst Ext" extends "Posted Purchase In
             {
                 ApplicationArea = All;
             }
+            field("Sample Rate"; Rec."Sample Rate")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                ToolTip = 'Specifies the rate copied from the normal purchase.';
+            }
         }
     }
 }

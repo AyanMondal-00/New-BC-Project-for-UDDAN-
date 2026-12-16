@@ -41,5 +41,8 @@ codeunit 50341 "Posted Purch Inv Line Mgt"
 
         PurchInvLine."Sample Other Charges" :=
             PurchaseLine."Sample Other Charges";
+
+        PurchInvLine."Sample Rate" :=
+            PurchaseLine."Sample Rate";
     end;
 }

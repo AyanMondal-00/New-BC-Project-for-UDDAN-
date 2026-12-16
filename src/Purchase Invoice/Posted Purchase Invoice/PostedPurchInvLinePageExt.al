@@ -58,6 +58,13 @@ pageextension 50342 "Posted Purch Inv Subform Ext" extends "Posted Purch. Invoic
                 ApplicationArea = All;
                 ToolTip = 'Specifies the sample other charges.';
             }
+
+            field("Sample Rate"; Rec."Sample Rate")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                ToolTip = 'Specifies the rate copied from the normal purchase.';
+            }
         }
     }
 }

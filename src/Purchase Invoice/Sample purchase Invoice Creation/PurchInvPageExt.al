@@ -49,6 +49,13 @@ pageextension 50335 "Purch Inv Subform Ext" extends "Purch. Invoice Subform"
                 ApplicationArea = All;
             }
 
+            field("Sample Rate"; Rec."Sample Rate")
+            {
+                ApplicationArea = All;
+                Editable = false;
+                ToolTip = 'Specifies the rate copied from the normal purchase.';
+            }
+
 
         }
     }

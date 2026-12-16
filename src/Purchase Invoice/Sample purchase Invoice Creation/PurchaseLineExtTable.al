@@ -54,5 +54,11 @@ tableextension 50323 "Purchase Line Ext" extends "Purchase Line"
             DataClassification = CustomerContent;
         }
 
+        field(50334; "Sample Rate"; Decimal)
+        {
+            Caption = 'Rate';
+            DataClassification = CustomerContent;
+        }
+
     }
 }

@@ -24,11 +24,9 @@ codeunit 50322 "Sample Purchase Item Mngt"
                 end else begin
                     Clear(Item);
 
-                    Item.SetRange(
-                        Description,
-                        ProcessRec.PNR);
-
-                    if Item.FindFirst() then begin
+                    // Check existing Item directly using
+                    // Item No. (Primary Key) = PNR.
+                    if Item.Get(ProcessRec.PNR) then begin
 
                         if not ProcessRec."Item Created" then begin
                             ProcessRec."Item Created" := true;

@@ -14,8 +14,11 @@ page 50740 "AIRIQ PLB Calculator"
                 ApplicationArea = All;
 
                 trigger AddInReady()
+                var
+                    Mapper: Codeunit "AIRIQ PLB Posted Mapping";
                 begin
                     AddInIsReady := true;
+                    CurrPage.PLBCalculator.SetLookupData(Mapper.GetLookupData());
                 end;
 
                 trigger PostedDataRequested(FilterJson: Text)
@@ -30,12 +33,23 @@ page 50740 "AIRIQ PLB Calculator"
                 trigger StatementSaveRequested(StatementJson: Text)
                 var
                     Mapper: Codeunit "AIRIQ PLB Posted Mapping";
-                    SerialNo: Text;
+                    ResponseJson: Text;
                 begin
-                    SerialNo := Mapper.SaveStatement(StatementJson);
-                    CurrPage.PLBCalculator.StatementSaved(SerialNo);
+                    ResponseJson := Mapper.SaveStatements(StatementJson);
+                    CurrPage.PLBCalculator.StatementsSaved(ResponseJson);
                 end;
 
+                trigger StatementDeleteRequested(SerialNo: Text; StatementId: Text)
+                var
+                    Mapper: Codeunit "AIRIQ PLB Posted Mapping";
+                    RecordId: Guid;
+                    Deleted: Boolean;
+                begin
+                    if (StrLen(SerialNo) > 20) or not Evaluate(RecordId, StatementId) then
+                        Error('Invalid PLB statement identity.');
+                    Deleted := Mapper.DeleteStatement(CopyStr(SerialNo, 1, 20), RecordId);
+                    CurrPage.PLBCalculator.StatementDeleted(StatementId, Deleted);
+                end;
             }
         }
     }

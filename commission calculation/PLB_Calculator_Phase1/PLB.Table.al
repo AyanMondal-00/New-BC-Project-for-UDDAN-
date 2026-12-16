@@ -122,6 +122,20 @@ table 50460 "PLB"
             DataClassification = CustomerContent;
             Editable = false;
         }
+        field(18; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            DataClassification = CustomerContent;
+            TableRelation = Vendor."No.";
+            Editable = false;
+        }
+        field(19; "Vendor Posting Group"; Code[20])
+        {
+            Caption = 'Vendor Posting Group';
+            DataClassification = CustomerContent;
+            TableRelation = "Vendor Posting Group".Code;
+            Editable = false;
+        }
     }
 
     keys
@@ -129,6 +143,14 @@ table 50460 "PLB"
         key(PK; "Serial No.")
         {
             Clustered = true;
+        }
+
+        key(PNRKey; "PNR")
+        {
+        }
+
+        key(AirlineKey; "Airline")
+        {
         }
     }
 
@@ -150,15 +172,23 @@ table 50460 "PLB"
 
     local procedure GenerateSerialNo()
     var
-        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
-        ExistingStatement: Record "PLB";
-        NextSerialNo: Code[20];
+        PLBRecord: Record "PLB";
+        LastSerialNo: Code[20];
     begin
-        NextSerialNo := AIRIQSeries.GetNextNo('COMMISSION-PLB');
-        if NextSerialNo = '' then
-            Error('No. Series returned a blank serial number for PLB Statement.');
-        if ExistingStatement.Get(NextSerialNo) then
-            Error('PLB Statement Serial No. %1 already exists. Check the Active No. Series for COMMISSION-PLB.', NextSerialNo);
-        "Serial No." := NextSerialNo;
+        PLBRecord.LockTable();
+
+        PLBRecord.SetCurrentKey("Serial No.");
+        PLBRecord.SetFilter("Serial No.", 'PLB*');
+
+        if PLBRecord.FindLast() then begin
+            LastSerialNo := PLBRecord."Serial No.";
+            "Serial No." := IncStr(LastSerialNo);
+
+            if "Serial No." = '' then
+                Error(
+                    'Unable to generate the next PLB Serial No. after %1.',
+                    LastSerialNo);
+        end else
+            "Serial No." := 'PLB000001';
     end;
 }
