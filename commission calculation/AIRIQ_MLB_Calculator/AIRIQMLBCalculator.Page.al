@@ -14,8 +14,11 @@ page 50640 "AIRIQ MLB Calculator"
                 ApplicationArea = All;
 
                 trigger AddInReady()
+                var
+                    Mapper: Codeunit "AIRIQ MLB Posted Mapping";
                 begin
                     AddInIsReady := true;
+                    CurrPage.MLBCalculator.SetLookupData(Mapper.GetLookupData());
                 end;
 
                 trigger PostedDataRequested(FilterJson: Text)
@@ -30,12 +33,23 @@ page 50640 "AIRIQ MLB Calculator"
                 trigger StatementSaveRequested(StatementJson: Text)
                 var
                     Mapper: Codeunit "AIRIQ MLB Posted Mapping";
-                    SerialNo: Text;
+                    ResponseJson: Text;
                 begin
-                    SerialNo := Mapper.SaveStatement(StatementJson);
-                    CurrPage.MLBCalculator.StatementSaved(SerialNo);
+                    ResponseJson := Mapper.SaveStatements(StatementJson);
+                    CurrPage.MLBCalculator.StatementsSaved(ResponseJson);
                 end;
 
+                trigger StatementDeleteRequested(SerialNo: Text; StatementId: Text)
+                var
+                    Mapper: Codeunit "AIRIQ MLB Posted Mapping";
+                    RecordId: Guid;
+                    Deleted: Boolean;
+                begin
+                    if (StrLen(SerialNo) > 20) or not Evaluate(RecordId, StatementId) then
+                        Error('Invalid MLB statement identity.');
+                    Deleted := Mapper.DeleteStatement(CopyStr(SerialNo, 1, 20), RecordId);
+                    CurrPage.MLBCalculator.StatementDeleted(StatementId, Deleted);
+                end;
             }
         }
     }

@@ -141,6 +141,19 @@ table 50428 "Target Incentive"
             DataClassification = CustomerContent;
             Editable = false;
         }
+        field(21; "Vendor No."; Code[20])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = Vendor."No.";
+            Editable = false;
+        }
+        field(22; "Vendor Posting Group"; Code[20])
+        {
+            DataClassification = CustomerContent;
+            TableRelation = "Vendor Posting Group".Code;
+            Editable = false;
+        }
+
     }
 
     keys

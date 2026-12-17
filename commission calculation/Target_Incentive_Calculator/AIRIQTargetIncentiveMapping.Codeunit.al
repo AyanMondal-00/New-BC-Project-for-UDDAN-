@@ -1,15 +1,110 @@
 codeunit 50681 "AIRIQ Target Incentive Mapping"
 {
+    procedure GetLookupData(): Text
+    var
+        V: Record Vendor;
+        G: Record "Vendor Posting Group";
+        St: Record State;
+        Vendors: JsonArray;
+        Groups: JsonArray;
+        Entry: JsonObject;
+        Result: JsonObject;
+        StateName: Text;
+        GroupError: Text;
+        Output: Text;
+    begin
+        if V.FindSet() then
+            repeat
+                Clear(Entry);
+                Clear(StateName);
+                if V."State Code" <> '' then
+                    if St.Get(V."State Code") then
+                        StateName := St.Description;
+                Entry.Add('no', V."No.");
+                Entry.Add('name', V.Name);
+                Entry.Add('searchName', V."Search Name");
+                Entry.Add('state', StateName);
+                Vendors.Add(Entry);
+            until V.Next() = 0;
+        if G.FindSet() then
+            repeat
+                Clear(Entry);
+                Entry.Add('code', G.Code);
+                Entry.Add('description', G.Description);
+                GroupError := CheckGroup(G.Code);
+                Entry.Add('rateError', GroupError);
+                Entry.Add('state', GetGroupState(G.Code));
+                Groups.Add(Entry);
+            until G.Next() = 0;
+        Result.Add('vendors', Vendors);
+        Result.Add('groups', Groups);
+        Result.WriteTo(Output);
+        exit(Output);
+    end;
+
+    local procedure GetGroupState(GroupCode: Code[20]): Text
+    var
+        V: Record Vendor;
+        St: Record State;
+        CommonState: Code[20];
+    begin
+        V.SetRange("Vendor Posting Group", GroupCode);
+        if not V.FindSet() then
+            exit('');
+        CommonState := V."State Code";
+        if CommonState = '' then
+            exit('');
+        repeat
+            if V."State Code" <> CommonState then
+                exit('');
+        until V.Next() = 0;
+        if St.Get(CommonState) then
+            exit(St.Description);
+        exit('');
+    end;
+
+    local procedure CheckGroup(GroupCode: Code[20]): Text
+    var
+        V: Record Vendor;
+    begin
+        V.SetRange("Vendor Posting Group", GroupCode);
+        if V.IsEmpty() then
+            exit(StrSubstNo('No vendors are assigned to Vendor Posting Group %1.', GroupCode));
+        exit('');
+    end;
+
+    local procedure SetVendorScope(var V: Record Vendor; VendorNo: Code[20]; GroupCode: Code[20])
+    var
+        G: Record "Vendor Posting Group";
+    begin
+        if (VendorNo = '') = (GroupCode = '') then
+            Error('Select exactly one Airline Name or Vendor Posting Group.');
+        V.Reset();
+        if VendorNo <> '' then begin
+            if not V.Get(VendorNo) then
+                Error('Vendor %1 does not exist.', VendorNo);
+            V.SetRange("No.", VendorNo);
+        end else begin
+            if not G.Get(GroupCode) then
+                Error('Vendor Posting Group %1 does not exist.', GroupCode);
+            V.SetRange("Vendor Posting Group", GroupCode);
+            if V.IsEmpty() then
+                Error('No vendors are assigned to Vendor Posting Group %1.', GroupCode);
+        end;
+    end;
+
     procedure Fetch(FilterJson: Text): Text
     var
         Request: JsonObject;
         Response: JsonObject;
         VendorRec: Record Vendor;
         PurchInvLine: Record "Purch. Inv. Line";
-        PurchInvHdr: Record "Purch. Inv. Header";
         PurchCrLine: Record "Purch. Cr. Memo Line";
         PurchCrHdr: Record "Purch. Cr. Memo Hdr.";
         VendorNo: Code[20];
+        GroupCode: Code[20];
+        PNR: Text[10];
+        VendorCount: Integer;
         Basis: Text;
         TransType: Text;
         FromBooking: Date;
@@ -29,12 +124,10 @@ codeunit 50681 "AIRIQ Target Incentive Mapping"
         if not Request.ReadFrom(FilterJson) then
             Error('Invalid Target Incentive filter JSON.');
 
-        // Target Incentive is vendor/date driven; PNR is deliberately not used.
         VendorNo := CopyStr(GetText(Request, 'vendorNo'), 1, MaxStrLen(VendorNo));
-        if VendorNo = '' then
-            Error('Enter Vendor No. before fetching posted purchasing data.');
-        if not VendorRec.Get(VendorNo) then
-            Error('Vendor No. %1 does not exist.', VendorNo);
+        GroupCode := CopyStr(GetText(Request, 'postingGroup'), 1, MaxStrLen(GroupCode));
+        PNR := CopyStr(GetText(Request, 'pnr'), 1, MaxStrLen(PNR));
+        SetVendorScope(VendorRec, VendorNo, GroupCode);
 
         Basis := GetText(Request, 'basis');
         TransType := GetText(Request, 'ttype');
@@ -55,60 +148,66 @@ codeunit 50681 "AIRIQ Target Incentive Mapping"
             CheckRequiredDateRange(FromFlown, ToFlown, 'Flown');
         end;
 
-        if TransType in ['purchase', 'both'] then begin
-            PurchInvLine.Reset();
-            PurchInvLine.SetRange(Type, PurchInvLine.Type::Item);
-            if PurchInvLine.FindSet() then
-                repeat
-                    if PurchInvHdr.Get(PurchInvLine."Document No.") then
-                        if PurchInvHdr."Buy-from Vendor No." = VendorRec."No." then
+        if VendorRec.FindSet() then
+            repeat
+                VendorCount += 1;
+                if TransType in ['purchase', 'both'] then begin
+                    PurchInvLine.Reset();
+                    PurchInvLine.SetRange("Buy-from Vendor No.", VendorRec."No.");
+                    PurchInvLine.SetRange(Type, PurchInvLine.Type::Item);
+                    if PNR <> '' then
+                        PurchInvLine.SetRange("No.", PNR);
+                    if PurchInvLine.FindSet() then
+                        repeat
                             if MatchesDates(Basis, PurchInvLine."Sample Purchase Date", PurchInvLine."Sample Travel Date", FromBooking, ToBooking, FromFlown, ToFlown) then begin
-                                // Sample Purchase creates per-passenger amounts, with Quantity = Pax.
                                 Qty := Abs(PurchInvLine.Quantity);
                                 PurchaseBase += PurchInvLine."Sample Base Fare" * Qty;
                                 PurchaseOthers += PurchInvLine."Sample Other Charges" * Qty;
                                 PurchaseCount += 1;
                             end;
-                until PurchInvLine.Next() = 0;
-        end;
-
-        if TransType in ['return', 'both'] then begin
-            PurchCrLine.Reset();
-            PurchCrLine.SetRange(Type, PurchCrLine.Type::Item);
-            if PurchCrLine.FindSet() then
-                repeat
-                    if PurchCrHdr.Get(PurchCrLine."Document No.") then
-                        if PurchCrHdr."Buy-from Vendor No." = VendorRec."No." then
-                            if MatchesDates(Basis, PurchCrHdr."AIRIQ Purchase Date", PurchCrLine."Sample Travel Date", FromBooking, ToBooking, FromFlown, ToFlown) then begin
-                                // Return source provides a separate pax field; preserve that convention.
-                                Qty := Abs(PurchCrLine."AIRIQ Pax");
-                                ReturnBase += PurchCrLine."Sample Base Fare" * Qty;
-                                ReturnOthers += PurchCrLine."Sample Other Charges" * Qty;
-                                ReturnCount += 1;
-                            end;
-                until PurchCrLine.Next() = 0;
-        end;
+                        until PurchInvLine.Next() = 0;
+                end;
+                if TransType in ['return', 'both'] then begin
+                    PurchCrLine.Reset();
+                    PurchCrLine.SetRange("Buy-from Vendor No.", VendorRec."No.");
+                    PurchCrLine.SetRange(Type, PurchCrLine.Type::Item);
+                    if PNR <> '' then
+                        PurchCrLine.SetRange("AIRIQ PNR", PNR);
+                    if PurchCrLine.FindSet() then
+                        repeat
+                            if PurchCrHdr.Get(PurchCrLine."Document No.") then
+                                if MatchesDates(Basis, PurchCrHdr."AIRIQ Purchase Date", PurchCrLine."Sample Travel Date", FromBooking, ToBooking, FromFlown, ToFlown) then begin
+                                    Qty := Abs(PurchCrLine."AIRIQ Pax");
+                                    ReturnBase += PurchCrLine."Sample Base Fare" * Qty;
+                                    ReturnOthers += PurchCrLine."Sample Other Charges" * Qty;
+                                    ReturnCount += 1;
+                                end;
+                        until PurchCrLine.Next() = 0;
+                end;
+            until VendorRec.Next() = 0;
 
         Response.Add('requestId', GetText(Request, 'requestId'));
         Response.Add('ok', true);
-        Response.Add('vendorNo', VendorRec."No.");
-        Response.Add('airline', VendorRec.Name);
-        // Fetch Airline State Name from Vendor State Code
-        Clear(AirlineStateName);
-        StateRec.Reset();
-
-        if VendorRec."State Code" <> '' then
-            if StateRec.Get(VendorRec."State Code") then
-                AirlineStateName := StateRec.Description;
-
-        Response.Add('airlineState', AirlineStateName);
+        Response.Add('vendorNo', VendorNo);
+        Response.Add('postingGroup', GroupCode);
+        if VendorNo <> '' then begin
+            VendorRec.Get(VendorNo);
+            Response.Add('airline', VendorRec.Name);
+            if VendorRec."State Code" <> '' then
+                if StateRec.Get(VendorRec."State Code") then
+                    AirlineStateName := StateRec.Description;
+            Response.Add('airlineState', AirlineStateName);
+        end else begin
+            Response.Add('airlineState', GetGroupState(GroupCode));
+        end;
+        Response.Add('vendorCount', VendorCount);
         Response.Add('pbase', Round(PurchaseBase, 0.01));
         Response.Add('pyq', Round(PurchaseOthers, 0.01));
         Response.Add('rbase', Round(ReturnBase, 0.01));
         Response.Add('ryq', Round(ReturnOthers, 0.01));
         Response.Add('purchaseLines', PurchaseCount);
         Response.Add('returnLines', ReturnCount);
-        Response.Add('message', StrSubstNo('Vendor %1: matching posted purchase lines %2, credit memo lines %3. Amounts summed across all matching PNRs (Pax/Quantity applied).', VendorNo, PurchaseCount, ReturnCount));
+        Response.Add('message', StrSubstNo('Scope: %1. Vendors: %2; matching purchase lines: %3; credit memo lines: %4 (Pax/Quantity applied).', VendorNo + GroupCode, VendorCount, PurchaseCount, ReturnCount));
         Response.WriteTo(FilterJson);
         exit(FilterJson);
     end;
@@ -171,18 +270,70 @@ codeunit 50681 "AIRIQ Target Incentive Mapping"
         exit(true);
     end;
 
+    // All previews are inserted in one AL transaction. Any error rolls back the batch.
+    [CommitBehavior(CommitBehavior::Error)]
+    procedure SaveStatements(StatementsJson: Text): Text
+    var
+        Statements: JsonArray;
+        Results: JsonArray;
+        Entry: JsonToken;
+        Data: JsonObject;
+        Result: JsonObject;
+        EntryJson: Text;
+        ResponseJson: Text;
+        PreviewId: Text;
+        SerialNo: Text;
+        StatementId: Guid;
+        SeenPreviewIds: List of [Text];
+    begin
+        if not Statements.ReadFrom(StatementsJson) then
+            Error('Invalid Target Incentive statement batch JSON.');
+        if Statements.Count() = 0 then
+            Error('No unsaved Target Incentive statements to save.');
+        foreach Entry in Statements do begin
+            if not Entry.IsObject() then
+                Error('Invalid Target Incentive statement in batch.');
+            Data := Entry.AsObject();
+            PreviewId := GetText(Data, 'previewId');
+            if (PreviewId = '') or SeenPreviewIds.Contains(PreviewId) then
+                Error('Missing or duplicate Target Incentive preview identity.');
+            SeenPreviewIds.Add(PreviewId);
+            Clear(EntryJson);
+            Entry.WriteTo(EntryJson);
+            Clear(StatementId);
+            SerialNo := SaveStatement(EntryJson, StatementId);
+            Clear(Result);
+            Result.Add('previewId', PreviewId);
+            Result.Add('serialNo', SerialNo);
+            Result.Add('statementId', Format(StatementId));
+            Results.Add(Result);
+        end;
+        Results.WriteTo(ResponseJson);
+        exit(ResponseJson);
+    end;
+
     // Save the calculated statement snapshot to the existing BC table.
-    procedure SaveStatement(StatementJson: Text): Text
+    procedure SaveStatement(StatementJson: Text; var StatementId: Guid): Text
     var
         Data: JsonObject;
         Statement: Record "Target Incentive";
+        VendorRec: Record Vendor;
     begin
         if not Data.ReadFrom(StatementJson) then
             Error('Invalid statement JSON.');
         Statement.Init();
         Statement."PNR" := StatementText(Data, 'ref', MaxStrLen(Statement."PNR"));
-        Statement."Airline" := StatementText(Data, 'airline', MaxStrLen(Statement."Airline"));
-        Statement."Airline IDs" := StatementText(Data, 'ids', MaxStrLen(Statement."Airline IDs"));
+        Statement."Vendor No." := StatementText(Data, 'vendorNo', MaxStrLen(Statement."Vendor No."));
+        Statement."Vendor Posting Group" := StatementText(Data, 'postingGroup', MaxStrLen(Statement."Vendor Posting Group"));
+        SetVendorScope(VendorRec, Statement."Vendor No.", Statement."Vendor Posting Group");
+        if Statement."Vendor No." <> '' then begin
+            VendorRec.Get(Statement."Vendor No.");
+            Statement."Airline" := CopyStr(VendorRec.Name, 1, MaxStrLen(Statement."Airline"));
+            Statement."Airline IDs" := Statement."Vendor No.";
+        end else begin
+            Statement."Airline" := Statement."Vendor Posting Group";
+            Statement."Airline IDs" := Statement."Vendor Posting Group";
+        end;
         Statement."Type" := StatementText(Data, 'type', MaxStrLen(Statement."Type"));
         Statement."Basis" := StatementText(Data, 'basis', MaxStrLen(Statement."Basis"));
         Statement."Period" := StatementText(Data, 'period', MaxStrLen(Statement."Period"));
@@ -191,20 +342,37 @@ codeunit 50681 "AIRIQ Target Incentive Mapping"
         Statement."Commission Amount" := StatementDecimal(Data, 'comm');
         Statement."GST Percent" := StatementDecimal(Data, 'gstPct');
         Statement."GST Type" := StatementText(Data, 'gstType', MaxStrLen(Statement."GST Type"));
+        Statement."TDS Percent" := StatementDecimal(Data, 'tdsPct');
         Statement."GST" := StatementDecimal(Data, 'gst');
         Statement."Invoice Amount" := StatementDecimal(Data, 'invoice');
-        Statement."TDS Percent" := StatementDecimal(Data, 'tdsPct');
         Statement."TDS" := StatementDecimal(Data, 'tds');
         Statement."Net Receivable" := StatementDecimal(Data, 'net');
         Statement."Received On" := StatementDate(Data, 'recdate');
         Statement."Received In" := StatementText(Data, 'recin', MaxStrLen(Statement."Received In"));
-        Statement.TestField("Airline");
         if Statement."Invoice Amount" <> Round(Statement."Commission Amount" + Statement.GST, 0.01) then
             Error('Invoice amount does not match commission plus GST.');
         if Statement."Net Receivable" <> Round(Statement."Invoice Amount" - Statement.TDS, 0.01) then
             Error('Net receivable does not match invoice amount less TDS.');
         Statement.Insert(true);
+        StatementId := Statement.SystemId;
         exit(Statement."Serial No.");
+    end;
+
+    procedure DeleteStatement(SerialNo: Code[20]; StatementId: Guid): Boolean
+    var
+        Statement: Record "Target Incentive";
+    begin
+        if (SerialNo = '') or IsNullGuid(StatementId) then
+            Error('A valid saved Target Incentive statement is required.');
+        if not Confirm('Permanently delete Target Incentive statement %1? This cannot be undone.', false, SerialNo) then
+            exit(false);
+        Statement.LockTable();
+        if not Statement.Get(SerialNo) then
+            Error('Target Incentive statement %1 no longer exists.', SerialNo);
+        if Statement.SystemId <> StatementId then
+            Error('Target Incentive statement %1 has been replaced. Reopen the calculator.', SerialNo);
+        Statement.Delete(true);
+        exit(true);
     end;
 
     local procedure StatementText(Data: JsonObject; PropertyName: Text; MaxLength: Integer): Text

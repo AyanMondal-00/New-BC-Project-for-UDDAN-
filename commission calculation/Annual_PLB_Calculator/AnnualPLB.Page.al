@@ -38,6 +38,16 @@ page 50427 "Annual PLB"
                     ToolTip = 'Specifies the airline.';
                 }
 
+                field("Vendor No."; Rec."Vendor No.")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the individually selected vendor.';
+                }
+                field("Vendor Posting Group"; Rec."Vendor Posting Group")
+                {
+                    ApplicationArea = All;
+                    ToolTip = 'Specifies the selected vendor posting group.';
+                }
                 field("Airline ID's"; Rec."Airline ID's")
                 {
                     ApplicationArea = All;

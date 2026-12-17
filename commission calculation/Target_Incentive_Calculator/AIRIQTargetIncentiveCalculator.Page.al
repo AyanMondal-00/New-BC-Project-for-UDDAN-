@@ -9,13 +9,16 @@ page 50680 "AIRIQ Target Incentive Calc"
     {
         area(Content)
         {
-            usercontrol(TargetCalculator; "AIRIQ Target Incentive AddIn")
+            usercontrol(TargetIncentiveCalculator; "AIRIQ Target Incentive AddIn")
             {
                 ApplicationArea = All;
 
                 trigger AddInReady()
+                var
+                    Mapper: Codeunit "AIRIQ Target Incentive Mapping";
                 begin
                     AddInIsReady := true;
+                    CurrPage.TargetIncentiveCalculator.SetLookupData(Mapper.GetLookupData());
                 end;
 
                 trigger PostedDataRequested(FilterJson: Text)
@@ -25,17 +28,28 @@ page 50680 "AIRIQ Target Incentive Calc"
                 begin
                     ResponseJson := Mapper.Fetch(FilterJson);
                     if AddInIsReady then
-                        CurrPage.TargetCalculator.SetPostedData(ResponseJson);
+                        CurrPage.TargetIncentiveCalculator.SetPostedData(ResponseJson);
                 end;
                 trigger StatementSaveRequested(StatementJson: Text)
                 var
                     Mapper: Codeunit "AIRIQ Target Incentive Mapping";
-                    SerialNo: Text;
+                    ResponseJson: Text;
                 begin
-                    SerialNo := Mapper.SaveStatement(StatementJson);
-                    CurrPage.TargetCalculator.StatementSaved(SerialNo);
+                    ResponseJson := Mapper.SaveStatements(StatementJson);
+                    CurrPage.TargetIncentiveCalculator.StatementsSaved(ResponseJson);
                 end;
 
+                trigger StatementDeleteRequested(SerialNo: Text; StatementId: Text)
+                var
+                    Mapper: Codeunit "AIRIQ Target Incentive Mapping";
+                    RecordId: Guid;
+                    Deleted: Boolean;
+                begin
+                    if (StrLen(SerialNo) > 20) or not Evaluate(RecordId, StatementId) then
+                        Error('Invalid Target Incentive statement identity.');
+                    Deleted := Mapper.DeleteStatement(CopyStr(SerialNo, 1, 20), RecordId);
+                    CurrPage.TargetIncentiveCalculator.StatementDeleted(StatementId, Deleted);
+                end;
             }
         }
     }

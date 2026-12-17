@@ -11,10 +11,13 @@ controladdin "AIRIQ MLB Calculator AddIn"
     VerticalStretch = false;
 
     event AddInReady();
+    procedure SetLookupData(DataJson: Text);
 
     // Reserved for the next phase: request BC posted document totals.
     event PostedDataRequested(FilterJson: Text);
     procedure SetPostedData(DataJson: Text);
     event StatementSaveRequested(StatementJson: Text);
-    procedure StatementSaved(SerialNo: Text);
+    procedure StatementsSaved(ResponseJson: Text);
+    event StatementDeleteRequested(SerialNo: Text; StatementId: Text);
+    procedure StatementDeleted(StatementId: Text; Deleted: Boolean);
 }

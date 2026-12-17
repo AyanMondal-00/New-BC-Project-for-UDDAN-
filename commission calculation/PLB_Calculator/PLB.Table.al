@@ -170,25 +170,26 @@ table 50460 "PLB"
             "Status" := 'Pending';
     end;
 
-    local procedure GenerateSerialNo()
-    var
-        PLBRecord: Record "PLB";
-        LastSerialNo: Code[20];
-    begin
-        PLBRecord.LockTable();
 
-        PLBRecord.SetCurrentKey("Serial No.");
-        PLBRecord.SetFilter("Serial No.", 'PLB*');
+local procedure GenerateSerialNo()
+var
+    AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+    PLBRecord: Record "PLB";
+    NextSerialNo: Code[20];
+begin
+    NextSerialNo :=
+        AIRIQSeries.GetNextNo('COMMISSION-PLB');
 
-        if PLBRecord.FindLast() then begin
-            LastSerialNo := PLBRecord."Serial No.";
-            "Serial No." := IncStr(LastSerialNo);
+    if NextSerialNo = '' then
+        Error(
+            'Unable to generate Serial No. for PLB Statement.');
 
-            if "Serial No." = '' then
-                Error(
-                    'Unable to generate the next PLB Serial No. after %1.',
-                    LastSerialNo);
-        end else
-            "Serial No." := 'PLB000001';
-    end;
+    if PLBRecord.Get(NextSerialNo) then
+        Error(
+            'PLB Serial No. %1 already exists. Please check the AIRIQ No. Series Setup.',
+            NextSerialNo);
+
+    "Serial No." := NextSerialNo;
+end;
+
 }

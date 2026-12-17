@@ -123,6 +123,20 @@ table 50426 "Annual PLB"
             DataClassification = CustomerContent;
             Editable = false;
         }
+        field(18; "Vendor No."; Code[20])
+        {
+            Caption = 'Vendor No.';
+            DataClassification = CustomerContent;
+            TableRelation = Vendor."No.";
+            Editable = false;
+        }
+        field(19; "Vendor Posting Group"; Code[20])
+        {
+            Caption = 'Vendor Posting Group';
+            DataClassification = CustomerContent;
+            TableRelation = "Vendor Posting Group".Code;
+            Editable = false;
+        }
     }
 
     keys

@@ -37,6 +37,17 @@ page 50429 "Target Incentive"
                     Editable = false;
                 }
 
+                field("Vendor No."; Rec."Vendor No.")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+                field("Vendor Posting Group"; Rec."Vendor Posting Group")
+                {
+                    ApplicationArea = All;
+                    Editable = false;
+                }
+
                 field("Airline IDs"; Rec."Airline IDs")
                 {
                     ApplicationArea = All;

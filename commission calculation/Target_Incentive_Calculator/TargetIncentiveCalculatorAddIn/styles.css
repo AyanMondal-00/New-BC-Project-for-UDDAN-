@@ -86,4 +86,19 @@ html, body { margin: 0; padding: 0; }
 html, body { height: 100%; overflow: auto; }
 #controlAddIn { height: 100%; overflow-y: auto; overflow-x: hidden; }
 
+/* Searchable BC master-data lookup */
+.airiq-target .target-lookup{position:relative}
+.airiq-target .target-lookup-input{display:flex;align-items:stretch;gap:0}
+.airiq-target .target-lookup-input input{border-radius:10px 0 0 10px;flex:1;min-width:0}
+.airiq-target .target-lookup-input button{border:1px solid #d5dee7;border-left:0;border-radius:0 10px 10px 0;min-width:32px;padding:0 7px}
+.airiq-target .target-lookup-list{position:absolute;top:100%;left:0;min-width:100%;width:max-content;max-width:min(360px,80vw);max-height:250px;overflow:auto;z-index:100;background:#fff;border:1px solid #cddae5;border-radius:8px;box-shadow:0 8px 20px rgba(23,43,69,.18)}
+.airiq-target .target-lookup-option{display:flex;flex-direction:column;gap:2px;padding:8px 12px;cursor:pointer;border-bottom:1px solid #edf1f5;font-size:13px;overflow-wrap:anywhere}
+.airiq-target .target-lookup-option small{color:var(--muted);font-size:11px}
+.airiq-target .target-lookup-option:hover,.airiq-target .target-lookup-option[aria-selected="true"]{background:#e5f1f7}
+.airiq-target .target-lookup-empty{padding:10px;font-size:12px;color:var(--muted)}
+
+/* Unsaved calculation preview: excluded from saved statement totals. */
+.airiq-target .statement tr.target-draft td { background:#f1f7fb; }
+.airiq-target .statement tr.target-draft td:nth-child(16) { font-weight:700; color:#315574; }
+
 .airiq-target .target-slabs{margin:0 20px 20px}.airiq-target .target-slab-row{display:grid;grid-template-columns:1fr 1fr auto;gap:8px;align-items:end;margin-bottom:10px}.airiq-target .target-slab-row label{min-width:0}.airiq-target .target-slab-row button{padding:6px 8px}@media(max-width:700px){.airiq-target .target-slab-row{grid-template-columns:1fr 1fr}.airiq-target .target-slab-row button{grid-column:1/-1}}
