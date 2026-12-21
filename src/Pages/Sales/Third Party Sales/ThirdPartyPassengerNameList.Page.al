@@ -3,6 +3,7 @@ page 50416 "Third Party Name List"
 {
     Caption = 'Third Party Passenger Name List';
     PageType = List;
+    DelayedInsert = true;
     SourceTable = "Third Party Passenger Name";
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -15,6 +16,7 @@ page 50416 "Third Party Name List"
             {
                 field("SL No."; Rec."SL No.")
                 {
+                    Caption = 'Serial No.';
                     ApplicationArea = All;
                     Editable = false;
                 }
@@ -51,23 +53,14 @@ page 50416 "Third Party Name List"
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
-    var
-        Passenger: Record "Third Party Passenger Name";
     begin
+        Rec."SL No." := '';
         if CurrentRefNoAQNumber = 0 then
             Error('Ref No./AQ Number is required.');
 
         Rec."Ref No./AQ Number" := CurrentRefNoAQNumber;
         Rec.PNR := CurrentPNR;
 
-        Passenger.LockTable();
-        Passenger.Reset();
-        Passenger.SetCurrentKey("SL No.");
-
-        if Passenger.FindLast() then
-            Rec."SL No." := Passenger."SL No." + 1
-        else
-            Rec."SL No." := 1;
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean

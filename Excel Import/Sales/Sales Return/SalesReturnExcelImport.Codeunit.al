@@ -600,27 +600,17 @@ codeunit 50333 "Sales Return Excel Import"
         Types: List of [Text];
         RowNo: Integer)
     var
-        ExistingPassenger: Record "Sales Return Passenger Name";
         NameText: Text;
         IdText: Text;
         TypeText: Text;
-        NextSLNo: Integer;
         I: Integer;
     begin
         if Names.Count() = 0 then
             exit;
 
-        // Lock before determining the next SL No.
+        // Lock before inserting passengers.
         Passenger.LockTable();
 
-        // Global SL No. across all Return Nos.
-        ExistingPassenger.Reset();
-        ExistingPassenger.SetCurrentKey("SL No.");
-
-        if ExistingPassenger.FindLast() then
-            NextSLNo := ExistingPassenger."SL No." + 1
-        else
-            NextSLNo := 1;
 
         for I := 1 to Names.Count() do begin
             Names.Get(I, NameText);
@@ -631,7 +621,6 @@ codeunit 50333 "Sales Return Excel Import"
 
             Passenger."Return No." := ReturnNo;
             Passenger.PNR := PNRValue;
-            Passenger."SL No." := NextSLNo;
 
             Passenger."Passenger Name" :=
                 CopyStr(
@@ -652,7 +641,6 @@ codeunit 50333 "Sales Return Excel Import"
 
             Passenger.Insert(true);
 
-            NextSLNo += 1;
         end;
     end;
 

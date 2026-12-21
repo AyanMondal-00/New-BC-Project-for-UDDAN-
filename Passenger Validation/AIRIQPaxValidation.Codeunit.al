@@ -10,6 +10,16 @@ codeunit 50749 "AIRIQ Pax Validation"
             Error('Passenger Type must not be blank (SL No. %1).', LineNo);
     end;
 
+    procedure CheckFields(PassengerName: Text; PassengerID: BigInteger; PassengerType: Text; LineNo: Code[20])
+    begin
+        if DelChr(PassengerName, '<>', ' ') = '' then
+            Error('Passenger Name must not be blank (SL No. %1).', LineNo);
+        if PassengerID <= 0 then
+            Error('Passenger ID must be greater than 0 (SL No. %1).', LineNo);
+        if DelChr(PassengerType, '<>', ' ') = '' then
+            Error('Passenger Type must not be blank (SL No. %1).', LineNo);
+    end;
+
     procedure CheckInsertLimit(PaxCount: Integer; PassengerCount: Integer)
     begin
         if PaxCount <= 0 then

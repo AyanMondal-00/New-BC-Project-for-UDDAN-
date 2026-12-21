@@ -18,9 +18,10 @@ table 50407 "Sales Return Passenger Name"
             DataClassification = SystemMetadata;
         }
 
-        field(3; "SL No."; Integer)
+        field(3; "SL No."; Code[20])
         {
-            Caption = 'SL No.';
+            Caption = 'Serial No.';
+            Editable = false;
             DataClassification = SystemMetadata;
         }
 
@@ -52,6 +53,20 @@ table 50407 "Sales Return Passenger Name"
 
         key(SLNoLookup; "SL No.")
         {
+            Unique = true;
         }
     }
+    trigger OnInsert()
+    var
+        ExistingPassenger: Record "Sales Return Passenger Name";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
+    begin
+        ExistingPassenger.LockTable();
+        // Always allocate here; Init() does not clear primary-key fields.
+        "SL No." := AIRIQSeries.GetNextNo('OWN-RETURN-PASSENGER');
+        TestField("SL No.");
+        ExistingPassenger.SetRange("SL No.", "SL No.");
+        if not ExistingPassenger.IsEmpty() then
+            Error('Passenger Serial No. %1 already exists. Check the No. Series setup.', "SL No.");
+    end;
 }

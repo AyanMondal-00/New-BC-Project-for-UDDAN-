@@ -73,14 +73,14 @@ codeunit 50448 "Passenger Name Import Mgt."
             PaxValidation.CheckFields(PassengerName, PassengerID, PassengerType, I + 1);
         end;
 
-        // Existing importer upserts by SL No. = array position + 1.
+        // Existing importer upserts by Source Position = array position + 1.
         // Do not delete, renumber, or append to incompatible existing rows.
         ExistingPassenger.SetRange("Ref No./AQ Number", RefNoValue);
         ExistingPassenger.SetRange(PNR, PNRValue);
         if ExistingPassenger.FindSet() then
             repeat
-                if (ExistingPassenger."SL No." < 1) or (ExistingPassenger."SL No." > PaxCount) then
-                    Error('Existing passenger SL No. %1 cannot be refreshed by API positions 1 to %2. Resolve existing passengers manually.', ExistingPassenger."SL No.", PaxCount);
+                if (ExistingPassenger."Source Position" < 1) or (ExistingPassenger."Source Position" > PaxCount) then
+                    Error('Existing passenger source position %1 cannot be refreshed by API positions 1 to %2. Resolve existing passengers manually.', ExistingPassenger."Source Position", PaxCount);
             until ExistingPassenger.Next() = 0;
     end;
 
@@ -115,6 +115,7 @@ codeunit 50448 "Passenger Name Import Mgt."
         if (RefNoValue = 0) or (PnrValue = '') then
             exit;
 
+        OwnSalesPassengerName.LockTable();
         for i := 0 to PassengersArray.Count() - 1 do begin
             PassengersArray.Get(i, PassengerToken);
             if PassengerToken.IsObject() then begin
@@ -138,12 +139,16 @@ codeunit 50448 "Passenger Name Import Mgt."
                 if (PassengerName <> '') or (PassengerId <> 0) then begin
                     SlNo := i + 1;
 
-                    if not OwnSalesPassengerName.Get(RefNoValue, PnrValue, SlNo) then begin
+                    OwnSalesPassengerName.Reset();
+                    OwnSalesPassengerName.SetRange("Ref No./AQ Number", RefNoValue);
+                    OwnSalesPassengerName.SetRange(PNR, PnrValue);
+                    OwnSalesPassengerName.SetRange("Source Position", SlNo);
+                    if not OwnSalesPassengerName.FindFirst() then begin
                         Clear(OwnSalesPassengerName);
                         OwnSalesPassengerName.Init();
                         OwnSalesPassengerName."Ref No./AQ Number" := RefNoValue;
                         OwnSalesPassengerName.PNR := PnrValue;
-                        OwnSalesPassengerName."SL No." := SlNo;
+                        OwnSalesPassengerName."Source Position" := SlNo;
                         OwnSalesPassengerName."ID" := PassengerId;
                         OwnSalesPassengerName."Passenger Name" := PassengerName;
                         OwnSalesPassengerName."Type" := PassengerType;

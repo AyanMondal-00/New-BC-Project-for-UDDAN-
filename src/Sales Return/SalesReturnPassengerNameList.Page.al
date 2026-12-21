@@ -3,6 +3,7 @@ page 50418 "Sales Return Passenger List"
 {
     Caption = 'Sales Return Passenger Name List';
     PageType = List;
+    DelayedInsert = true;
     SourceTable = "Sales Return Passenger Name";
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -15,6 +16,7 @@ page 50418 "Sales Return Passenger List"
             {
                 field("SL No."; Rec."SL No.")
                 {
+                    Caption = 'Serial No.';
                     ApplicationArea = All;
                     Editable = false;
                 }
@@ -59,23 +61,14 @@ page 50418 "Sales Return Passenger List"
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
-    var
-        Passenger: Record "Sales Return Passenger Name";
     begin
+        Rec."SL No." := '';
         if CurrentReturnNo = '' then
             Error('Return No. is required to add a passenger.');
 
         Rec."Return No." := CurrentReturnNo;
         Rec.PNR := CurrentPNR;
 
-        Passenger.LockTable();
-        Passenger.Reset();
-        Passenger.SetCurrentKey("SL No.");
-
-        if Passenger.FindLast() then
-            Rec."SL No." := Passenger."SL No." + 1
-        else
-            Rec."SL No." := 1;
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean

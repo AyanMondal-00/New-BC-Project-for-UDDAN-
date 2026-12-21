@@ -212,6 +212,13 @@ codeunit 50739 "AIRIQ Dynamic No Series"
         AddIfMissing('COMMISSION-CASHBACK', 'Cashback Statement', 'CASHBACK', false);
         AddIfMissing('COMMISSION-CMF-TFEE', 'CMF / TFEE Statement', 'CMF-TFEE', false);
         AddIfMissing('COMMISSION-DEPOSIT-INC', 'Deposit Incentive Statement', 'DEPOSIT-INC', false);
+        AddIfMissing('OWN-SALES-PASSENGER', 'Own Sales Passenger', 'PAX-OS', false);
+        AddIfMissing('API-SALES-PASSENGER', 'Api Sales Passenger', 'PAX-API', false);
+        AddIfMissing('TP-SALES-PASSENGER', 'Tp Sales Passenger', 'PAX-TP', false);
+        AddIfMissing('OWN-RETURN-PASSENGER', 'Own Return Passenger', 'PAX-SR', false);
+        AddIfMissing('API-RETURN-PASSENGER', 'Api Return Passenger', 'PAX-ASR', false);
+        AddIfMissing('TP-RETURN-PASSENGER', 'Tp Return Passenger', 'PAX-TSR', false);
+        AddIfMissing('INVENTORY-PASSENGER', 'Inventory Passenger', 'PAX-INV', false);
         AddIfMissing('COST-REVISION', 'Cost Revision history', 'CR', false);
         AddIfMissing('AIRLINE-INVENTORY-DUE', 'Airline Inventory Payment Due', 'AIR-LIN-INV-DUE', false);
         AddIfMissing('INDIGO-RECON-SPLIT','IndiGo Reconciliation & Split','INDIGO-RECON-SPLIT', false);

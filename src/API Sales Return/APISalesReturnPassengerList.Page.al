@@ -34,6 +34,7 @@ page 50481 "API Sales Return Pax List"
             {
                 field("SL No."; Rec."SL No.")
                 {
+                    Caption = 'Serial No.';
                     ApplicationArea = All;
                     Editable = false;
                 }
@@ -57,6 +58,7 @@ page 50481 "API Sales Return Pax List"
 
     trigger OnNewRecord(BelowxRec: Boolean)
     begin
+        Rec."SL No." := '';
         if CurrentReturnNo = '' then
             Error('Return No. is required.');
 

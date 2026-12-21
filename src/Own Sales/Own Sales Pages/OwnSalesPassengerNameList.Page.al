@@ -3,6 +3,7 @@ page 50412 "Own Sales Passenger List Name"
 {
     Caption = 'Own Sale Passenger Name List';
     PageType = List;
+    DelayedInsert = true;
     SourceTable = "Own Sales Passenger Name";
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -15,6 +16,7 @@ page 50412 "Own Sales Passenger List Name"
             {
                 field("SL No."; Rec."SL No.")
                 {
+                    Caption = 'Serial No.';
                     ApplicationArea = All;
                     Editable = false;
                 }
@@ -51,23 +53,15 @@ page 50412 "Own Sales Passenger List Name"
     end;
 
     trigger OnNewRecord(BelowxRec: Boolean)
-    var
-        Passenger: Record "Own Sales Passenger Name";
     begin
+        Rec."SL No." := '';
+        Rec."Source Position" := 0;
         if CurrentRefNoAQNumber = 0 then
             Error('Ref No./AQ Number is required.');
 
         Rec."Ref No./AQ Number" := CurrentRefNoAQNumber;
         Rec.PNR := CurrentPNR;
 
-        Passenger.LockTable();
-        Passenger.Reset();
-        Passenger.SetCurrentKey("SL No.");
-
-        if Passenger.FindLast() then
-            Rec."SL No." := Passenger."SL No." + 1
-        else
-            Rec."SL No." := 1;
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean

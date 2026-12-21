@@ -863,7 +863,7 @@ codeunit 50432 "Third Party Sales Excel Import"
         end;
     end;
 
-    // Insert passengers with global sequential SL No.
+    // Insert passengers using dynamic table-level numbering.
     local procedure ImportPassengerNames(
         RefNo: BigInteger;
         PNRCode: Text[10];
@@ -872,14 +872,12 @@ codeunit 50432 "Third Party Sales Excel Import"
         TypesText: Text)
     var
         Passenger: Record "Third Party Passenger Name";
-        ExistingPassenger: Record "Third Party Passenger Name";
         Names: List of [Text];
         IDs: List of [Text];
         Types: List of [Text];
         NameValue: Text;
         IDValue: Text;
         TypeValue: Text;
-        SLNo: Integer;
         I: Integer;
     begin
         Names := SplitValues(NamesText);
@@ -891,13 +889,6 @@ codeunit 50432 "Third Party Sales Excel Import"
 
         Passenger.LockTable();
 
-        ExistingPassenger.Reset();
-        ExistingPassenger.SetCurrentKey("SL No.");
-
-        if ExistingPassenger.FindLast() then
-            SLNo := ExistingPassenger."SL No." + 1
-        else
-            SLNo := 1;
 
         for I := 1 to Names.Count() do begin
             Names.Get(I, NameValue);
@@ -908,7 +899,6 @@ codeunit 50432 "Third Party Sales Excel Import"
 
             Passenger."Ref No./AQ Number" := RefNo;
             Passenger.PNR := PNRCode;
-            Passenger."SL No." := SLNo;
 
             Passenger."Passenger Name" :=
                 CopyStr(
@@ -933,7 +923,6 @@ codeunit 50432 "Third Party Sales Excel Import"
 
             Passenger.Insert(true);
 
-            SLNo += 1;
         end;
     end;
 }

@@ -3,6 +3,7 @@ page 50415 "API Sales Passenger Name List"
 {
     Caption = 'API Sales Passenger Name List';
     PageType = List;
+    DelayedInsert = true;
     SourceTable = "API Sales Passenger Name";
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -32,6 +33,7 @@ page 50415 "API Sales Passenger Name List"
             {
                 field("SL No."; Rec."SL No.")
                 {
+                    Caption = 'Serial No.';
                     ApplicationArea = All;
                     Editable = false;
                 }
@@ -55,21 +57,11 @@ page 50415 "API Sales Passenger Name List"
     }
 
     trigger OnNewRecord(BelowxRec: Boolean)
-    var
-        Passenger: Record "API Sales Passenger Name";
     begin
+        Rec."SL No." := '';
         Rec."Ref No./AQ Number" := CurrentRefNo_AQNumber;
         Rec.PNR := CurrentPNR;
 
-        Passenger.Reset();
-        Passenger.SetRange(
-            "Ref No./AQ Number", CurrentRefNo_AQNumber);
-        Passenger.SetRange(PNR, CurrentPNR);
-
-        if Passenger.FindLast() then
-            Rec."SL No." := Passenger."SL No." + 1
-        else
-            Rec."SL No." := 1;
     end;
 
     trigger OnInsertRecord(BelowxRec: Boolean): Boolean

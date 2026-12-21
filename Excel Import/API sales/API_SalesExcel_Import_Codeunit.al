@@ -529,7 +529,6 @@ codeunit 50453 "API Sales Excel Import Mgt."
 
             Passenger."Ref No./AQ Number" := AQNumber;
             Passenger.PNR := PNRValue;
-            Passenger."SL No." := SLNo;
             Passenger."Passenger Name" :=
                 CopyStr(PassengerName, 1, 100);
             Passenger.ID := PassengerID;

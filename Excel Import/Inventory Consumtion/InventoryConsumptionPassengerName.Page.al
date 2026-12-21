@@ -2,6 +2,7 @@ page 50423 "Inventory Consumption Pasenger"
 {
     Caption = 'Inventory Consumption Passenger Name List';
     PageType = List;
+    DelayedInsert = true;
     SourceTable = "Inventory Consumption Pasenger";
     ApplicationArea = All;
     UsageCategory = Lists;
@@ -26,6 +27,7 @@ page 50423 "Inventory Consumption Pasenger"
 
                 field("SL No."; Rec."SL No.")
                 {
+                    Caption = 'Serial No.';
                     ApplicationArea = All;
                     Editable = false;
                 }
@@ -49,25 +51,11 @@ page 50423 "Inventory Consumption Pasenger"
     }
 
     trigger OnNewRecord(BelowxRec: Boolean)
-    var
-        Passenger: Record "Inventory Consumption Pasenger";
     begin
+        Rec."SL No." := '';
         Rec."Ref No./AQ Number" := CurrentRefNo_AQNumber;
         Rec.PNR := CurrentPNR;
 
-        Passenger.Reset();
-        Passenger.SetRange(
-            "Ref No./AQ Number",
-            CurrentRefNo_AQNumber);
-
-        Passenger.SetRange(
-            PNR,
-            CurrentPNR);
-
-        if Passenger.FindLast() then
-            Rec."SL No." := Passenger."SL No." + 1
-        else
-            Rec."SL No." := 1;
     end;
 
     procedure SetRefNoAQNumber(

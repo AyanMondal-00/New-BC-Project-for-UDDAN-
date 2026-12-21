@@ -18,9 +18,9 @@ table 50480 "API Sales Return Passenger"
             Caption = 'PNR';
             Editable = false;
         }
-        field(3; "SL No."; Integer)
+        field(3; "SL No."; Code[20])
         {
-            Caption = 'SL No.';
+            Caption = 'Serial No.';
             Editable = false;
         }
         field(4; "Passenger Name"; Text[100])
@@ -45,29 +45,22 @@ table 50480 "API Sales Return Passenger"
         }
         key(SLNoLookup; "SL No.")
         {
+            Unique = true;
         }
     }
-
     trigger OnInsert()
     var
-        LastPassenger: Record "API Sales Return Passenger";
-        NextSLNo: Integer;
+        ExistingPassenger: Record "API Sales Return Passenger";
+        AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
-        if "Return No." = '' then
-            Error('Return No. is required.');
-
-        if PNR = '' then
-            Error('PNR is required.');
-
-        LastPassenger.LockTable();
-        LastPassenger.Reset();
-        LastPassenger.SetCurrentKey("SL No.");
-
-        if LastPassenger.FindLast() then
-            NextSLNo := LastPassenger."SL No." + 1
-        else
-            NextSLNo := 1;
-
-        "SL No." := NextSLNo;
+        TestField("Return No.");
+        TestField(PNR);
+        ExistingPassenger.LockTable();
+        // Always allocate here; Init() does not clear primary-key fields.
+        "SL No." := AIRIQSeries.GetNextNo('API-RETURN-PASSENGER');
+        TestField("SL No.");
+        ExistingPassenger.SetRange("SL No.", "SL No.");
+        if not ExistingPassenger.IsEmpty() then
+            Error('Passenger Serial No. %1 already exists. Check the No. Series setup.', "SL No.");
     end;
 }
