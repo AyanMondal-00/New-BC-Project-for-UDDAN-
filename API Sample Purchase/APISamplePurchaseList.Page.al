@@ -80,21 +80,6 @@ page 50318 "API Sample Purchase List"
                     CurrPage.Update(false);
                 end;
             }
-            action(CreateAndPost)
-            {
-                Caption = 'Create & Post Purchase Invoices';
-                ApplicationArea = All;
-                Image = Post;
-                trigger OnAction()
-                var
-                    Purchase: Record "API Sample Purchase";
-                    InvoiceMgt: Codeunit "API SP Purchase Invoice Mgt";
-                begin
-                    GetSelectedPurchases(Purchase);
-                    InvoiceMgt.CreateAndPostPurchaseInvoices(Purchase);
-                    CurrPage.Update(false);
-                end;
-            }
         }
     }
 

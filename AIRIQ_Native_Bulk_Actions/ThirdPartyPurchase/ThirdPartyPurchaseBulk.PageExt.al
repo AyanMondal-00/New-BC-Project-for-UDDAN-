@@ -4,7 +4,6 @@ pageextension 50734 "AIRIQ TP Purch Bulk Ext" extends "TP Sample Purchase List"
     {
         modify(CreateItems) { Visible = false; }
         modify(CreateInvoices) { Visible = false; }
-        modify(CreateAndPost) { Visible = false; }
 
         addlast(Processing)
         {
@@ -42,23 +41,6 @@ pageextension 50734 "AIRIQ TP Purch Bulk Ext" extends "TP Sample Purchase List"
                         CurrPage.SetSelectionFilter(Selected);
                         if Selected.IsEmpty() then Error('Select at least one row.');
                         InvoiceMgt.CreatePurchaseInvoices(Selected);
-                        CurrPage.Update(false);
-                    end;
-                }
-                action(AIRIQTPBulkCreateAndPost)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create & Post Purchase Invoices';
-                    Image = Post;
-                    trigger OnAction()
-                    var
-                        Selected: Record "Third Party Sample Purchase";
-                        InvoiceMgt: Codeunit "TP Purchase Invoice Mgt";
-                    begin
-                        CurrPage.SaveRecord();
-                        CurrPage.SetSelectionFilter(Selected);
-                        if Selected.IsEmpty() then Error('Select at least one row.');
-                        InvoiceMgt.CreateAndPostPurchaseInvoices(Selected);
                         CurrPage.Update(false);
                     end;
                 }

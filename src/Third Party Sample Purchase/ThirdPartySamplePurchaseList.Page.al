@@ -80,21 +80,6 @@ page 50662 "TP Sample Purchase List"
                     CurrPage.Update(false);
                 end;
             }
-            action(CreateAndPost)
-            {
-                Caption = 'Create & Post Purchase Invoices';
-                ApplicationArea = All;
-                Image = Post;
-                trigger OnAction()
-                var
-                    Purchase: Record "Third Party Sample Purchase";
-                    InvoiceMgt: Codeunit "TP Purchase Invoice Mgt";
-                begin
-                    GetSelectedPurchases(Purchase);
-                    InvoiceMgt.CreateAndPostPurchaseInvoices(Purchase);
-                    CurrPage.Update(false);
-                end;
-            }
         }   
     }
 

@@ -274,30 +274,6 @@
                     end;
                 }
 
-                action("Create & Post Purchase Invoices")
-                {
-                    ApplicationArea = All;
-                    Caption = 'Create & Post Purchase Invoices';
-                    Image = Post;
-
-                    trigger OnAction()
-                    var
-                        SamplePurchaseInvoiceMgt:
-                            Codeunit "Sample Purchase Invoice Mngt";
-                        SelectedSamplePurchase:
-                            Record "Sample Purchase";
-                    begin
-                        if not GetSelectedSamplePurchases(
-                            SelectedSamplePurchase)
-                        then
-                            exit;
-
-                        SamplePurchaseInvoiceMgt.CreateAndPostPurchaseInvoices(
-                            SelectedSamplePurchase);
-
-                        CurrPage.Update(false);
-                    end;
-                }
             }
 
             // ============================================
@@ -415,9 +391,6 @@
                 {
                 }
 
-                actionref(CreatePostInvoice_Promoted; "Create & Post Purchase Invoices")
-                {
-                }
 
                 // ====================================
                 // COST REVISION
