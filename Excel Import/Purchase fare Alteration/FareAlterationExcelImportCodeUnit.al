@@ -73,7 +73,7 @@ codeunit 50342 "Fare Alteration Import"
                     if SamplePurchase.Next() <> 0 then
                         Error('PNR %1 matches multiple Sample Purchase records. Import cannot choose one safely.', PNRValue);
                     SamplePurchase.FindFirst();
-                    if SamplePurchase."Invoice Posted" then
+                    if SamplePurchase.HasPostedPurchaseInvoice() then
                         Error('PNR %1 is already posted; cost revision import cannot update it.', PNRValue);
                     PreviousPurchase := SamplePurchase;
                     SamplePurchase.Validate(

@@ -7,6 +7,18 @@ pageextension 50733 "AIRIQ Sample Purch Bulk Ext" extends "Sample Purchase List"
 
         addlast(Processing)
         {
+            action(AIRIQViewSamplePurchaseLogs)
+            {
+                ApplicationArea = All;
+                Caption = 'Action Logs';
+                Image = History;
+                ToolTip = 'Review Sample Purchase action execution history and failed PNR details.';
+                trigger OnAction()
+                begin
+                    Page.Run(Page::"AIRIQ SP Action Logs");
+                end;
+            }
+
             group(AIRIQNativeSelection)
             {
                 Caption = 'Selected Rows - Bulk Actions';

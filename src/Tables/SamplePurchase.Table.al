@@ -109,13 +109,6 @@ table 50300 "Sample Purchase"
             Editable = false;
         }
 
-        field(20; "Invoice Posted"; Boolean)
-        {
-            Caption = 'Invoice Posted';
-            DataClassification = CustomerContent;
-            Editable = false;
-        }
-
         field(6; PNR; Text[10])
         {
             Caption = 'PNR';
@@ -123,7 +116,9 @@ table 50300 "Sample Purchase"
 
             trigger OnValidate()
             begin
-                Rec.PNR := UpperCase(DelChr(Rec.PNR, '<>', ' '));
+                Rec.PNR :=
+                    UpperCase(DelChr(Rec.PNR, '<>', ' '));
+
                 CheckDuplicatePNR();
             end;
         }
@@ -174,7 +169,7 @@ table 50300 "Sample Purchase"
         {
             Caption = 'Rate';
             DataClassification = CustomerContent;
-            Editable = True;
+            Editable = true;
         }
 
         field(11; "Base Fare"; Decimal)
@@ -227,15 +222,17 @@ table 50300 "Sample Purchase"
 
     trigger OnInsert()
     var
-        NoSeries: Codeunit "No. Series";
         AIRIQSeries: Codeunit "AIRIQ Dynamic No Series";
     begin
-        // Allocate the serial from the standard Business Central number series.
+        // Generate Sample Purchase Serial No.
         if "Serial No." = '' then
-            "Serial No." := AIRIQSeries.GetNextNo('SAMPLE-PURCHASE');
+            "Serial No." :=
+                AIRIQSeries.GetNextNo('SAMPLE-PURCHASE');
 
-        // Normalize and check PNR
-        Rec.PNR := UpperCase(DelChr(Rec.PNR, '<>', ' '));
+        // Normalize PNR and prevent duplicates.
+        Rec.PNR :=
+            UpperCase(DelChr(Rec.PNR, '<>', ' '));
+
         CheckDuplicatePNR();
     end;
 
@@ -243,13 +240,17 @@ table 50300 "Sample Purchase"
     var
         RevisionTracking: Codeunit "AIRIQ Cost Revision Tracking";
     begin
-        // Prevent duplicate PNR even when modified by code
-        Rec.PNR := UpperCase(DelChr(Rec.PNR, '<>', ' '));
+        // Normalize PNR.
+        Rec.PNR :=
+            UpperCase(DelChr(Rec.PNR, '<>', ' '));
+
+        // Prevent duplicate PNR.
         CheckDuplicatePNR();
 
-        // Staging changes become pending only when an unposted invoice exists.
-        // Never write history from table OnModify / per-field autosave.
-        if (Rec."Purchase Invoice No." <> '') and (not Rec."Invoice Posted") then
+        // Track changes only for an existing
+        // unposted Purchase Invoice.
+        if (Rec."Purchase Invoice No." <> '') and
+           (not HasPostedPurchaseInvoice()) then
             if (Rec."Base Fare" <> xRec."Base Fare") or
                (Rec."Other Charges" <> xRec."Other Charges") or
                (Rec.Rate <> xRec.Rate) or
@@ -262,7 +263,7 @@ table 50300 "Sample Purchase"
     local procedure CalculatePurchaseAmount()
     begin
         // Other Charges calculated per passenger.
-        // Avoid division by zero when Total Pax is zero.
+        // Prevent division by zero.
         if Rec."Total Pax" = 0 then begin
             Rec."Other Charges" := 0;
             exit;
@@ -278,24 +279,49 @@ table 50300 "Sample Purchase"
     var
         SamplePurchase: Record "Sample Purchase";
     begin
-        // Empty PNR does not require duplicate checking
+        // Skip blank PNR.
         if Rec.PNR = '' then
             exit;
 
         SamplePurchase.Reset();
-
-        // Search only inside Sample Purchase
         SamplePurchase.SetRange(PNR, Rec.PNR);
 
-        // Exclude the current record
+        // Exclude current record.
         if Rec."Serial No." <> '' then
             SamplePurchase.SetFilter(
                 "Serial No.", '<>%1', Rec."Serial No.");
 
-        // Block duplicate PNR
+        // Prevent duplicate PNR.
         if not SamplePurchase.IsEmpty() then
             Error(
                 'The PNR %1 already exists in Sample Purchase.',
                 Rec.PNR);
+    end;
+
+   procedure HasPostedPurchaseInvoice(): Boolean
+    var
+        PostedLine: Record "Purch. Inv. Line";
+    begin
+        if Rec.PNR = '' then
+            exit(false);
+
+        // Primary check: Item No. = PNR.
+        PostedLine.Reset();
+        PostedLine.SetRange(
+            Type, PostedLine.Type::Item);
+        PostedLine.SetRange("No.", Rec.PNR);
+
+        if not PostedLine.IsEmpty() then
+            exit(true);
+
+        // Legacy compatibility:
+        // Older invoices may identify PNR
+        // through Description.
+        PostedLine.Reset();
+        PostedLine.SetRange(
+            Type, PostedLine.Type::Item);
+        PostedLine.SetRange(Description, Rec.PNR);
+
+        exit(not PostedLine.IsEmpty());
     end;
 }

@@ -175,7 +175,7 @@ codeunit 50320 "Sample Purchase API Management"
             ExistingPurchase.SetRange(PNR, PNRValue);
 
             if ExistingPurchase.FindFirst() then begin
-                if RevisionTracking.GetEnabled() and (not ExistingPurchase."Invoice Posted") then begin
+                if RevisionTracking.GetEnabled() and (not ExistingPurchase.HasPostedPurchaseInvoice()) then begin
                     BeforePurchase := ExistingPurchase;
                     ExistingPurchase.Rate := GetRequiredDecimal(RowObject, 'Price');
                     ExistingPurchase."Base Fare" := GetRequiredDecimal(RowObject, 'BaseFare');

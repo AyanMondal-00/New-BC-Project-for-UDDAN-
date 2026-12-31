@@ -86,7 +86,7 @@ codeunit 50330 "Sample Purchase Excel Import"
                 if not ExistingPurchase.IsEmpty() then begin
                     if RevisionTracking.GetEnabled() then begin
                         ExistingPurchase.FindFirst();
-                        if ExistingPurchase."Invoice Posted" then
+                        if ExistingPurchase.HasPostedPurchaseInvoice() then
                             Error('PNR %1 is posted. No price update is allowed.', PNRValue);
                         BeforePurchase := ExistingPurchase;
                         ExistingPurchase.Rate := GetDecimalValue(GetCellValue(TempExcelBuffer, RowNo, RateColumn));

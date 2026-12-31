@@ -80,14 +80,7 @@
                     Editable = false;
                 }
 
-                field("Invoice Posted"; InvoicePostedText)
-                {
-                    ApplicationArea = All;
-                    Caption = 'Invoice Posted';
-                    Editable = false;
-                }
-
-                field("Item Created"; ItemCreatedText)
+field("Item Created"; ItemCreatedText)
                 {
                     ApplicationArea = All;
                     Caption = 'Item Created';
@@ -490,12 +483,7 @@
         else
             InvoiceCreatedText := 'No';
 
-        if Rec."Invoice Posted" then
-            InvoicePostedText := 'Yes'
-        else
-            InvoicePostedText := 'No';
-
-        if Rec."Item Created" then
+if Rec."Item Created" then
             ItemCreatedText := 'Yes'
         else
             ItemCreatedText := 'No';

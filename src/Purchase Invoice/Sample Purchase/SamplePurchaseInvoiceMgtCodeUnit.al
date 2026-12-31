@@ -40,7 +40,7 @@
                     FreshRec.Get(ProcessRec."Serial No.");
                     ExistingInvoiceNo := '';
 
-                    if FreshRec."Invoice Posted" then begin
+                    if FreshRec.HasPostedPurchaseInvoice() then begin
                         PostedSkippedCount += 1;
                     end else if (FreshRec."Purchase Invoice No." <> '') and
                                 PurchHeaderExists(FreshRec."Purchase Invoice No.") then begin
